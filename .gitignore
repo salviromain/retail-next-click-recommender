@@ -1,0 +1,12 @@
+data/raw/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+.venv/
+docs/rendered/

@@ -1,0 +1,344 @@
+{
+  "audited_at_utc": "2026-12-16T22:39:52.296960+00:00",
+  "complaint_schema": [
+    "CMPLID",
+    "ODINO",
+    "MFR_NAME",
+    "MAKETXT",
+    "MODELTXT",
+    "YEARTXT",
+    "CRASH",
+    "FAILDATE",
+    "FIRE",
+    "INJURED",
+    "DEATHS",
+    "COMPDESC",
+    "CITY",
+    "STATE",
+    "VIN",
+    "DATEA",
+    "LDATE",
+    "MILES",
+    "OCCURENCES",
+    "CDESCR",
+    "CMPL_TYPE",
+    "POLICE_RPT_YN",
+    "PURCH_DT",
+    "ORIG_OWNER_YN",
+    "ANTI_BRAKES_YN",
+    "CRUISE_CONT_YN",
+    "NUM_CYLS",
+    "DRIVE_TRAIN",
+    "FUEL_SYS",
+    "FUEL_TYPE",
+    "TRANS_TYPE",
+    "VEH_SPEED",
+    "DOT",
+    "TIRE_SIZE",
+    "LOC_OF_TIRE",
+    "TIRE_FAIL_TYPE",
+    "ORIG_EQUIP_YN",
+    "MANUF_DT",
+    "SEAT_TYPE",
+    "RESTRAINT_TYPE",
+    "DEALER_NAME",
+    "DEALER_TEL",
+    "DEALER_CITY",
+    "DEALER_STATE",
+    "DEALER_ZIP",
+    "PROD_TYPE",
+    "REPAIRED_YN",
+    "MEDICAL_ATTN",
+    "VEHICLES_TOWED_YN",
+    "STATE_OF_INCIDENT",
+    "VEHICLE_OPERATOR"
+  ],
+  "recall_schema": [
+    "RECORD_ID",
+    "CAMPNO",
+    "MAKETXT",
+    "MODELTXT",
+    "YEARTXT",
+    "MFGCAMPNO",
+    "COMPNAME",
+    "MFGNAME",
+    "BGMAN",
+    "ENDMAN",
+    "RCLTYPECD",
+    "POTAFF",
+    "ODATE",
+    "INFLUENCED_BY",
+    "MFGTXT",
+    "RCDATE",
+    "DATEA",
+    "RPNO",
+    "FMVSS",
+    "DESC_DEFECT",
+    "CONEQUENCE_DEFECT",
+    "CORRECTIVE_ACTION",
+    "NOTES",
+    "RCL_CMPT_ID",
+    "MFR_COMP_NAME",
+    "MFR_COMP_DESC",
+    "MFR_COMP_PTNO",
+    "DO_NOT_DRIVE",
+    "PARK_OUTSIDE"
+  ],
+  "complaints": {
+    "field_counts": {
+      "51": 418890
+    },
+    "malformed_rows": 0,
+    "rows_with_decode_replacement": 1,
+    "archive_members": [
+      "COMPLAINTS_RECEIVED_2020-2024.txt"
+    ],
+    "physical_rows": 418890,
+    "parsed_rows": 418890,
+    "blank_narrative_rows": 0,
+    "recall_mention_rows": 104048,
+    "invalid_received_date_rows": 0,
+    "invalid_added_date_rows": 0,
+    "added_after_received_rows": 8,
+    "invalid_entity_rows": 5931,
+    "distinct_odi_numbers": 292002,
+    "distinct_valid_vehicle_keys": 10697,
+    "received_year_row_counts": {
+      "2020": 83356,
+      "2021": 69128,
+      "2022": 76628,
+      "2023": 91756,
+      "2024": 98022
+    },
+    "top_component_roots": [
+      [
+        "ENGINE",
+        59773
+      ],
+      [
+        "ELECTRICAL SYSTEM",
+        51263
+      ],
+      [
+        "UNKNOWN OR OTHER",
+        41032
+      ],
+      [
+        "POWER TRAIN",
+        39765
+      ],
+      [
+        "STEERING",
+        29431
+      ],
+      [
+        "SERVICE BRAKES",
+        25359
+      ],
+      [
+        "AIR BAGS",
+        19837
+      ],
+      [
+        "FUEL/PROPULSION SYSTEM",
+        18667
+      ],
+      [
+        "FORWARD COLLISION AVOIDANCE",
+        17799
+      ],
+      [
+        "STRUCTURE",
+        16424
+      ],
+      [
+        "SUSPENSION",
+        12077
+      ],
+      [
+        "VEHICLE SPEED CONTROL",
+        11565
+      ],
+      [
+        "EXTERIOR LIGHTING",
+        10407
+      ],
+      [
+        "VISIBILITY/WIPER",
+        9479
+      ],
+      [
+        "ENGINE AND ENGINE COOLING",
+        6694
+      ],
+      [
+        "TIRES",
+        5493
+      ],
+      [
+        "WHEELS",
+        4699
+      ],
+      [
+        "SERVICE BRAKES, HYDRAULIC",
+        4501
+      ],
+      [
+        "LANE DEPARTURE",
+        4392
+      ],
+      [
+        "FUEL SYSTEM, GASOLINE",
+        4272
+      ]
+    ],
+    "availability_proxy_min": "2020-01-01",
+    "availability_proxy_max": "2024-12-31"
+  },
+  "recalls": {
+    "field_counts": {
+      "29": 249454
+    },
+    "malformed_rows": 0,
+    "rows_with_decode_replacement": 0,
+    "archive_members": [
+      "FLAT_RCL_POST_2010.txt"
+    ],
+    "physical_rows": 249454,
+    "parsed_rows": 249454,
+    "invalid_report_date_rows": 0,
+    "vehicle_rows": 222614,
+    "invalid_vehicle_entity_rows": 382,
+    "distinct_campaign_numbers_all_types": 15490,
+    "distinct_valid_vehicle_keys": 40415,
+    "top_vehicle_component_roots": [
+      [
+        "ELECTRICAL SYSTEM",
+        44271
+      ],
+      [
+        "EQUIPMENT",
+        24939
+      ],
+      [
+        "COMMUNICATION",
+        17235
+      ],
+      [
+        "AIR BAGS",
+        13328
+      ],
+      [
+        "BACK OVER PREVENTION",
+        13188
+      ],
+      [
+        "FUEL SYSTEM, GASOLINE",
+        11349
+      ],
+      [
+        "STRUCTURE",
+        10424
+      ],
+      [
+        "EXTERIOR LIGHTING",
+        9382
+      ],
+      [
+        "SEAT BELTS",
+        8832
+      ],
+      [
+        "STEERING",
+        7108
+      ],
+      [
+        "POWER TRAIN",
+        6706
+      ],
+      [
+        "SERVICE BRAKES, HYDRAULIC",
+        6389
+      ],
+      [
+        "SUSPENSION",
+        6168
+      ],
+      [
+        "ENGINE AND ENGINE COOLING",
+        6124
+      ],
+      [
+        "VISIBILITY",
+        5483
+      ],
+      [
+        "EQUIPMENT ADAPTIVE/MOBILITY",
+        4806
+      ],
+      [
+        "SEATS",
+        3808
+      ],
+      [
+        "LATCHES/LOCKS/LINKAGES",
+        3772
+      ],
+      [
+        "SERVICE BRAKES, AIR",
+        3712
+      ],
+      [
+        "TIRES",
+        2475
+      ]
+    ]
+  },
+  "overlap": {
+    "definition": "Exact uppercase make/model/year; component diagnostic uses text before first colon. No alias resolution or time constraint on key overlap.",
+    "complaint_vehicle_keys_with_any_vehicle_recall": 7635,
+    "complaint_vehicle_component_keys": 67954,
+    "complaint_vehicle_component_keys_with_any_vehicle_recall": 10782,
+    "vehicle_recall_campaign_entity_component_events_2021_2024": 27791,
+    "events_with_complaint_available_90_to_365_days_before_report": 2202,
+    "limitations": "Pilot complaints received 2020-2024 only. Current revised snapshots; no verified historical publication timestamps. Counts are not class prevalence, prediction performance, or validated component matches."
+  },
+  "sources": {
+    "complaint_dictionary": {
+      "url": "https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt",
+      "downloaded_at_utc": "2026-12-16T22:37:09.462529+00:00",
+      "http_status": 200,
+      "last_modified": "Fri, 01 May 2026 13:46:45 GMT",
+      "etag": "\"f61513141082f2cb16cbf043714966a9\"",
+      "bytes": 9982,
+      "sha256": "84585b4ded99b0c45abc4a5dc86f85332ba0a6969d2d7d9b1247f10fc53e8f45"
+    },
+    "recall_dictionary": {
+      "url": "https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt",
+      "downloaded_at_utc": "2026-12-16T22:37:09.659424+00:00",
+      "http_status": 200,
+      "last_modified": "Wed, 16 Dec 2026 08:04:18 GMT",
+      "etag": "\"1ad36e9e4dc261d687eff179ee160749\"",
+      "bytes": 3053,
+      "sha256": "3438cc7e4131efa401dfe6437dbe035607e092c129155dfb411d459d58802203"
+    },
+    "complaints": {
+      "url": "https://static.nhtsa.gov/odi/ffdd/cmpl/COMPLAINTS_RECEIVED_2020-2024.zip",
+      "downloaded_at_utc": "2026-12-16T22:37:09.840337+00:00",
+      "http_status": 200,
+      "last_modified": "Wed, 16 Dec 2026 09:29:24 GMT",
+      "etag": "\"ded783444601a5b7b0a3f9780f0951d0\"",
+      "bytes": 75878061,
+      "sha256": "3220d644f314f0f77119b0568fb92741624a9ca15983a6e7949deddb582b8f7c"
+    },
+    "recalls": {
+      "url": "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip",
+      "downloaded_at_utc": "2026-12-16T22:37:15.598638+00:00",
+      "http_status": 200,
+      "last_modified": "Wed, 16 Dec 2026 08:04:18 GMT",
+      "etag": "\"d2bc1f2e6ec84bc60b26c4b9beba953e\"",
+      "bytes": 15143943,
+      "sha256": "e112c724fbfc082faa887b3dcef9cc4009d6d50a3f63dc3fe8a7d5ab6cf20949"
+    }
+  }
+}

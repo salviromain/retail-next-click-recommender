@@ -1,0 +1,61 @@
+{
+  "checked_at_utc": "2026-12-16T22:52:57.461249+00:00",
+  "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json",
+  "publication_date": "2026-12-11T20:40:13Z",
+  "region": "us-east-1",
+  "model": "Nova Lite",
+  "rates": [
+    {
+      "sku": "CBZ6A6U7XK8WJ3KA",
+      "attributes": {
+        "servicecode": "AmazonBedrock",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "usagetype": "USE1-NovaLite-output-tokens",
+        "operation": "",
+        "feature": "On-demand Inference",
+        "inferenceType": "Output tokens",
+        "model": "Nova Lite",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon Bedrock"
+      },
+      "dimension": {
+        "rateCode": "CBZ6A6U7XK8WJ3KA.JRTCKXETXF.6YS6EN2CT7",
+        "description": "$0.00024 per 1K tokens for Nova Lite-output-tokens in us-east-1 (N. Virginia)",
+        "beginRange": "0",
+        "endRange": "Inf",
+        "unit": "1K tokens",
+        "pricePerUnit": {
+          "USD": "0.0002400000"
+        },
+        "appliesTo": []
+      }
+    },
+    {
+      "sku": "QRGWJ3P8FT28EYX2",
+      "attributes": {
+        "servicecode": "AmazonBedrock",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "usagetype": "USE1-NovaLite-input-tokens",
+        "operation": "",
+        "feature": "On-demand Inference",
+        "inferenceType": "Input tokens",
+        "model": "Nova Lite",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon Bedrock"
+      },
+      "dimension": {
+        "rateCode": "QRGWJ3P8FT28EYX2.JRTCKXETXF.6YS6EN2CT7",
+        "description": "$0.00006 per 1K tokens for Nova Lite-input-tokens in us-east-1 (N. Virginia)",
+        "beginRange": "0",
+        "endRange": "Inf",
+        "unit": "1K tokens",
+        "pricePerUnit": {
+          "USD": "0.0000600000"
+        },
+        "appliesTo": []
+      }
+    }
+  ]
+}
