@@ -1,5 +1,7 @@
 # Proposed project: early warning from vehicle complaints
 
+For the execution sequence, objectives, completion checks and portfolio goals, use the [implementation roadmap](implementation-roadmap.md). This document retains the underlying study design; the [current cost plan](cost-estimate.md) controls cloud scope.
+
 The research question is whether complaint narratives improve forecasts of future recall reports beyond complaint volume, growth and existing structured safety fields. The intended user is an analyst prioritizing groups for review. A forecast concerns an administrative recall outcome, not an individual vehicle's probability of failure.
 
 ## 1. Freeze the cohort and outcome
@@ -66,21 +68,25 @@ Proposed flow:
 flowchart LR
   A[Public NHTSA files] --> B[S3 immutable snapshots]
   B --> C[Parsing and data quality checks]
-  C --> D[Bedrock batch extraction]
+  C --> D[Bedrock extraction with caching]
   D --> E[Point-in-time feature tables]
   E --> F[SageMaker training and evaluation]
   F --> G[Model Registry]
   G --> H[Batch scores]
-  H --> I[S3 or DynamoDB score store]
+  H --> I[S3 score store]
   I --> J[API Gateway and Lambda]
-  K[EventBridge Scheduler] --> L[Step Functions orchestration]
+  L[Manual start] --> M[Step Functions orchestration]
+  M -. coordinates .-> C
+  M -. coordinates .-> D
+  M -. coordinates .-> F
+  M -. coordinates .-> H
 ```
 
-Step Functions coordinates ingestion, extraction-job submission/polling, feature creation, training, evaluation and scoring. EventBridge Scheduler supplies the schedule; see [AWS scheduling documentation](https://docs.aws.amazon.com/step-functions/latest/dg/using-eventbridge-scheduler.html). Register each candidate with its dataset hashes, feature definitions and evaluation artifacts in [SageMaker Model Registry](https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html).
+Step Functions coordinates ingestion, bounded extraction, feature creation, training, evaluation and scoring. Start the demonstration manually and keep schedules disabled. EventBridge Scheduler is a possible future extension with a separate ongoing budget; see [AWS scheduling documentation](https://docs.aws.amazon.com/step-functions/latest/dg/using-eventbridge-scheduler.html). Register the selected demonstration model with its dataset hashes, feature definitions and evaluation artifacts in [SageMaker Model Registry](https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html).
 
-Choose extraction and embedding models only after checking [Bedrock batch model/Region support](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-supported.html), account access and quotas. A small extraction pilot should measure token use and failures before a larger batch. Keep training separate from ingestion and extraction; monthly scoring does not imply retraining every month. Use versioned S3 paths, idempotent jobs, bounded retries and explicit failed-record handling.
+Use on-demand extraction with the low-cost reference model after verifying account access, current rates and quotas. Batch inference is optional only after checking [Bedrock batch model/Region support](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-supported.html); the budget assumes no discount. A small extraction pilot should measure token use and failures before increasing volume. Embeddings are outside the current budget. Keep training separate from ingestion and extraction. Use versioned S3 paths, idempotent jobs, bounded retries and explicit failed-record handling.
 
-Start the API with precomputed scores, avoiding a continuously running inference endpoint. Return the exact cohort key, forecast date, horizon, model/data version, calibrated probability if justified, supporting aggregate features and existing-recall status. Unknown or insufficiently observed groups receive an explicit unsupported response. Keep an LLM question-answering layer optional until score lookup works.
+Start the API with precomputed scores, avoiding a continuously running inference endpoint. Return the exact cohort key, forecast date, horizon, model/data version, calibrated probability if justified, supporting aggregate features and existing-recall status. Unknown or insufficiently observed groups receive an explicit unsupported response. A question-answering layer is outside the current budget. Capture the demo and tear down temporary cloud resources afterward.
 
 Before any cloud deployment, produce infrastructure code, an estimate based on measured pilot usage, spending limits and a teardown procedure. AWS account access, Region, model permissions, quotas and actual cost are unverified in this task. There is no cloud deployment or spending in the current repository.
 

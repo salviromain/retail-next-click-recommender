@@ -9,6 +9,8 @@ Predict which vehicle make, model, model year and component groups will receive 
 **Status:** public NHTSA pilot data downloaded and audited; forecasting feasibility is conditional on label and component-mapping validation. No model has been trained and no AWS resources have been deployed.
 
 - [Start here: the project in plain English](docs/project-guide.md)
+- [Step-by-step objectives and recruiter portfolio roadmap](docs/implementation-roadmap.md)
+- [Editable detailed roadmap](docs/implementation-roadmap.docx)
 - [Editable Word guide](docs/product-recall-project-guide.docx)
 - [Costs, assumptions and spending controls](docs/cost-estimate.md)
 - [Data verification and findings](docs/data-feasibility.md)

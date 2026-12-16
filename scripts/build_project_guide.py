@@ -2,6 +2,7 @@
 """Build the editable Word guide from its Markdown source (requires python-docx)."""
 
 from pathlib import Path
+import argparse
 import re
 
 from docx import Document
@@ -85,13 +86,38 @@ def table(doc, rows):
     result.rows[0]._tr.get_or_add_trPr().append(repeat)
 
 
+def restart_numbering(doc):
+    numbering = doc.part.numbering_part.element
+    style_id = doc.styles["List Number"].element.pPr.numPr.numId.val
+    original = numbering.xpath(f'./w:num[@w:numId="{style_id}"]')[0]
+    abstract_id = original.find(qn("w:abstractNumId")).get(qn("w:val"))
+    number_id = max(int(num.get(qn("w:numId"))) for num in numbering.findall(qn("w:num"))) + 1
+    definition = OxmlElement("w:num")
+    definition.set(qn("w:numId"), str(number_id))
+    abstract = OxmlElement("w:abstractNumId")
+    abstract.set(qn("w:val"), abstract_id)
+    definition.append(abstract)
+    override = OxmlElement("w:lvlOverride")
+    override.set(qn("w:ilvl"), "0")
+    start = OxmlElement("w:startOverride")
+    start.set(qn("w:val"), "1")
+    override.append(start)
+    definition.append(override)
+    numbering.append(definition)
+    return number_id
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, default=SOURCE)
+    parser.add_argument("--output", type=Path, default=TARGET)
+    args = parser.parse_args()
     doc = Document()
     section = doc.sections[0]
     section.page_width, section.page_height = Inches(8.5), Inches(11)
     section.top_margin = section.bottom_margin = Inches(1)
     section.left_margin = section.right_margin = Inches(1)
-    for name in ("Normal", "Title", "Heading 1", "Heading 2", "Footer"):
+    for name in ("Normal", "Title", "Heading 1", "Heading 2", "Footer", "List Bullet", "List Number"):
         style = doc.styles[name]
         style.font.name = "Times New Roman"
         style.font.color.rgb = RGBColor(0, 0, 0)
@@ -110,24 +136,44 @@ def main():
     heading.paragraph_format.space_before = Pt(12)
     heading.paragraph_format.space_after = Pt(6)
     heading.paragraph_format.keep_with_next = True
+    subheading = doc.styles["Heading 2"]
+    subheading.font.size = Pt(13)
+    subheading.paragraph_format.space_before = Pt(9)
+    subheading.paragraph_format.space_after = Pt(6)
+    subheading.paragraph_format.keep_with_next = True
     footer = section.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
     field = OxmlElement("w:fldSimple")
     field.set(qn("w:instr"), "PAGE")
     footer._p.append(field)
-    lines = SOURCE.read_text().splitlines()
+    lines = args.source.read_text().splitlines()
     index = 0
+    list_number_id = None
     while index < len(lines):
         line = lines[index].strip()
         index += 1
         if not line:
             continue
+        if not re.match(r"^\d+\. ", line):
+            list_number_id = None
         if line == "<!-- pagebreak -->":
             doc.add_page_break()
         elif line.startswith("# "):
             inline(doc.add_paragraph(style="Title"), line[2:])
         elif line.startswith("## "):
             inline(doc.add_paragraph(style="Heading 1"), line[3:])
+        elif line.startswith("### "):
+            inline(doc.add_paragraph(style="Heading 2"), line[4:])
+        elif line.startswith("- "):
+            inline(doc.add_paragraph(style="List Bullet"), line[2:])
+        elif re.match(r"^\d+\. ", line):
+            if list_number_id is None:
+                list_number_id = restart_numbering(doc)
+            paragraph = doc.add_paragraph(style="List Number")
+            numbering = paragraph._p.get_or_add_pPr().get_or_add_numPr()
+            numbering.get_or_add_ilvl().val = 0
+            numbering.get_or_add_numId().val = list_number_id
+            inline(paragraph, re.sub(r"^\d+\. ", "", line))
         elif line.startswith("|"):
             rows = [[part.strip() for part in line.strip("|").split("|")]]
             while index < len(lines) and lines[index].strip().startswith("|"):
@@ -138,11 +184,11 @@ def main():
             table(doc, rows)
         else:
             inline(doc.add_paragraph(), line)
-    doc.core_properties.title = "Product recall project guide"
-    doc.core_properties.subject = "Plain-language workflow, costs and responsibilities"
+    doc.core_properties.title = next((line[2:] for line in lines if line.startswith("# ")), "Project guide")
+    doc.core_properties.subject = "Project workflow, objectives, evaluation and deliverables"
     doc.core_properties.author = "Product recall forecasting project"
-    doc.save(TARGET)
-    print(TARGET)
+    doc.save(args.output)
+    print(args.output)
 
 
 if __name__ == "__main__":
