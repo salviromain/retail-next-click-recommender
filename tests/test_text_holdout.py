@@ -1,7 +1,9 @@
 """Leakage checks for the locked text-feature comparison."""
 
 from pathlib import Path
+import json
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -57,6 +59,24 @@ class TextHoldoutChecks(unittest.TestCase):
         a={"campaigns_caught":3,"average_precision":.01,"precision_at_20":.01}
         b={"campaigns_caught":2,"average_precision":.9,"precision_at_20":.9}
         self.assertGreater(text_study.score_key(a),text_study.score_key(b))
+
+    def test_cannot_retune_after_selection_exists(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out=Path(folder)
+            (out/"selection.json").write_text("{}")
+            with patch.object(text_study,"OUT",out),patch.object(text_study,"old_inputs") as loader:
+                with self.assertRaises(SystemExit):
+                    text_study.develop()
+                loader.assert_not_called()
+
+    def test_config_change_blocks_holdout_before_loading_data(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out=Path(folder)
+            (out/"selection.json").write_text(json.dumps({"config_sha256":"incorrect"}))
+            with patch.object(text_study,"OUT",out),patch.object(text_study,"fresh_complaints") as fresh:
+                with self.assertRaises(AssertionError):
+                    text_study.evaluate()
+                fresh.assert_not_called()
 
 
 if __name__=="__main__":
