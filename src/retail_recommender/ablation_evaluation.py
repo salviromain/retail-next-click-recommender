@@ -37,6 +37,7 @@ def checkpointed_scores(split, record, x, positions):
     name = record['variant']['name']
     path, receipt = folder / (name + '.npz'), folder / (name + '.json')
     identity = {'config_sha256': sha(experiment.CONFIG_PATH), 'evaluation_code_sha256': sha(__file__),
+                'statistics_code_sha256': sha(ROOT / 'src/retail_recommender/ablation_statistics.py'),
                 'inputs_sha256': sha(experiment.REPORT / 'inputs.json'),
                 'artifact_sha256': record['artifact_sha256'], 'queries': len(positions)}
     if receipt.exists():
