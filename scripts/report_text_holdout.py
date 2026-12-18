@@ -98,6 +98,8 @@ The holdout contains **{result['holdout_rows']:,} vehicle/system/month rows**, *
 
 Repeated successful alerts can represent the same campaign. Precision and campaign coverage answer different questions. The selected model cannot be replaced after seeing these numbers by whichever unselected candidate would score better. Existing prior-period results are not this holdout's benchmark.
 
+![Frozen non-text and text comparison](../reports/text_holdout/holdout-comparison.png)
+
 ## Stability and uncertainty
 
 | Holdout block | Model | Positive group alerts | Campaigns caught | AP |

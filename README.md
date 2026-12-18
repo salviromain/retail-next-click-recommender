@@ -6,9 +6,11 @@ Predict which vehicle make, model, model year and component groups will receive 
 
 **Budget:** $15 total additional project spending. AWS remains in scope as a small, on-demand demonstration; no recurring deployment is planned.
 
-**Status (December 17, 2026):** completed free local screens with five model/ranking methods and timing checks. The first-component-recall target has weak incremental complaint value. An exploratory next-campaign follow-up has 16.0% alert precision versus 8.1% for its vehicle/history reference, falling to 11.0% under stricter timing. Performance varies sharply by year, uncertainty includes no AP gain, and campaign coverage is limited. Continue local validation before building the AWS pipeline. No AWS resources have been deployed.
+**Status (December 17, 2026):** completed the free local text test on previously unscored January–August 2025 forecasts. Adding TF-IDF text caught 11/48 campaigns versus 9/48 without text, but alert precision fell from 44.4% to 39.4% and average precision fell from 19.13% to 16.39%. It failed the decision rule frozen before evaluation; approximate improvement intervals include zero. Pause paid forecasting development and keep the AWS budget untouched. This does not establish how an LLM would perform. No AWS resources have been deployed.
 
 - [Start here: the project in plain English](docs/project-guide.md)
+- [Latest: fresh local text-feature test and recommendation](docs/text-holdout-findings.md)
+- [Frozen text-test protocol](docs/text-holdout-protocol.md)
 - [New: actual recall-signal feasibility findings](docs/recall-signal-findings.md)
 - [Exploratory follow-up: next recall campaign](docs/next-campaign-findings.md)
 - [Feasibility protocol and fixed study choices](docs/feasibility-protocol.md)
@@ -41,4 +43,16 @@ python scripts/write_next_campaign_report.py
 python -m unittest discover -s tests -v
 ```
 
-Aggregate results and the chart are committed under reports/feasibility/. Individual narratives, review examples and prediction rows remain local under ignored data/processed/. The December 16 guide/roadmap are planning snapshots; the December 17 feasibility findings take precedence when deciding whether to build. The inspected 2022–2023 forecast periods now form development evidence, so later work needs a new temporally separated final holdout.
+Aggregate results and charts are committed under reports/feasibility/ and reports/text_holdout/. Individual narratives, review examples, fitted artifacts and prediction rows remain local under ignored data/processed/. The December 16 guide/roadmap are planning snapshots; the latest text-test findings take precedence when deciding whether to build. The inspected 2022–2023 and January–August 2025 forecast periods now form development evidence. Further modeling needs another reserved evaluation period.
+
+The local text experiment has separate development and evaluation stages:
+
+```bash
+python scripts/check_holdout_sources.py
+python scripts/test_local_text.py develop
+# Commit the frozen selection before opening held-out results.
+python scripts/test_local_text.py evaluate
+MPLCONFIGDIR=.mplconfig python scripts/report_text_holdout.py
+```
+
+Development refuses to overwrite an existing selection. In this checkout the experiment is already complete; use `evaluate --reproduce` only with the original ignored fitted artifacts and matching raw archives. Exact source URLs/hashes and all validation candidates are saved in reports/text_holdout/selection.json; the fresh complaint archive is recorded in holdout-results.json. Do not refresh sources or retune models and describe the same 2025 period as untouched. A clean clone retains the aggregate audit, but needs the original local artifacts and source snapshots to reproduce predictions.

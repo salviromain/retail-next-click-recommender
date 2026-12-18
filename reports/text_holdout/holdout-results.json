@@ -1,0 +1,233 @@
+{
+  "evaluated_at_utc": "2026-12-18T02:52:35.769654+00:00",
+  "selection_sha256": "cce8c918606a593bc0e74b2bf1ddec07756f4fd59afb269fac5fedd91c7c4c9d",
+  "config": {
+    "version": "1.0",
+    "purpose": "Locked local TF-IDF comparison on a previously unscored 2025 holdout",
+    "scope_from": "config/feasibility.json",
+    "target": "Next newly reported vehicle/component campaign within 365 days",
+    "snapshot_as_of": "2026-12-16",
+    "outcome_delay_buffer_days": 90,
+    "train_start": "2016-01-31",
+    "train_end": "2021-09-30",
+    "validation_start": "2023-01-31",
+    "validation_end": "2023-09-30",
+    "refit_start": "2016-01-31",
+    "refit_end": "2023-09-30",
+    "holdout_start": "2025-01-31",
+    "holdout_end": "2025-08-31",
+    "scenario": {
+      "name": "no_recall_mentions_lag90",
+      "exclude_recall_mentions": true,
+      "availability_lag_days": 90
+    },
+    "text": {
+      "method": "TF-IDF word unigrams/bigrams; L2-normalized sum of unique complaint vectors in the same trailing 365-day window as structured counts",
+      "max_features": 6000,
+      "min_df": 10,
+      "max_df": 0.95,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "sublinear_tf": true,
+      "regularization_C": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "text_weights": [
+        1.0,
+        3.0
+      ],
+      "masking": "Mask predefined make/model names, campaign codes, URLs, long identifiers and standalone numbers. Do not fit a tokenizer or vocabulary on holdout text."
+    },
+    "baselines": [
+      "complaint_count",
+      "complaint_growth",
+      "structured_logistic_C0.1",
+      "structured_logistic_C1",
+      "structured_logistic_C10",
+      "structured_boosting"
+    ],
+    "selection": "Within each model class choose maximum distinct campaigns caught at 20 group alerts/month on validation; break ties using average precision then alert precision. No 2025 scoring until selection and refit artifacts are frozen.",
+    "alerts_per_month": 20,
+    "seed": 2718,
+    "decision_rule": {
+      "promising_candidate": "At least 2 extra campaigns over the validation-selected best non-text baseline, at least 10% relative AP gain, and no more than 2 percentage points loss in alert precision.",
+      "stronger_evidence": "Promising candidate plus descriptive paired campaign-recall interval above zero, with adequate campaign support and explicit dependence caveats.",
+      "otherwise": "Mixed or negative evidence; do not substitute another text candidate after inspecting the holdout. No AWS spending based on a post-hoc winner."
+    },
+    "limitations": [
+      "Fresh performance period, not prospective historical snapshots; original records and recall scope can be revised.",
+      "Only 8 held-out forecast months and the same narrow vehicle/component roster.",
+      "Related campaigns and repeated vehicle families violate simple independence assumptions.",
+      "No LLM, pretrained embeddings, Bedrock calls, or other paid service."
+    ]
+  },
+  "fresh_source": {
+    "url": "https://static.nhtsa.gov/odi/ffdd/cmpl/COMPLAINTS_RECEIVED_2025-2026.zip",
+    "downloaded_at_utc": "2026-12-18T02:36:25.913129+00:00",
+    "http_status": 200,
+    "last_modified": "Thu, 17 Dec 2026 09:29:51 GMT",
+    "etag": "\"f80ea4bf6c18e434913050527ed8a23d\"",
+    "sha256": "99cdd851662df2f99bbd9eb7381df71f610460f71c1df2bcbbc0198fda35bc8a",
+    "bytes": 47100466,
+    "eligible_parsed_rows": 16271,
+    "parse_audit": {
+      "field_counts": {
+        "51": 226785
+      },
+      "malformed_rows": 0,
+      "rows_with_decode_replacement": 2,
+      "archive_members": [
+        "COMPLAINTS_RECEIVED_2025-2026.txt"
+      ],
+      "physical_rows": 226785
+    }
+  },
+  "models": {
+    "structured_logistic_C0.1": {
+      "rows": 32384,
+      "positive_rows": 716,
+      "prevalence": 0.022109683794466404,
+      "average_precision": 0.1913479191551363,
+      "months": 8,
+      "alerts": 160,
+      "true_positive_group_alerts": 71,
+      "precision_at_20": 0.44375,
+      "random_expected_precision_at_20": 0.022102618312705984,
+      "distinct_positive_campaigns": 48,
+      "campaigns_caught": 9,
+      "campaign_recall_at_20": 0.1875,
+      "median_first_alert_lead_days_caught_campaigns": 262.0,
+      "positive_groups_with_no_component_complaint365": 135,
+      "largest_campaign_positive_row_share": 0.1564245810055866
+    },
+    "text_C1_weight1": {
+      "rows": 32384,
+      "positive_rows": 716,
+      "prevalence": 0.022109683794466404,
+      "average_precision": 0.16394443103733217,
+      "months": 8,
+      "alerts": 160,
+      "true_positive_group_alerts": 63,
+      "precision_at_20": 0.39375,
+      "random_expected_precision_at_20": 0.022102618312705984,
+      "distinct_positive_campaigns": 48,
+      "campaigns_caught": 11,
+      "campaign_recall_at_20": 0.22916666666666666,
+      "median_first_alert_lead_days_caught_campaigns": 272.0,
+      "positive_groups_with_no_component_complaint365": 135,
+      "largest_campaign_positive_row_share": 0.1564245810055866
+    }
+  },
+  "aws_spend_usd": 0.0,
+  "selected_text": "text_C1_weight1",
+  "selected_baseline": "structured_logistic_C0.1",
+  "selected_structured_logistic": "structured_logistic_C0.1",
+  "paired_campaign_recall_difference": {
+    "campaigns": 48,
+    "point_difference": 0.041666666666666664,
+    "interval": [
+      -0.0625,
+      0.14583333333333334
+    ],
+    "caution": "Paired administrative-campaign bootstrap conditional on frozen alerts; related campaigns are not independent. Descriptive only."
+  },
+  "paired_ap_difference": {
+    "method": "Paired vehicle-model-family cluster bootstrap, fixed predictions, 200 replicates; campaigns spanning families remain dependent and intervals are approximate.",
+    "difference_average_precision": -0.02740348811780413,
+    "percentile_95_interval": [
+      -0.08867024158847751,
+      0.011416438092356259
+    ]
+  },
+  "blocks": {
+    "January-April": {
+      "structured_logistic_C0.1": {
+        "rows": 16176,
+        "positive_rows": 212,
+        "prevalence": 0.013105835806132542,
+        "average_precision": 0.16917663302420802,
+        "months": 4,
+        "alerts": 80,
+        "true_positive_group_alerts": 30,
+        "precision_at_20": 0.375,
+        "random_expected_precision_at_20": 0.013106949281884711,
+        "distinct_positive_campaigns": 32,
+        "campaigns_caught": 6,
+        "campaign_recall_at_20": 0.1875,
+        "median_first_alert_lead_days_caught_campaigns": 173.0,
+        "positive_groups_with_no_component_complaint365": 26,
+        "largest_campaign_positive_row_share": 0.09433962264150944
+      },
+      "text_C1_weight1": {
+        "rows": 16176,
+        "positive_rows": 212,
+        "prevalence": 0.013105835806132542,
+        "average_precision": 0.15488777309789897,
+        "months": 4,
+        "alerts": 80,
+        "true_positive_group_alerts": 29,
+        "precision_at_20": 0.3625,
+        "random_expected_precision_at_20": 0.013106949281884711,
+        "distinct_positive_campaigns": 32,
+        "campaigns_caught": 5,
+        "campaign_recall_at_20": 0.15625,
+        "median_first_alert_lead_days_caught_campaigns": 216.0,
+        "positive_groups_with_no_component_complaint365": 26,
+        "largest_campaign_positive_row_share": 0.09433962264150944
+      }
+    },
+    "May-August": {
+      "structured_logistic_C0.1": {
+        "rows": 16208,
+        "positive_rows": 504,
+        "prevalence": 0.031095755182625865,
+        "average_precision": 0.23322847459929769,
+        "months": 4,
+        "alerts": 80,
+        "true_positive_group_alerts": 41,
+        "precision_at_20": 0.5125,
+        "random_expected_precision_at_20": 0.031098287343527254,
+        "distinct_positive_campaigns": 39,
+        "campaigns_caught": 5,
+        "campaign_recall_at_20": 0.1282051282051282,
+        "median_first_alert_lead_days_caught_campaigns": 265.0,
+        "positive_groups_with_no_component_complaint365": 109,
+        "largest_campaign_positive_row_share": 0.2222222222222222
+      },
+      "text_C1_weight1": {
+        "rows": 16208,
+        "positive_rows": 504,
+        "prevalence": 0.031095755182625865,
+        "average_precision": 0.1947310852006435,
+        "months": 4,
+        "alerts": 80,
+        "true_positive_group_alerts": 34,
+        "precision_at_20": 0.425,
+        "random_expected_precision_at_20": 0.031098287343527254,
+        "distinct_positive_campaigns": 39,
+        "campaigns_caught": 7,
+        "campaign_recall_at_20": 0.1794871794871795,
+        "median_first_alert_lead_days_caught_campaigns": 348.0,
+        "positive_groups_with_no_component_complaint365": 109,
+        "largest_campaign_positive_row_share": 0.2222222222222222
+      }
+    }
+  },
+  "campaigns_shared_with_refit": [],
+  "identical_normalized_text_hashes_shared_with_refit": 16,
+  "unique_holdout_normalized_texts": 14551,
+  "holdout_rows": 32384,
+  "holdout_months": 8,
+  "positive_prevalence": 0.022109683794466404,
+  "vocabulary_fit_available_date_max": 738793,
+  "decision": {
+    "meets_promising_candidate_rule": false,
+    "relative_average_precision_gain": -0.14321288801466725,
+    "meets_stronger_interval_rule": false,
+    "note": "Apply frozen criteria; no replacement model is selected after this test."
+  }
+}
