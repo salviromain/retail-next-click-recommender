@@ -8,23 +8,23 @@ The goal is a defensible retail recommendation experiment and a bounded AWS serv
 | 1. Project structure | Make task, evaluation, budget and work sequence clear | Active docs, fixed configuration, GitHub structure | Implemented; draft PR stack under review |
 | 2. Modeling dataset | Build leakage-controlled prefix/next-click examples | Split manifest, count checks, development-only snapshot | Complete |
 | 3. Strong retrieval | Retrieve useful candidates and establish references | Eight references plus same-cohort causal refresh comparison | Complete; daily refresh materially improves coverage |
-| 4. Learned ranking | Test whether ordering improves using the same pool | Logistic/LightGBM comparisons, retrained feature-family ablation, runtime | Development comparisons complete; final selection/release freeze remains separate |
-| 5. Final evaluation | Test selected models once on later sessions | Committed freeze, final table, intervals, daily/slice analysis | Reserved |
+| 4. Learned ranking | Test whether ordering improves using the same pool | Logistic/LightGBM comparisons, retrained feature-family ablation, runtime | Complete; selected v3 model retained |
+| 5. Final evaluation | Test selected models once on later sessions | Committed freeze, final table, intervals, daily/slice analysis | Complete; +1.61-point gain, below two-point target |
 | 6. Local serving | Match offline behavior in a callable interface | Contract, deterministic replay, size/memory/latency | Planned |
 | 7. AWS demonstration | Exercise reproducible model serving under budget | Private S3 + authenticated Lambda, parity, charges, teardown | Planned |
 | 8. Portfolio finish | Explain what worked, what failed and why | Model card, concise report, architecture, recorded demo | Planned |
 
 ## What would be attractive
 
-Current evidence: [frozen baselines](temporal-baseline-findings.md), [daily refresh comparison](retrieval-refresh-findings.md) and [causal learned reranking](learned-reranking-findings.md). Refresh improves coverage substantially; supervised ordering adds +1.63 mean-session Hit@10 points on development stress, with better MRR and different-item Hit@10. Training features were regenerated from nine historical snapshots. No final period or AWS resources were used.
+Development evidence: [frozen baselines](temporal-baseline-findings.md), [daily refresh comparison](retrieval-refresh-findings.md) and [causal learned reranking](learned-reranking-findings.md). Refresh improves coverage substantially; supervised ordering adds +1.63 mean-session Hit@10 points on development stress. Training features were regenerated from nine historical snapshots. Those studies excluded final data and used no AWS.
 
 The [feature-family ablation](feature-ablation-findings.md) is also complete: ten predeclared fits, exact full-model reproduction, all variants on both development weeks, paired/simultaneous intervals and independent replay. Transitions give the clearest conditional contribution; smaller changes in other families do not establish a replacement model. Retrieval and the selected v3 model remain unchanged.
 
-A strong outcome would show an actual final-period reranking gain over both the matched candidate order and the strongest behavioral reference. Our aspirational criterion is at least two absolute mean-session Hit@10 points with limited secondary-metric loss and a positive descriptive paired interval. The current development gain is positive but below that threshold; no final result is established.
+The [frozen final test](final-evaluation-findings.md) now shows +1.61 mean-session Hit@10 points over fusion on 50,000 sampled visits, with a descriptive paired 95% interval of +1.48 to +1.74 points, better MRR and better different-item Hit@10. Both required references coincide with fusion. This confirms a modest directional gain while falling short of the aspirational two-point criterion. It is a sampled, sequentially refreshed temporal evaluation; ranker weights were unchanged and earlier completed final visits could enter later retrieval snapshots as predeclared. AWS spending remains $0.
 
 The most useful evidence is a table separating candidate coverage from ranking, a clear later-period test, honest unfamiliar/rare-item failures, feature ablations, and measured serving cost/latency. A recorded AWS inference and teardown demonstrates practical delivery without ongoing hosting expense.
 
-A sound result may select transitions or neighbors over the learned ranker. Explain the tradeoff and serve the selected model. Do not hide failed experiments or imply that an offline next-click gain increased retail sales.
+Preserve the model selected before final access and explain its measured tradeoffs. Do not substitute another model after final inspection or imply that the offline next-click gain increased retail sales.
 
 ## Relationship to the portfolio
 
@@ -34,12 +34,12 @@ Connect the business explanation to retail product discovery and the user's reta
 
 ## Honest resume wording
 
-Today: “Audited 33 million retail clicks and built a time-correct retrieval/reranking pipeline; learned ordering improved mean-session Hit@10 by 1.63 points over refreshed fusion on a later development cohort.” Keep the development qualifier and do not imply AWS deployment has happened.
+Today: “Audited 33 million retail clicks and built a time-correct retrieval/reranking pipeline; the frozen model improved mean-session Hit@10 by 1.61 points over strong fusion on a predeclared 50,000-session final temporal test.” Keep the sampled temporal-evaluation context and do not imply AWS deployment has happened.
 
 After completion: replace placeholders only with measured values — “Built a session-based recommender with [actual final gain] over [selected reference], served through [AWS services actually used] at [measured latency/cost].” Do not publish the bracketed template as an achievement.
 
 ## Working order
 
-Finish one milestone before expanding scope. Keep each experiment in a new run directory with source/config/code hashes. Update GitHub issues with actual completion evidence; leave final evaluation locked until model choices are frozen. Read the [step-by-step plan](project-plan.md) for concrete acceptance criteria.
+Finish one milestone before expanding scope. Keep each experiment in a new run directory with source/config/code hashes. Final evaluation is complete and guarded against repeats; package the unchanged selected model and verify serving parity on development sessions next. Update GitHub issues with actual evidence. Read the [step-by-step plan](project-plan.md) for concrete acceptance criteria.
 
 The [GitHub backlog](github-roadmap.md) links each next deliverable and its acceptance criteria.

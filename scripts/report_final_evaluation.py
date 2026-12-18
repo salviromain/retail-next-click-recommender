@@ -66,9 +66,11 @@ def main():
     axes[1].errorbar(gains,np.arange(3),xerr=error,fmt='o',capsize=4,color='#087f8c')
     axes[1].set_yticks(np.arange(3),[p[0] for p in periods]);axes[1].invert_yaxis()
     axes[1].axvline(0,color='#687788',linewidth=1)
-    axes[1].axvline(2,color='#c86b29',linestyle='--',label='Two-point strong-result target')
+    axes[1].axvline(2,color='#c86b29',linestyle='--')
+    axes[1].annotate('2-point strong-result target',xy=(2,.5),xycoords=('data','axes fraction'),
+                     xytext=(-5,0),textcoords='offset points',rotation=90,ha='right',va='center',fontsize=8,color='#a7531b')
     axes[1].set_xlabel('Learner minus fusion Hit@10 (percentage points)')
-    axes[1].set_title('Gain across separate temporal cohorts');axes[1].legend(loc='best',fontsize=8)
+    axes[1].set_title('Gain across separate temporal cohorts')
     for ax in axes:
         ax.grid(axis='y' if ax is axes[0] else 'x',alpha=.18);ax.set_axisbelow(True)
     fig.suptitle('Frozen selected model: final temporal evaluation',fontsize=13)
@@ -128,6 +130,11 @@ def main():
             lines.append(f"| {label} | {a['sessions']:,} | {a['queries']:,} | {pct(b['mean_session_hit_at_10'])} | {pct(a['mean_session_hit_at_10'])} | {100*(a['mean_session_hit_at_10']-b['mean_session_hit_at_10']):+.2f} pp |")
         else:
             lines.append(f'| {label} | 0 | 0 | — | — | — |')
+    partial=result['sensitivity']['partial_prediction_date']
+    if partial['learner']['overall']['queries']:
+        p=partial['paired']['mean_session_hit10_difference'];ci=p['percentile_95_interval']
+        interpretation='includes zero' if ci[0]<=0<=ci[1] else 'does not include zero'
+        lines += ['',f"The partial date has only **{partial['learner']['overall']['sessions']:,} visits / {partial['learner']['overall']['queries']:,} queries**. Its Hit@10 change is **{100*p['difference']:+.2f} points**, with a wide descriptive 95% interval **[{100*ci[0]:+.2f}, {100*ci[1]:+.2f}] points** that {interpretation}. Keep this small, uncertain slice visible; the complete-day sensitivity leaves the overall gain essentially unchanged."]
     lines += ['', '| Prediction date, UTC | Queries | Fusion mean-session Hit@10 | Learner | Gain |',
               '| --- | ---: | ---: | ---: | ---: |']
     for day,a in result['learner']['daily'].items():
@@ -143,7 +150,7 @@ def main():
             lines.append(f"| {label} | {a['queries']:,} | {pct(b['click_hit_at_10'])} | {pct(a['click_hit_at_10'])} |")
     lines += ['', 'The verifier independently derives the hash-selected cohort and checks every observed prefix/adjacent target, all saved candidate pools/scores/target ranks, SQL metrics, paired bootstrap intervals, all seven snapshot history memberships/catalog/support, catalog coverage and fixed real-query score reproductions. It verifies every prior report/artifact identity and the unchanged selected model. No alternate model is tested after these results.', '',
               'Intervals use 2,000 paired whole-session resamples with models fixed. Shared products, temporal dependence, training-fit uncertainty and selection uncertainty remain; this is one short historical holdout from one anonymous 2014 dataset. Rare/unseen-item slices can be small. Source IDs have no descriptive product content or persistent customer identity. Results support this offline next-click task, not live CTR, sales or calibrated probabilities.', '',
-              'The first-100 coverage field describes each method’s first 100 outputs; recall@200 is the unchanged full candidate pool. Runtime records are cached offline generation/batched scoring and exclude retrieval fitting/loading; production warm/cold serving latency remains unmeasured. AWS delivery and teardown are still pending.', '',
+              'The first-100 coverage field describes each method’s first 100 outputs; recall@200 is the unchanged full candidate pool. Runtime is offline evidence: component feature/prediction timers exclude snapshot loading, while wall_seconds_this_invocation includes loading and aggregation. The saved runtime note’s loading exclusion applies to component timers, not that wall timer. Production warm/cold serving latency remains unmeasured. AWS delivery and teardown are still pending.', '',
               '## Audit trail and safe reproduction', '',
               'The ordinary preflight/freeze/open/fit/score commands refuse to replace their completed stages. The final result exists once, with an exclusive scoring ledger. Explicit technical resume is restricted to an unfinished stage under identical committed code/data/model/config and matching checkpoints. Verification and report regeneration inspect frozen outputs; they do not reopen model selection.', '',
               '```bash', '# With the original full-history release checkout and retained ignored local artifacts:',
