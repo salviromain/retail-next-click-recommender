@@ -1,0 +1,81 @@
+{
+  "verified_at_utc": "2026-12-18T17:27:50.885109+00:00",
+  "split": "validation",
+  "feature_manifest_sha256": "bbf7e567fd301e26c80ba7021d5dd65c116ee2a63f72e54a3b500cc053f27157",
+  "candidate_rows_verified": 12810000,
+  "same_original_queries": true,
+  "query_session_weights_sum_to_one": true,
+  "no_positive_injection": true,
+  "snapshot_checks": [
+    {
+      "cutoff": "2014-09-10",
+      "strict_history_boundary": true,
+      "own_session_overlap": 0,
+      "real_query_features_recomputed": 1,
+      "source_catalog_support_recomputed": false
+    },
+    {
+      "cutoff": "2014-09-11",
+      "strict_history_boundary": true,
+      "own_session_overlap": 0,
+      "real_query_features_recomputed": 1,
+      "source_catalog_support_recomputed": false
+    },
+    {
+      "cutoff": "2014-09-12",
+      "strict_history_boundary": true,
+      "own_session_overlap": 0,
+      "real_query_features_recomputed": 1,
+      "source_catalog_support_recomputed": false
+    },
+    {
+      "cutoff": "2014-09-13",
+      "strict_history_boundary": true,
+      "own_session_overlap": 0,
+      "real_query_features_recomputed": 1,
+      "source_catalog_support_recomputed": false
+    },
+    {
+      "cutoff": "2014-09-14",
+      "strict_history_boundary": true,
+      "own_session_overlap": 0,
+      "real_query_features_recomputed": 1,
+      "source_catalog_support_recomputed": false
+    },
+    {
+      "cutoff": "2014-09-15",
+      "strict_history_boundary": true,
+      "own_session_overlap": 0,
+      "real_query_features_recomputed": 1,
+      "source_catalog_support_recomputed": false
+    },
+    {
+      "cutoff": "2014-09-16",
+      "strict_history_boundary": true,
+      "own_session_overlap": 0,
+      "real_query_features_recomputed": 1,
+      "source_catalog_support_recomputed": false
+    }
+  ],
+  "same_refreshed_baseline_ranks": true,
+  "reference_report_hashes": {
+    "reports/recommendation/daily-retrieval-refresh-v2/comparison.csv": "226939554dd2c0977890caf047dc17fe50ed1527772c681b225bc48fb1486a38",
+    "reports/recommendation/daily-retrieval-refresh-v2/development_stress.json": "39f0b9cf58d73ee81e8fa4f88f5bbf64dd5f4618b5b3361273a1c87cd1e68055",
+    "reports/recommendation/daily-retrieval-refresh-v2/fit.json": "e17c82d05bf171a9833f2bc2444e28f4a676637c822d668a72a108ea290cf159",
+    "reports/recommendation/daily-retrieval-refresh-v2/refresh-comparison.png": "859ac8f4905b9f05b0f592a6e194088d5789bbea506feea112848aa7c7a0e4b1",
+    "reports/recommendation/daily-retrieval-refresh-v2/validation.json": "de29f4d0c1ff57fdc4ed27297f7fd4aa46ba20e9dc51b2f9b91c5dbce96aafde",
+    "reports/recommendation/daily-retrieval-refresh-v2/verification.json": "72138fb8afed73f7b8827206556229edb8601a46427bd7ca4887390d9163e05f",
+    "reports/recommendation/temporal-baselines-v1/baseline-comparison.png": "b762c466f987b59bd4664a85f34dd1d54f81e0b9eab30fc275707cd68e199742",
+    "reports/recommendation/temporal-baselines-v1/baseline-selection.json": "2bee9de4c4cbe6c70cc5a59e36c12b4800be1f7c94d828a76cca24c6f5760a2c",
+    "reports/recommendation/temporal-baselines-v1/catalog-diagnostics.json": "54219c3c79f6f96e97f8834371abe4aa65780bc6a19330016ff1ca844247d9d8",
+    "reports/recommendation/temporal-baselines-v1/comparison.csv": "b227e40c819e8ea97c55f564d2b3d8ee590aab2d1c34becf9adf9b9de8c0948b",
+    "reports/recommendation/temporal-baselines-v1/dataset.json": "7b42e3c3a3bb74eb4c397c6a041660175a14d9b6a4948a2dbdab9c016dac787a",
+    "reports/recommendation/temporal-baselines-v1/development_stress.json": "53a1bd39085fc920c760cede8aae2baa8d64d575914820e5f01c5139130acb2b",
+    "reports/recommendation/temporal-baselines-v1/fit.json": "aeaecf1739b1fde81fefdf7ff9c811f73680b23ffacf600c4804a1eee6cbdf0e",
+    "reports/recommendation/temporal-baselines-v1/training-export.json": "163a119e15829f69aa21e83ba742090a87a956edfea2533142cfc688bf972e18",
+    "reports/recommendation/temporal-baselines-v1/validation.json": "e3f36673f147679931d3fe019e75874729cb3788853977625549d313af543bee",
+    "reports/recommendation/temporal-baselines-v1/verification.json": "b82e19965cc3fa209812a316f4c13de3908a26fde4a132361631b9afee7fec5d"
+  },
+  "final_accessed": false,
+  "aws_spend_usd": 0.0
+}

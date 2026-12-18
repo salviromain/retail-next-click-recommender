@@ -147,7 +147,7 @@ def verify_results():
                         'contributions':{FEATURES[j]:float(contributions[i,j]) for j in strongest}})
     write_json(LOCAL/'learned-explanation-example.json',{'query_id':frame.query_id,'model':selection['selected_learner'],
         'top_three':example,'additive_score_check_passed':True,'warning':'Local development example; contributions are not causal or calibrated probabilities.'})
-    importance_frame=pd.DataFrame({'feature':FEATURES,'importance':importance,'type':kind}).sort_values('importance',ascending=False)
+    importance_frame=pd.DataFrame({'feature':FEATURES,'importance':importance,'absolute_importance':np.abs(importance),'type':kind}).sort_values('absolute_importance',ascending=False)
     importance_frame.to_csv(REPORT/'feature-importance.csv',index=False)
     assert con.execute("SELECT count(*) FROM events WHERE ts>='2014-09-24'").fetchall()[0][0]==0
     con.close()
