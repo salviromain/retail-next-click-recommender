@@ -1,0 +1,73 @@
+{
+  "opened_at_utc": "2026-12-18T20:36:41.689677+00:00",
+  "counts": {
+    "eligible_sessions": 171680,
+    "eligible_queries": 543545,
+    "selected_sessions": 50000,
+    "selected_queries": 158902,
+    "pairs_excluded_for_ambiguity": 109,
+    "sessions_with_no_eligible_pair": 59170,
+    "final_start_boundary_crossing_sessions": 29
+  },
+  "session_start_days": [
+    {
+      "snapshot_cutoff": "2014-09-24",
+      "queries": 38666,
+      "sessions": 12941,
+      "minimum_start": "2014-09-24 00:01:46.475000",
+      "maximum_target": "2014-09-25 01:07:11.858000"
+    },
+    {
+      "snapshot_cutoff": "2014-09-25",
+      "queries": 35935,
+      "sessions": 12550,
+      "minimum_start": "2014-09-25 00:00:04.548000",
+      "maximum_target": "2014-09-26 01:04:27.862000"
+    },
+    {
+      "snapshot_cutoff": "2014-09-26",
+      "queries": 27833,
+      "sessions": 9103,
+      "minimum_start": "2014-09-26 00:00:46.068000",
+      "maximum_target": "2014-09-27 00:18:38.640000"
+    },
+    {
+      "snapshot_cutoff": "2014-09-27",
+      "queries": 26722,
+      "sessions": 7311,
+      "minimum_start": "2014-09-27 00:01:50.030000",
+      "maximum_target": "2014-09-28 01:22:17.519000"
+    },
+    {
+      "snapshot_cutoff": "2014-09-28",
+      "queries": 13435,
+      "sessions": 3626,
+      "minimum_start": "2014-09-28 00:00:06.386000",
+      "maximum_target": "2014-09-29 02:06:34.427000"
+    },
+    {
+      "snapshot_cutoff": "2014-09-29",
+      "queries": 15846,
+      "sessions": 4314,
+      "minimum_start": "2014-09-29 00:00:12.169000",
+      "maximum_target": "2014-09-30 00:47:10.855000"
+    },
+    {
+      "snapshot_cutoff": "2014-09-30",
+      "queries": 465,
+      "sessions": 155,
+      "minimum_start": "2014-09-30 00:00:20.478000",
+      "maximum_target": "2014-09-30 02:58:45.371000"
+    }
+  ],
+  "maximum_observed_event": "2014-09-30 02:59:59.430000",
+  "freeze_sha256": "eff4084975b7ba188e4bfee69d1effca63c953ab35bf074c205957d4eedb13bd",
+  "access_sha256": "000cd302a17f5e1556b749ea55dc632a238722e9db1306e28be653b8d46b05cd",
+  "database_sha256": "e3cde34a889c9266f33aa11811a1b06e181b39434139abbd8f3aff6fe53a26bc",
+  "query_file_sha256": "ca9d8c7e9d272251b86743b621e3d9ac3deb587e401653fa8e9d2e7de54367c4",
+  "seconds": 2.6477627090062015,
+  "source_audit_database_sha256": "1613022d93d604371196afd67f6316c9ac8fb7799720d2f9c8afa46ef7584bc7",
+  "final_accessed": true,
+  "final_scored": false,
+  "aws_spend_usd": 0.0
+}
