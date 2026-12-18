@@ -1,0 +1,149 @@
+{
+  "version": "4.0",
+  "run_id": "reranking-feature-ablation-v4",
+  "reference_run": "causal-learned-reranking-v3",
+  "question": "Which feature families contribute conditional predictive value to the fixed selected reranker?",
+  "families": {
+    "fusion_order": [
+      "fusion_rank"
+    ],
+    "transitions": [
+      "transition_rank",
+      "transition_score",
+      "time_decay_transition_rank",
+      "time_decay_transition_score"
+    ],
+    "item_neighbors": [
+      "cooccurrence_cosine_rank",
+      "cooccurrence_cosine_score",
+      "cooccurrence_shrunk_rank",
+      "cooccurrence_shrunk_score"
+    ],
+    "session_neighbors": [
+      "session_knn_rank",
+      "session_knn_score"
+    ],
+    "prefix_repeat": [
+      "candidate_in_prefix",
+      "candidate_is_last",
+      "prefix_occurrences",
+      "prefix_distance",
+      "prefix_rank",
+      "prefix_score"
+    ],
+    "popularity": [
+      "training_clicks",
+      "training_session_support",
+      "popularity_rank",
+      "popularity_score"
+    ],
+    "session_context": [
+      "observed_prefix_length",
+      "elapsed_seconds"
+    ]
+  },
+  "variants": [
+    {
+      "name": "full_reproduction",
+      "kind": "control",
+      "drop_families": []
+    },
+    {
+      "name": "without_fusion_order",
+      "kind": "leave_one_family_out",
+      "drop_families": [
+        "fusion_order"
+      ]
+    },
+    {
+      "name": "without_transitions",
+      "kind": "leave_one_family_out",
+      "drop_families": [
+        "transitions"
+      ]
+    },
+    {
+      "name": "without_item_neighbors",
+      "kind": "leave_one_family_out",
+      "drop_families": [
+        "item_neighbors"
+      ]
+    },
+    {
+      "name": "without_session_neighbors",
+      "kind": "leave_one_family_out",
+      "drop_families": [
+        "session_neighbors"
+      ]
+    },
+    {
+      "name": "without_prefix_repeat",
+      "kind": "leave_one_family_out",
+      "drop_families": [
+        "prefix_repeat"
+      ]
+    },
+    {
+      "name": "without_popularity",
+      "kind": "leave_one_family_out",
+      "drop_families": [
+        "popularity"
+      ]
+    },
+    {
+      "name": "without_session_context",
+      "kind": "leave_one_family_out",
+      "drop_families": [
+        "session_context"
+      ]
+    },
+    {
+      "name": "fusion_only",
+      "kind": "supplementary_control",
+      "keep_families": [
+        "fusion_order"
+      ]
+    },
+    {
+      "name": "without_fusion_and_transitions",
+      "kind": "joint_removal",
+      "drop_families": [
+        "fusion_order",
+        "transitions"
+      ]
+    }
+  ],
+  "learner": "Frozen v3 validation-selected lambdarank_leaves15_trees200 with identical hyperparameters; no tuning, early stopping, model selection or deployment promotion.",
+  "training_split": "ranker_train",
+  "evaluation_splits": [
+    "validation",
+    "development_stress"
+  ],
+  "data_policy": "Reuse verified v3 matrices, candidate pools, query cohorts, labels, session weights and causal daily snapshots. No generator rebuilding or raw-source/final reader.",
+  "training_policy": "Refit each variant on identical 43636 retrieved-target groups (8727200 candidate rows), omitting only the same 6363 miss groups from optimization. Keep every evaluation query and miss.",
+  "preprocessing": "Reuse the retained columns of the v3 training-only mean/std; these columnwise statistics equal recomputation on identical optimization rows. Recompute/verify all scaler statistics from sealed training matrices. Never zero-fill removed features; remove columns and retrain.",
+  "determinism_control": "Full reproduction must have exactly the same LightGBM booster text SHA256 as the original selected model before any ablated fit. Its ranks must reproduce every saved v3 query on both development periods.",
+  "tie_policy": "Preserve original fusion order for exactly tied learned scores, identically to v3. Fixed pool membership, candidate row order and this tie-break still carry fusion/source information when those input columns are removed. Report target-score ties across the top-ten boundary and optimistic/pessimistic tie-bound metrics.",
+  "contrasts": "Report every predeclared variant on both already-inspected development periods: gain vs fixed fusion order and full-model minus ablated-model Hit@10 loss. Positive loss means removal hurts. Never choose a winner or change the v3 selected model from these diagnostics.",
+  "primary_metric": "mean_session_hit_at_10",
+  "secondary_metrics": [
+    "mean_session_mrr_at_10",
+    "click_hit_at_10",
+    "click_mrr_at_10",
+    "different_item_click_hit_at_10",
+    "candidate_recall_at_200",
+    "daily_and_prefix_repeat_unseen_slices"
+  ],
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 2718,
+    "unit": "paired whole sessions",
+    "pointwise_intervals": 0.95,
+    "simultaneous_contrasts": "Seven leave-one-family-out and one joint-removal loss vs full within each period. Shared resamples; use 95th percentile of maximum absolute centered bootstrap error divided by each contrast bootstrap standard deviation. Report observed loss plus/minus that critical value times the standard deviation. Degenerate zero-variance contrasts keep their observed point value. No correction across the two inspected periods. Descriptive, not causal or confirmatory."
+  },
+  "cpu_threads_per_fit": 2,
+  "seed": 2718,
+  "final_access": false,
+  "aws_spend_usd": 0,
+  "limitations": "Correlated predictors can substitute; low drop-column loss does not prove a source useless. Retrieval membership and tie-break are held fixed. Fixed hyperparameters measure dependence of this selected recipe, not the best possible model under each subset. These data are development evidence."
+}
