@@ -17,6 +17,8 @@ flowchart LR
 
 Audit/download, development-only temporal preparation, behavioral retrieval baselines and candidate-feature export are implemented. The learned-ranking experiment has its own [fixed protocol](learned-reranking-protocol.md), historical feature exports, grouped CPU learners and independent verification. The serving API and AWS deployment remain planned.
 
+The [learned comparison](learned-reranking-findings.md) measures +1.63 mean-session Hit@10 points on later development sessions, below the two-point strong-result target. Its selected model and training-only scaler stay unchanged after validation. Additive score contributions are verified locally; serving parity and latency are still future work.
+
 The [daily refresh experiment](retrieval-refresh-findings.md) rebuilds all sources from sessions completed before the visit's start-day cutoff. It preserves v1 and materially increases candidate coverage. The supervised experiment regenerates training features from nine matching historical snapshots and reuses the verified 14 evaluation snapshots.
 
 Keep source bytes and individual events locally. Use compact, versioned outputs: generator tables, item-index mapping, static features, selected ranker/preprocessing, candidate policy and manifest. Each run gets separate ignored data/processed/recommendation/runs/<run-id>/ artifacts and aggregate reports/recommendation/<run-id>/ evidence. No credentials or individual shopping sequences go into Git.

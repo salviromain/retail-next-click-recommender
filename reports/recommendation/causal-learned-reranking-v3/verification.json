@@ -1,0 +1,22 @@
+{
+  "verified_at_utc": "2026-12-18T17:50:24.763726+00:00",
+  "verifier_code_sha256": "907b73f400fcb3f11a9e267a2f60863c2d2af75c290bff22b175c4eb2afff6a7",
+  "models_manifest_sha256": "dadc72fdc7efbc9bc96ee4401a1266fea627d0298af67ef6487fe416e410c342",
+  "selection_sha256": "078010a6693af58c920c4e578d8d566b6e126da9c73f8fdd04e2c60c406b7bed",
+  "validation_sha256": "eb826ad52d93e8c0929d045b5771e9bcde7a1a2d23fda4000a890ea9ca750765",
+  "stress_sha256": "c5bb953148ed43b264d4a183c69ee7e5e4b98179c22cdb72bc83ad64e6a02291",
+  "independent_sql_metrics_recomputed": true,
+  "same_candidate_coverage_for_all_learners": true,
+  "selected_real_query_rank_reproduced": true,
+  "additive_explanation_verified": true,
+  "stress_not_used_for_selection_or_refit": true,
+  "reference_reports_unchanged": true,
+  "training_matrix_hashes_verified": true,
+  "validation_selection_independently_recomputed": true,
+  "feature_importance_sha256": "9c385c06e87b51d2961db41da22c77f4a52648f34c09d1368b60b39abf65d9a7",
+  "local_explanation_sha256": "5aca0391a0be8e36409b25c9820510008759a7e4f4da044daefcee30d54daf57",
+  "final_event_rows": 0,
+  "final_target_rows": 0,
+  "final_accessed": false,
+  "aws_spend_usd": 0.0
+}

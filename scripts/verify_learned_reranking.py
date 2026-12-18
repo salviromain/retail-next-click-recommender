@@ -118,14 +118,15 @@ def verify_results():
         names=list(result['learners']) if split=='validation' else ['selected_learner']
         for name in names:
             field=name+'_rank'
+            sql_field='"'+field.replace('"','""')+'"'
             saved=result['learners'][name]['overall'] if split=='validation' else result['learner']['overall']
-            actual=con.execute(f'''SELECT avg(cast({field} BETWEEN 1 AND 10 AS DOUBLE)),
-                avg(cast({field}>0 AS DOUBLE)),avg(CASE WHEN {field} BETWEEN 1 AND 10 THEN 1.0/{field} ELSE 0 END) FROM predictions''').fetchall()[0]
+            actual=con.execute(f'''SELECT avg(cast({sql_field} BETWEEN 1 AND 10 AS DOUBLE)),
+                avg(cast({sql_field}>0 AS DOUBLE)),avg(CASE WHEN {sql_field} BETWEEN 1 AND 10 THEN 1.0/{sql_field} ELSE 0 END) FROM predictions''').fetchall()[0]
             for metric,value in zip(['click_hit_at_10','candidate_recall_at_200','click_mrr_at_10'],actual):
                 assert np.isclose(saved[metric],value),(split,name,metric)
             macro=con.execute(f'''SELECT avg(h),avg(m) FROM (SELECT session_id,
-                avg(cast({field} BETWEEN 1 AND 10 AS DOUBLE)) h,
-                avg(CASE WHEN {field} BETWEEN 1 AND 10 THEN 1.0/{field} ELSE 0 END) m
+                avg(cast({sql_field} BETWEEN 1 AND 10 AS DOUBLE)) h,
+                avg(CASE WHEN {sql_field} BETWEEN 1 AND 10 THEN 1.0/{sql_field} ELSE 0 END) m
                 FROM predictions GROUP BY session_id)''').fetchall()[0]
             assert np.isclose(saved['mean_session_hit_at_10'],macro[0])
             assert np.isclose(saved['mean_session_mrr_at_10'],macro[1])
@@ -171,12 +172,15 @@ def verify_results():
     assert con.execute("SELECT count(*) FROM queries WHERE target_time>='2014-09-24'").fetchall()[0][0]==0
     con.close()
     write_json(REPORT/'verification.json',{'verified_at_utc':dt.datetime.now(dt.timezone.utc).isoformat(),
+        'verifier_code_sha256':sha(__file__),
         'models_manifest_sha256':sha(REPORT/'models.json'),'selection_sha256':sha(REPORT/'selection.json'),
         'validation_sha256':sha(REPORT/'validation.json'),'stress_sha256':sha(REPORT/'development_stress.json'),
         'independent_sql_metrics_recomputed':True,'same_candidate_coverage_for_all_learners':True,
         'selected_real_query_rank_reproduced':True,'additive_explanation_verified':True,
         'stress_not_used_for_selection_or_refit':True,'reference_reports_unchanged':True,
         'training_matrix_hashes_verified':True,'validation_selection_independently_recomputed':True,
+        'feature_importance_sha256':sha(REPORT/'feature-importance.csv'),
+        'local_explanation_sha256':sha(LOCAL/'learned-explanation-example.json'),
         'final_event_rows':0,'final_target_rows':0,'final_accessed':False,'aws_spend_usd':0.0})
     print('Independent learned-score, candidate-coverage, selection and explanation verification passed.',flush=True)
 

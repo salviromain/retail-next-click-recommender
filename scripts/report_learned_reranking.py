@@ -34,7 +34,7 @@ def main():
             rows.append({'split': split, 'kind': kind, 'method': name, **score['overall'],
                          'different_item_click_hit_at_10': score['slices']['different_next_item']['click_hit_at_10']})
     with (REPORT / 'comparison.csv').open('w', newline='') as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader(); writer.writerows(rows)
 
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.6), sharey=True)
@@ -63,6 +63,8 @@ def main():
         a = result['references']['fusion']['overall']
         b = result.get('learners', {winner: result.get('learner')})[winner]['overall']
         lines.append(f"| {label} | {pct(a['mean_session_hit_at_10'])} | {pct(b['mean_session_hit_at_10'])} | {100*(b['mean_session_hit_at_10']-a['mean_session_hit_at_10']):+.2f} pp | {a['mean_session_mrr_at_10']:.4f} / {b['mean_session_mrr_at_10']:.4f} | {pct(b['candidate_recall_at_200'])} |")
+    if reference == 'fusion':
+        lines += ['', 'Fusion is also the strongest validation-selected behavioral reference. The two named comparisons therefore use the same baseline and provide one distinct comparison.']
     lines += ['', '![Same-pool comparison](../reports/recommendation/causal-learned-reranking-v3/reranking-comparison.png)', '',
               '## Predeclared decision rule', '',
               'A strong result requires at least +2 absolute mean-session Hit@10 points against both same-pool fusion and the strongest validation-selected reference, no more than 1% relative mean-session MRR loss, no more than 2 points of different-item click Hit@10 loss, and a positive paired session-bootstrap interval.', '',
@@ -74,7 +76,12 @@ def main():
     if stress['passes_strong_rule_against_both']:
         lines += ['', '**The selected learner meets the predeclared strong-result rule on development stress.** It is a candidate for a separately frozen final evaluation, with no final result established yet.']
     else:
-        lines += ['', '**The selected learner does not meet the full predeclared strong-result rule.** Interpret individual gains and tradeoffs above; keep the refreshed behavioral reference available. Do not claim final superiority or silently select a different learner using stress scores.']
+        gain = stress['decision']['same_pool_fusion']['mean_session_hit10_gain']
+        interval = stress['paired_comparisons']['same_pool_fusion']['paired_hit10']['percentile_95_interval']
+        if gain > 0 and interval[0] > 0:
+            lines += ['', f'**Learned ordering adds a modest measured development gain: {100*gain:.2f} Hit@10 points over refreshed fusion.** The selected learner does not meet the full predeclared strong-result rule; assess the individual thresholds above. Keep the refreshed reference available and retain this frozen selection for any separately declared final evaluation.']
+        else:
+            lines += ['', '**The selected learner does not meet the full predeclared strong-result rule.** Interpret individual gains and tradeoffs above; keep the refreshed behavioral reference available. Do not claim final superiority or silently select a different learner using stress scores.']
     lines += ['', 'Intervals use 2,000 paired session-bootstrap replicates. They describe these sampled development sessions; shared items, temporal dependence and model selection limit broader inference.', '',
               '## Every declared validation model', '',
               '| Model | Mean-session Hit@10 | Mean-session MRR@10 | Click Hit@10 | Different-item click Hit@10 | Fit seconds |',
@@ -82,6 +89,11 @@ def main():
     for record in fitted['models']:
         name = record['spec']['name']; score = validation['learners'][name]; overall = score['overall']
         lines.append(f"| {name} | {pct(overall['mean_session_hit_at_10'])} | {overall['mean_session_mrr_at_10']:.4f} | {pct(overall['click_hit_at_10'])} | {pct(score['slices']['different_next_item']['click_hit_at_10'])} | {record['fit_seconds']:.1f} |")
+    runners = [n for n in validation['learners'] if n != winner]
+    runner = max(runners, key=lambda n: validation['learners'][n]['overall']['mean_session_hit_at_10'])
+    gap = validation['learners'][winner]['overall']['mean_session_hit_at_10'] - validation['learners'][runner]['overall']['mean_session_hit_at_10']
+    if gap < .001:
+        lines += ['', f'The validation Hit@10 difference between {winner} and {runner} is only {100*gap:.4f} percentage points. This does not establish a robust advantage over the neighboring configuration. We retain the frozen selection for stress; smaller-model serving tradeoffs remain to be measured.']
     lines += ['', 'Selection used mean-session Hit@10, then mean-session MRR@10, then predeclared configuration order. Only the winner was scored on stress. No validation refit or stress retuning occurred.', '',
               '## Later-period diagnostics', '',
               '| Stress slice | Queries | Fusion click Hit@10 | Learner click Hit@10 |',
@@ -104,6 +116,7 @@ def main():
               'Independent verification scans all candidate rows for unique pools, correct labels/weights and no positive injection; recomputes real features and snapshot boundaries; reproduces all eight refreshed baseline ranks on every evaluation query; recomputes learned metrics with separate SQL; and reproduces one real selected-model query and its additive explanation. Source development data contain zero final-period events. V1/v2 code and report hashes are unchanged.', '',
               '## Explaining the model', '',
               'The following global importances describe which available signals the selected model uses. Tree split gain and standardized linear coefficients have different units. Correlated signals can share or substitute importance; this is neither a causal explanation nor evidence of product quality.', '',
+              'In plain English, `fusion_rank` is the original position after combining the retrieval sources. `time_decay_transition_rank` is the position suggested by recent product-to-product click patterns. Co-occurrence signals describe products viewed in the same earlier visits, while session-neighbor signals come from earlier visits similar to the observed prefix. Global importance describes use of a signal; the local contribution example explains how those signals move an individual score.', '',
               '| Signal | Importance | Kind |', '| --- | ---: | --- |']
     with (REPORT / 'feature-importance.csv').open() as handle:
         for row in list(csv.DictReader(handle))[:10]:

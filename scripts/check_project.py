@@ -127,9 +127,11 @@ def main():
             assert checked['selection_sha256'] == sha(report / 'selection.json')
             assert checked['validation_sha256'] == selected['validation_sha256'] == sha(report / 'validation.json')
             assert checked['stress_sha256'] == sha(report / 'development_stress.json')
+            assert checked['verifier_code_sha256'] == sha(ROOT / 'scripts/verify_learned_reranking.py')
+            assert checked['feature_importance_sha256'] == sha(report / 'feature-importance.csv')
             assert len(fitted['models']) == len(ranking['models']) == 6
             assert selected['selected_learner'] in [r['spec']['name'] for r in fitted['models']]
-            assert not checked['final_accessed'] and checked['final_event_rows'] == 0
+            assert not checked['final_accessed'] and checked['final_event_rows'] == checked['final_target_rows'] == 0
             assert checked['independent_sql_metrics_recomputed'] and checked['additive_explanation_verified']
             assert not selected['stress_scores_opened']
             stress = json.loads((report / 'development_stress.json').read_text())

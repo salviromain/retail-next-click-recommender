@@ -1,0 +1,24 @@
+feature,importance,absolute_importance,type
+fusion_rank,1624623.8773298264,1624623.8773298264,tree split gain; correlated features are not independent causes
+time_decay_transition_rank,1295341.4444847107,1295341.4444847107,tree split gain; correlated features are not independent causes
+cooccurrence_shrunk_rank,128183.0613079071,128183.0613079071,tree split gain; correlated features are not independent causes
+cooccurrence_shrunk_score,52105.15715408325,52105.15715408325,tree split gain; correlated features are not independent causes
+session_knn_score,44836.149070739746,44836.149070739746,tree split gain; correlated features are not independent causes
+prefix_rank,38724.111154556274,38724.111154556274,tree split gain; correlated features are not independent causes
+session_knn_rank,32975.420424461365,32975.420424461365,tree split gain; correlated features are not independent causes
+time_decay_transition_score,28902.86328125,28902.86328125,tree split gain; correlated features are not independent causes
+cooccurrence_cosine_score,19808.978986740112,19808.978986740112,tree split gain; correlated features are not independent causes
+transition_rank,18749.301239013672,18749.301239013672,tree split gain; correlated features are not independent causes
+prefix_distance,12794.075679779053,12794.075679779053,tree split gain; correlated features are not independent causes
+transition_score,10154.536836624146,10154.536836624146,tree split gain; correlated features are not independent causes
+prefix_occurrences,5886.6443128585815,5886.6443128585815,tree split gain; correlated features are not independent causes
+training_session_support,4325.459233283997,4325.459233283997,tree split gain; correlated features are not independent causes
+observed_prefix_length,3506.508192062378,3506.508192062378,tree split gain; correlated features are not independent causes
+training_clicks,2940.8137016296387,2940.8137016296387,tree split gain; correlated features are not independent causes
+popularity_rank,2269.996883392334,2269.996883392334,tree split gain; correlated features are not independent causes
+cooccurrence_cosine_rank,2048.126196861267,2048.126196861267,tree split gain; correlated features are not independent causes
+elapsed_seconds,1787.6915969848633,1787.6915969848633,tree split gain; correlated features are not independent causes
+popularity_score,689.3617897033691,689.3617897033691,tree split gain; correlated features are not independent causes
+candidate_is_last,129.54390144348145,129.54390144348145,tree split gain; correlated features are not independent causes
+candidate_in_prefix,0.0,0.0,tree split gain; correlated features are not independent causes
+prefix_score,0.0,0.0,tree split gain; correlated features are not independent causes
