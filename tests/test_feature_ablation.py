@@ -2,10 +2,13 @@ import sys
 from pathlib import Path
 import unittest
 from unittest.mock import patch
+import numpy as np
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from retail_recommender import ablation
 from retail_recommender.data import FinalTestAccessError
+from retail_recommender.ablation_statistics import paired_contrasts, ranks_and_tie_bounds
 
 
 class AblationGuards(unittest.TestCase):
@@ -37,6 +40,26 @@ class AblationGuards(unittest.TestCase):
             read.assert_not_called()
         with self.assertRaises(ValueError):
             ablation.require_split('ranker_train', evaluation=True)
+
+    def test_boundary_ties_expose_fallback_credit_and_preserve_misses(self):
+        scores = np.tile([2.] * 9 + [1.] * 3, (3, 1))
+        fixed, optimistic, pessimistic, tied = ranks_and_tie_bounds(scores, [10, 12, 0], width=12)
+        np.testing.assert_array_equal(fixed, [10, 12, 0])
+        np.testing.assert_array_equal(optimistic, [10, 10, 0])
+        np.testing.assert_array_equal(pessimistic, [12, 12, 0])
+        np.testing.assert_array_equal(tied, [True, True, False])
+
+    def test_paired_removal_losses_weight_sessions_and_handle_degenerate_band(self):
+        frame = pd.DataFrame({'session_id': [1]*5 + [2, 3]})
+        ranks = {'fusion': np.zeros(7), 'full_reproduction': np.array([1]*5 + [0, 0]),
+                 'without_a': np.array([0]*5 + [1, 1]), 'without_b': np.array([1]*5 + [0, 0])}
+        result = paired_contrasts(frame, ranks, ['without_a', 'without_b'], replicates=200, seed=13)
+        self.assertAlmostEqual(result['variants']['without_a']['hit10_loss_vs_full'], -1/3)
+        self.assertAlmostEqual(result['variants']['without_a']['hit10_gain_vs_fusion'], 2/3)
+        self.assertEqual(result['variants']['without_b']['loss_simultaneous_95_band'], [0, 0])
+        self.assertEqual(result, paired_contrasts(frame, ranks, ['without_a', 'without_b'], replicates=200, seed=13))
+        with self.assertRaises(ValueError):
+            paired_contrasts(frame, ranks, ['without_a'], replicates=0)
 
 
 if __name__ == '__main__':
