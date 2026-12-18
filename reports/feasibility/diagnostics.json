@@ -1,0 +1,230 @@
+{
+  "logistic_ablation": {
+    "received_added_proxy": {
+      "method": "Paired vehicle-model-family cluster bootstrap, fixed predictions, 200 replicates; campaigns spanning families remain dependent and intervals are approximate.",
+      "difference_average_precision": 0.0014492598205747137,
+      "percentile_95_interval": [
+        -0.016108778703423112,
+        0.02671243843283834
+      ]
+    },
+    "exclude_recall_mentions": {
+      "method": "Paired vehicle-model-family cluster bootstrap, fixed predictions, 200 replicates; campaigns spanning families remain dependent and intervals are approximate.",
+      "difference_average_precision": 0.0006536501191620053,
+      "percentile_95_interval": [
+        -0.016081571783670107,
+        0.025144379406008673
+      ]
+    },
+    "exclude_mentions_and_lag90": {
+      "method": "Paired vehicle-model-family cluster bootstrap, fixed predictions, 200 replicates; campaigns spanning families remain dependent and intervals are approximate.",
+      "difference_average_precision": -8.460839664409248e-05,
+      "percentile_95_interval": [
+        -0.015023633875993632,
+        0.02469988967651359
+      ]
+    }
+  },
+  "test_distribution": {
+    "received_added_proxy": {
+      "vehicle_model_families": 36,
+      "distinct_positive_vehicle_component_groups": 169,
+      "largest_campaign_share_of_positive_rows": 0.10716771050800278,
+      "five_largest_campaigns_share_of_positive_rows": 0.31454418928322897,
+      "median_component_complaint365_positive": 1.0,
+      "median_component_complaint365_negative": 0.0,
+      "component_breakdown": [
+        {
+          "component": "AIR BAGS",
+          "rows": 7695,
+          "positive_rows": 385,
+          "prevalence": 0.050032488628979854,
+          "distinct_positive_campaigns": 16
+        },
+        {
+          "component": "ELECTRICAL SYSTEM",
+          "rows": 9037,
+          "positive_rows": 231,
+          "prevalence": 0.025561580170410533,
+          "distinct_positive_campaigns": 14
+        },
+        {
+          "component": "EXTERIOR LIGHTING",
+          "rows": 10590,
+          "positive_rows": 90,
+          "prevalence": 0.0084985835694051,
+          "distinct_positive_campaigns": 10
+        },
+        {
+          "component": "POWER TRAIN",
+          "rows": 9561,
+          "positive_rows": 217,
+          "prevalence": 0.022696370672523794,
+          "distinct_positive_campaigns": 17
+        },
+        {
+          "component": "SEAT BELTS",
+          "rows": 10877,
+          "positive_rows": 128,
+          "prevalence": 0.011767950721706354,
+          "distinct_positive_campaigns": 8
+        },
+        {
+          "component": "STEERING",
+          "rows": 10881,
+          "positive_rows": 129,
+          "prevalence": 0.011855527984560243,
+          "distinct_positive_campaigns": 13
+        },
+        {
+          "component": "STRUCTURE",
+          "rows": 11197,
+          "positive_rows": 223,
+          "prevalence": 0.01991604894168081,
+          "distinct_positive_campaigns": 10
+        },
+        {
+          "component": "SUSPENSION",
+          "rows": 11595,
+          "positive_rows": 34,
+          "prevalence": 0.0029322984044846917,
+          "distinct_positive_campaigns": 3
+        }
+      ]
+    },
+    "exclude_recall_mentions": {
+      "vehicle_model_families": 36,
+      "distinct_positive_vehicle_component_groups": 169,
+      "largest_campaign_share_of_positive_rows": 0.10761705101327743,
+      "five_largest_campaigns_share_of_positive_rows": 0.3158630328441649,
+      "median_component_complaint365_positive": 1.0,
+      "median_component_complaint365_negative": 0.0,
+      "component_breakdown": [
+        {
+          "component": "AIR BAGS",
+          "rows": 7643,
+          "positive_rows": 383,
+          "prevalence": 0.05011121287452571,
+          "distinct_positive_campaigns": 16
+        },
+        {
+          "component": "ELECTRICAL SYSTEM",
+          "rows": 8975,
+          "positive_rows": 231,
+          "prevalence": 0.02573816155988858,
+          "distinct_positive_campaigns": 14
+        },
+        {
+          "component": "EXTERIOR LIGHTING",
+          "rows": 10531,
+          "positive_rows": 89,
+          "prevalence": 0.008451239198556643,
+          "distinct_positive_campaigns": 10
+        },
+        {
+          "component": "POWER TRAIN",
+          "rows": 9434,
+          "positive_rows": 216,
+          "prevalence": 0.022895908416366333,
+          "distinct_positive_campaigns": 17
+        },
+        {
+          "component": "SEAT BELTS",
+          "rows": 10766,
+          "positive_rows": 128,
+          "prevalence": 0.011889281070035297,
+          "distinct_positive_campaigns": 8
+        },
+        {
+          "component": "STEERING",
+          "rows": 10752,
+          "positive_rows": 127,
+          "prevalence": 0.011811755952380952,
+          "distinct_positive_campaigns": 13
+        },
+        {
+          "component": "STRUCTURE",
+          "rows": 11077,
+          "positive_rows": 223,
+          "prevalence": 0.020131804640245554,
+          "distinct_positive_campaigns": 10
+        },
+        {
+          "component": "SUSPENSION",
+          "rows": 11479,
+          "positive_rows": 34,
+          "prevalence": 0.0029619304817492813,
+          "distinct_positive_campaigns": 3
+        }
+      ]
+    },
+    "exclude_mentions_and_lag90": {
+      "vehicle_model_families": 36,
+      "distinct_positive_vehicle_component_groups": 163,
+      "largest_campaign_share_of_positive_rows": 0.11596385542168675,
+      "five_largest_campaigns_share_of_positive_rows": 0.34036144578313254,
+      "median_component_complaint365_positive": 1.0,
+      "median_component_complaint365_negative": 0.0,
+      "component_breakdown": [
+        {
+          "component": "AIR BAGS",
+          "rows": 7540,
+          "positive_rows": 364,
+          "prevalence": 0.04827586206896552,
+          "distinct_positive_campaigns": 16
+        },
+        {
+          "component": "ELECTRICAL SYSTEM",
+          "rows": 8878,
+          "positive_rows": 220,
+          "prevalence": 0.024780355936021625,
+          "distinct_positive_campaigns": 14
+        },
+        {
+          "component": "EXTERIOR LIGHTING",
+          "rows": 10431,
+          "positive_rows": 80,
+          "prevalence": 0.007669446841146582,
+          "distinct_positive_campaigns": 9
+        },
+        {
+          "component": "POWER TRAIN",
+          "rows": 9346,
+          "positive_rows": 198,
+          "prevalence": 0.0211855339182538,
+          "distinct_positive_campaigns": 17
+        },
+        {
+          "component": "SEAT BELTS",
+          "rows": 10669,
+          "positive_rows": 125,
+          "prevalence": 0.011716187084075359,
+          "distinct_positive_campaigns": 8
+        },
+        {
+          "component": "STEERING",
+          "rows": 10648,
+          "positive_rows": 103,
+          "prevalence": 0.009673178061607814,
+          "distinct_positive_campaigns": 12
+        },
+        {
+          "component": "STRUCTURE",
+          "rows": 10986,
+          "positive_rows": 210,
+          "prevalence": 0.019115237575095576,
+          "distinct_positive_campaigns": 9
+        },
+        {
+          "component": "SUSPENSION",
+          "rows": 11379,
+          "positive_rows": 28,
+          "prevalence": 0.00246067316987433,
+          "distinct_positive_campaigns": 3
+        }
+      ]
+    }
+  },
+  "qualitative_review_examples": 23,
+  "qualitative_review_limitation": "Broad exact component-root matching; no independently labeled defect-level match accuracy has been established."
+}
