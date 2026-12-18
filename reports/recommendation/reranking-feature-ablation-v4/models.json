@@ -1,0 +1,710 @@
+{
+  "fitted_at_utc": "2026-12-18T18:21:17.438347+00:00",
+  "models": [
+    {
+      "variant": {
+        "name": "full_reproduction",
+        "kind": "control",
+        "drop_families": []
+      },
+      "features": [
+        "fusion_rank",
+        "training_clicks",
+        "training_session_support",
+        "candidate_in_prefix",
+        "candidate_is_last",
+        "prefix_occurrences",
+        "prefix_distance",
+        "observed_prefix_length",
+        "elapsed_seconds",
+        "transition_rank",
+        "transition_score",
+        "time_decay_transition_rank",
+        "time_decay_transition_score",
+        "cooccurrence_cosine_rank",
+        "cooccurrence_cosine_score",
+        "cooccurrence_shrunk_rank",
+        "cooccurrence_shrunk_score",
+        "session_knn_rank",
+        "session_knn_score",
+        "prefix_rank",
+        "prefix_score",
+        "popularity_rank",
+        "popularity_score"
+      ],
+      "removed_features": [],
+      "artifact_sha256": "e6d252b605b187200cf73e29181f78be223f2e2506b79148ada63984623e440c",
+      "artifact_bytes": 373813,
+      "booster_text_sha256": "bb31c5ee2c76496a82016fa6aad824d19494f504922249665bcb483e122242e3",
+      "parameters": {
+        "objective": "lambdarank",
+        "learning_rate": 0.05,
+        "min_child_samples": 100,
+        "min_child_weight": 0.1,
+        "reg_lambda": 10,
+        "max_bin": 63,
+        "lambdarank_truncation_level": 13,
+        "lambdarank_norm": true,
+        "label_gain": [
+          0,
+          1
+        ],
+        "feature_fraction": 1,
+        "bagging_fraction": 1,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1,
+        "n_jobs": 2,
+        "random_state": 2718,
+        "num_leaves": 15,
+        "n_estimators": 200
+      },
+      "iterations": 200,
+      "fit_seconds": 125.28910387499491,
+      "preparation_and_fit_seconds": 126.68162149999989,
+      "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+      "fit_code_sha256": "42f329d1a2739c0b18c7db1e01e5dd8f854925aeb453bc08a31da29a4801c6c3",
+      "inputs_sha256": "25578f1b18000f7e637e031a7f04e900322f9ec523f64da181e54d9606a8b590",
+      "final_accessed": false,
+      "aws_spend_usd": 0.0
+    },
+    {
+      "variant": {
+        "name": "without_fusion_order",
+        "kind": "leave_one_family_out",
+        "drop_families": [
+          "fusion_order"
+        ]
+      },
+      "features": [
+        "training_clicks",
+        "training_session_support",
+        "candidate_in_prefix",
+        "candidate_is_last",
+        "prefix_occurrences",
+        "prefix_distance",
+        "observed_prefix_length",
+        "elapsed_seconds",
+        "transition_rank",
+        "transition_score",
+        "time_decay_transition_rank",
+        "time_decay_transition_score",
+        "cooccurrence_cosine_rank",
+        "cooccurrence_cosine_score",
+        "cooccurrence_shrunk_rank",
+        "cooccurrence_shrunk_score",
+        "session_knn_rank",
+        "session_knn_score",
+        "prefix_rank",
+        "prefix_score",
+        "popularity_rank",
+        "popularity_score"
+      ],
+      "removed_features": [
+        "fusion_rank"
+      ],
+      "artifact_sha256": "a22d52ea3809ddce115420b2bbd3d5a3bdbcfaca311c2fdda39e8b44672c5ff0",
+      "artifact_bytes": 373003,
+      "booster_text_sha256": "0a0e0c94e584890565669c0e52b68963aad9e57eebe4a63883b8614a1cf23fda",
+      "parameters": {
+        "objective": "lambdarank",
+        "learning_rate": 0.05,
+        "min_child_samples": 100,
+        "min_child_weight": 0.1,
+        "reg_lambda": 10,
+        "max_bin": 63,
+        "lambdarank_truncation_level": 13,
+        "lambdarank_norm": true,
+        "label_gain": [
+          0,
+          1
+        ],
+        "feature_fraction": 1,
+        "bagging_fraction": 1,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1,
+        "n_jobs": 2,
+        "random_state": 2718,
+        "num_leaves": 15,
+        "n_estimators": 200
+      },
+      "iterations": 200,
+      "fit_seconds": 123.27058083299198,
+      "preparation_and_fit_seconds": 124.53359050001018,
+      "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+      "fit_code_sha256": "42f329d1a2739c0b18c7db1e01e5dd8f854925aeb453bc08a31da29a4801c6c3",
+      "inputs_sha256": "25578f1b18000f7e637e031a7f04e900322f9ec523f64da181e54d9606a8b590",
+      "final_accessed": false,
+      "aws_spend_usd": 0.0
+    },
+    {
+      "variant": {
+        "name": "without_transitions",
+        "kind": "leave_one_family_out",
+        "drop_families": [
+          "transitions"
+        ]
+      },
+      "features": [
+        "fusion_rank",
+        "training_clicks",
+        "training_session_support",
+        "candidate_in_prefix",
+        "candidate_is_last",
+        "prefix_occurrences",
+        "prefix_distance",
+        "observed_prefix_length",
+        "elapsed_seconds",
+        "cooccurrence_cosine_rank",
+        "cooccurrence_cosine_score",
+        "cooccurrence_shrunk_rank",
+        "cooccurrence_shrunk_score",
+        "session_knn_rank",
+        "session_knn_score",
+        "prefix_rank",
+        "prefix_score",
+        "popularity_rank",
+        "popularity_score"
+      ],
+      "removed_features": [
+        "transition_rank",
+        "transition_score",
+        "time_decay_transition_rank",
+        "time_decay_transition_score"
+      ],
+      "artifact_sha256": "5631716a33d3a38285b3ebd5ce525e5d12d11731a664fdebdd86889b672b6750",
+      "artifact_bytes": 372123,
+      "booster_text_sha256": "54a2fa604898b3527c946c382b74a4500a7f97dee2eda9e1190d11ddb1c56be2",
+      "parameters": {
+        "objective": "lambdarank",
+        "learning_rate": 0.05,
+        "min_child_samples": 100,
+        "min_child_weight": 0.1,
+        "reg_lambda": 10,
+        "max_bin": 63,
+        "lambdarank_truncation_level": 13,
+        "lambdarank_norm": true,
+        "label_gain": [
+          0,
+          1
+        ],
+        "feature_fraction": 1,
+        "bagging_fraction": 1,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1,
+        "n_jobs": 2,
+        "random_state": 2718,
+        "num_leaves": 15,
+        "n_estimators": 200
+      },
+      "iterations": 200,
+      "fit_seconds": 113.77576362501713,
+      "preparation_and_fit_seconds": 114.74075158301275,
+      "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+      "fit_code_sha256": "42f329d1a2739c0b18c7db1e01e5dd8f854925aeb453bc08a31da29a4801c6c3",
+      "inputs_sha256": "25578f1b18000f7e637e031a7f04e900322f9ec523f64da181e54d9606a8b590",
+      "final_accessed": false,
+      "aws_spend_usd": 0.0
+    },
+    {
+      "variant": {
+        "name": "without_item_neighbors",
+        "kind": "leave_one_family_out",
+        "drop_families": [
+          "item_neighbors"
+        ]
+      },
+      "features": [
+        "fusion_rank",
+        "training_clicks",
+        "training_session_support",
+        "candidate_in_prefix",
+        "candidate_is_last",
+        "prefix_occurrences",
+        "prefix_distance",
+        "observed_prefix_length",
+        "elapsed_seconds",
+        "transition_rank",
+        "transition_score",
+        "time_decay_transition_rank",
+        "time_decay_transition_score",
+        "session_knn_rank",
+        "session_knn_score",
+        "prefix_rank",
+        "prefix_score",
+        "popularity_rank",
+        "popularity_score"
+      ],
+      "removed_features": [
+        "cooccurrence_cosine_rank",
+        "cooccurrence_cosine_score",
+        "cooccurrence_shrunk_rank",
+        "cooccurrence_shrunk_score"
+      ],
+      "artifact_sha256": "07494cfdb22a01236eff88f3d44f02e8519f4a41d61ff5701f1f7e17db3243b5",
+      "artifact_bytes": 372316,
+      "booster_text_sha256": "056ba94c2e1d65e2bf8614a733bae8469eb41d915f4057455a97fdaf93cc2435",
+      "parameters": {
+        "objective": "lambdarank",
+        "learning_rate": 0.05,
+        "min_child_samples": 100,
+        "min_child_weight": 0.1,
+        "reg_lambda": 10,
+        "max_bin": 63,
+        "lambdarank_truncation_level": 13,
+        "lambdarank_norm": true,
+        "label_gain": [
+          0,
+          1
+        ],
+        "feature_fraction": 1,
+        "bagging_fraction": 1,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1,
+        "n_jobs": 2,
+        "random_state": 2718,
+        "num_leaves": 15,
+        "n_estimators": 200
+      },
+      "iterations": 200,
+      "fit_seconds": 109.91738695901586,
+      "preparation_and_fit_seconds": 110.9519779169932,
+      "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+      "fit_code_sha256": "42f329d1a2739c0b18c7db1e01e5dd8f854925aeb453bc08a31da29a4801c6c3",
+      "inputs_sha256": "25578f1b18000f7e637e031a7f04e900322f9ec523f64da181e54d9606a8b590",
+      "final_accessed": false,
+      "aws_spend_usd": 0.0
+    },
+    {
+      "variant": {
+        "name": "without_session_neighbors",
+        "kind": "leave_one_family_out",
+        "drop_families": [
+          "session_neighbors"
+        ]
+      },
+      "features": [
+        "fusion_rank",
+        "training_clicks",
+        "training_session_support",
+        "candidate_in_prefix",
+        "candidate_is_last",
+        "prefix_occurrences",
+        "prefix_distance",
+        "observed_prefix_length",
+        "elapsed_seconds",
+        "transition_rank",
+        "transition_score",
+        "time_decay_transition_rank",
+        "time_decay_transition_score",
+        "cooccurrence_cosine_rank",
+        "cooccurrence_cosine_score",
+        "cooccurrence_shrunk_rank",
+        "cooccurrence_shrunk_score",
+        "prefix_rank",
+        "prefix_score",
+        "popularity_rank",
+        "popularity_score"
+      ],
+      "removed_features": [
+        "session_knn_rank",
+        "session_knn_score"
+      ],
+      "artifact_sha256": "264667f13a756dff223a63cb83568098e87317d15c569e414cae4be2c010e9e4",
+      "artifact_bytes": 373037,
+      "booster_text_sha256": "2a37849755c4050c6d68ab433cc244f78810a7394758f1b620095bd7df0987e9",
+      "parameters": {
+        "objective": "lambdarank",
+        "learning_rate": 0.05,
+        "min_child_samples": 100,
+        "min_child_weight": 0.1,
+        "reg_lambda": 10,
+        "max_bin": 63,
+        "lambdarank_truncation_level": 13,
+        "lambdarank_norm": true,
+        "label_gain": [
+          0,
+          1
+        ],
+        "feature_fraction": 1,
+        "bagging_fraction": 1,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1,
+        "n_jobs": 2,
+        "random_state": 2718,
+        "num_leaves": 15,
+        "n_estimators": 200
+      },
+      "iterations": 200,
+      "fit_seconds": 124.39589254200109,
+      "preparation_and_fit_seconds": 125.31635033301427,
+      "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+      "fit_code_sha256": "42f329d1a2739c0b18c7db1e01e5dd8f854925aeb453bc08a31da29a4801c6c3",
+      "inputs_sha256": "25578f1b18000f7e637e031a7f04e900322f9ec523f64da181e54d9606a8b590",
+      "final_accessed": false,
+      "aws_spend_usd": 0.0
+    },
+    {
+      "variant": {
+        "name": "without_prefix_repeat",
+        "kind": "leave_one_family_out",
+        "drop_families": [
+          "prefix_repeat"
+        ]
+      },
+      "features": [
+        "fusion_rank",
+        "training_clicks",
+        "training_session_support",
+        "observed_prefix_length",
+        "elapsed_seconds",
+        "transition_rank",
+        "transition_score",
+        "time_decay_transition_rank",
+        "time_decay_transition_score",
+        "cooccurrence_cosine_rank",
+        "cooccurrence_cosine_score",
+        "cooccurrence_shrunk_rank",
+        "cooccurrence_shrunk_score",
+        "session_knn_rank",
+        "session_knn_score",
+        "popularity_rank",
+        "popularity_score"
+      ],
+      "removed_features": [
+        "candidate_in_prefix",
+        "candidate_is_last",
+        "prefix_occurrences",
+        "prefix_distance",
+        "prefix_rank",
+        "prefix_score"
+      ],
+      "artifact_sha256": "b0e8e0a70414876ff782a9e097e8019f923f381ebefdc9943cb445860b4bcc36",
+      "artifact_bytes": 372317,
+      "booster_text_sha256": "fbec6c27999bb36364705458df32b6b3676c7ba9a64977eeb9a964ed4d1ca163",
+      "parameters": {
+        "objective": "lambdarank",
+        "learning_rate": 0.05,
+        "min_child_samples": 100,
+        "min_child_weight": 0.1,
+        "reg_lambda": 10,
+        "max_bin": 63,
+        "lambdarank_truncation_level": 13,
+        "lambdarank_norm": true,
+        "label_gain": [
+          0,
+          1
+        ],
+        "feature_fraction": 1,
+        "bagging_fraction": 1,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1,
+        "n_jobs": 2,
+        "random_state": 2718,
+        "num_leaves": 15,
+        "n_estimators": 200
+      },
+      "iterations": 200,
+      "fit_seconds": 124.50224437500583,
+      "preparation_and_fit_seconds": 125.47716041700915,
+      "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+      "fit_code_sha256": "42f329d1a2739c0b18c7db1e01e5dd8f854925aeb453bc08a31da29a4801c6c3",
+      "inputs_sha256": "25578f1b18000f7e637e031a7f04e900322f9ec523f64da181e54d9606a8b590",
+      "final_accessed": false,
+      "aws_spend_usd": 0.0
+    },
+    {
+      "variant": {
+        "name": "without_popularity",
+        "kind": "leave_one_family_out",
+        "drop_families": [
+          "popularity"
+        ]
+      },
+      "features": [
+        "fusion_rank",
+        "candidate_in_prefix",
+        "candidate_is_last",
+        "prefix_occurrences",
+        "prefix_distance",
+        "observed_prefix_length",
+        "elapsed_seconds",
+        "transition_rank",
+        "transition_score",
+        "time_decay_transition_rank",
+        "time_decay_transition_score",
+        "cooccurrence_cosine_rank",
+        "cooccurrence_cosine_score",
+        "cooccurrence_shrunk_rank",
+        "cooccurrence_shrunk_score",
+        "session_knn_rank",
+        "session_knn_score",
+        "prefix_rank",
+        "prefix_score"
+      ],
+      "removed_features": [
+        "training_clicks",
+        "training_session_support",
+        "popularity_rank",
+        "popularity_score"
+      ],
+      "artifact_sha256": "8546beb603c3e4a19f74e2765028ec59bcff6fa445acb9463bd435276a758cdb",
+      "artifact_bytes": 372795,
+      "booster_text_sha256": "4ac0d28580ac6fffa0eb2084f07c85e3d2bde0af3dfae2836bfaf49a8249fb3f",
+      "parameters": {
+        "objective": "lambdarank",
+        "learning_rate": 0.05,
+        "min_child_samples": 100,
+        "min_child_weight": 0.1,
+        "reg_lambda": 10,
+        "max_bin": 63,
+        "lambdarank_truncation_level": 13,
+        "lambdarank_norm": true,
+        "label_gain": [
+          0,
+          1
+        ],
+        "feature_fraction": 1,
+        "bagging_fraction": 1,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1,
+        "n_jobs": 2,
+        "random_state": 2718,
+        "num_leaves": 15,
+        "n_estimators": 200
+      },
+      "iterations": 200,
+      "fit_seconds": 125.37323812500108,
+      "preparation_and_fit_seconds": 126.28895241598366,
+      "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+      "fit_code_sha256": "42f329d1a2739c0b18c7db1e01e5dd8f854925aeb453bc08a31da29a4801c6c3",
+      "inputs_sha256": "25578f1b18000f7e637e031a7f04e900322f9ec523f64da181e54d9606a8b590",
+      "final_accessed": false,
+      "aws_spend_usd": 0.0
+    },
+    {
+      "variant": {
+        "name": "without_session_context",
+        "kind": "leave_one_family_out",
+        "drop_families": [
+          "session_context"
+        ]
+      },
+      "features": [
+        "fusion_rank",
+        "training_clicks",
+        "training_session_support",
+        "candidate_in_prefix",
+        "candidate_is_last",
+        "prefix_occurrences",
+        "prefix_distance",
+        "transition_rank",
+        "transition_score",
+        "time_decay_transition_rank",
+        "time_decay_transition_score",
+        "cooccurrence_cosine_rank",
+        "cooccurrence_cosine_score",
+        "cooccurrence_shrunk_rank",
+        "cooccurrence_shrunk_score",
+        "session_knn_rank",
+        "session_knn_score",
+        "prefix_rank",
+        "prefix_score",
+        "popularity_rank",
+        "popularity_score"
+      ],
+      "removed_features": [
+        "observed_prefix_length",
+        "elapsed_seconds"
+      ],
+      "artifact_sha256": "1f1fac7a927ef56ab4338a10228dc9c8bbaddae0835ee5f865191ba87248ad3d",
+      "artifact_bytes": 373069,
+      "booster_text_sha256": "0ab1e41a3ebaab31bfed7761e47fa23476aa1e76d35d3f7863432220dbcc1d3e",
+      "parameters": {
+        "objective": "lambdarank",
+        "learning_rate": 0.05,
+        "min_child_samples": 100,
+        "min_child_weight": 0.1,
+        "reg_lambda": 10,
+        "max_bin": 63,
+        "lambdarank_truncation_level": 13,
+        "lambdarank_norm": true,
+        "label_gain": [
+          0,
+          1
+        ],
+        "feature_fraction": 1,
+        "bagging_fraction": 1,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1,
+        "n_jobs": 2,
+        "random_state": 2718,
+        "num_leaves": 15,
+        "n_estimators": 200
+      },
+      "iterations": 200,
+      "fit_seconds": 105.30267624999397,
+      "preparation_and_fit_seconds": 106.21899187500821,
+      "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+      "fit_code_sha256": "42f329d1a2739c0b18c7db1e01e5dd8f854925aeb453bc08a31da29a4801c6c3",
+      "inputs_sha256": "25578f1b18000f7e637e031a7f04e900322f9ec523f64da181e54d9606a8b590",
+      "final_accessed": false,
+      "aws_spend_usd": 0.0
+    },
+    {
+      "variant": {
+        "name": "fusion_only",
+        "kind": "supplementary_control",
+        "keep_families": [
+          "fusion_order"
+        ]
+      },
+      "features": [
+        "fusion_rank"
+      ],
+      "removed_features": [
+        "training_clicks",
+        "training_session_support",
+        "candidate_in_prefix",
+        "candidate_is_last",
+        "prefix_occurrences",
+        "prefix_distance",
+        "observed_prefix_length",
+        "elapsed_seconds",
+        "transition_rank",
+        "transition_score",
+        "time_decay_transition_rank",
+        "time_decay_transition_score",
+        "cooccurrence_cosine_rank",
+        "cooccurrence_cosine_score",
+        "cooccurrence_shrunk_rank",
+        "cooccurrence_shrunk_score",
+        "session_knn_rank",
+        "session_knn_score",
+        "prefix_rank",
+        "prefix_score",
+        "popularity_rank",
+        "popularity_score"
+      ],
+      "artifact_sha256": "2ecee9d9154e23d6ff1c2ea9d4ea51e0802532b6280923f574159aebc4657739",
+      "artifact_bytes": 378812,
+      "booster_text_sha256": "b0b7cefe12a43b6774cafb78e4939d4d99000b98dd3a071c87cc57e0bbbf56a8",
+      "parameters": {
+        "objective": "lambdarank",
+        "learning_rate": 0.05,
+        "min_child_samples": 100,
+        "min_child_weight": 0.1,
+        "reg_lambda": 10,
+        "max_bin": 63,
+        "lambdarank_truncation_level": 13,
+        "lambdarank_norm": true,
+        "label_gain": [
+          0,
+          1
+        ],
+        "feature_fraction": 1,
+        "bagging_fraction": 1,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1,
+        "n_jobs": 2,
+        "random_state": 2718,
+        "num_leaves": 15,
+        "n_estimators": 200
+      },
+      "iterations": 200,
+      "fit_seconds": 46.83100937498966,
+      "preparation_and_fit_seconds": 46.90265266702045,
+      "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+      "fit_code_sha256": "42f329d1a2739c0b18c7db1e01e5dd8f854925aeb453bc08a31da29a4801c6c3",
+      "inputs_sha256": "25578f1b18000f7e637e031a7f04e900322f9ec523f64da181e54d9606a8b590",
+      "final_accessed": false,
+      "aws_spend_usd": 0.0
+    },
+    {
+      "variant": {
+        "name": "without_fusion_and_transitions",
+        "kind": "joint_removal",
+        "drop_families": [
+          "fusion_order",
+          "transitions"
+        ]
+      },
+      "features": [
+        "training_clicks",
+        "training_session_support",
+        "candidate_in_prefix",
+        "candidate_is_last",
+        "prefix_occurrences",
+        "prefix_distance",
+        "observed_prefix_length",
+        "elapsed_seconds",
+        "cooccurrence_cosine_rank",
+        "cooccurrence_cosine_score",
+        "cooccurrence_shrunk_rank",
+        "cooccurrence_shrunk_score",
+        "session_knn_rank",
+        "session_knn_score",
+        "prefix_rank",
+        "prefix_score",
+        "popularity_rank",
+        "popularity_score"
+      ],
+      "removed_features": [
+        "fusion_rank",
+        "transition_rank",
+        "transition_score",
+        "time_decay_transition_rank",
+        "time_decay_transition_score"
+      ],
+      "artifact_sha256": "dfba17096bbb21d6010bd5804cbb32493cf0ef501622a7d1e4eef7107a00f362",
+      "artifact_bytes": 372276,
+      "booster_text_sha256": "04b02b824e83227bbe4a8ba9c486478cd0d9d66bdfed6f1236c708c59fcfeb13",
+      "parameters": {
+        "objective": "lambdarank",
+        "learning_rate": 0.05,
+        "min_child_samples": 100,
+        "min_child_weight": 0.1,
+        "reg_lambda": 10,
+        "max_bin": 63,
+        "lambdarank_truncation_level": 13,
+        "lambdarank_norm": true,
+        "label_gain": [
+          0,
+          1
+        ],
+        "feature_fraction": 1,
+        "bagging_fraction": 1,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1,
+        "n_jobs": 2,
+        "random_state": 2718,
+        "num_leaves": 15,
+        "n_estimators": 200
+      },
+      "iterations": 200,
+      "fit_seconds": 114.6818909580179,
+      "preparation_and_fit_seconds": 115.49351254099747,
+      "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+      "fit_code_sha256": "42f329d1a2739c0b18c7db1e01e5dd8f854925aeb453bc08a31da29a4801c6c3",
+      "inputs_sha256": "25578f1b18000f7e637e031a7f04e900322f9ec523f64da181e54d9606a8b590",
+      "final_accessed": false,
+      "aws_spend_usd": 0.0
+    }
+  ],
+  "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+  "fit_code_sha256": "42f329d1a2739c0b18c7db1e01e5dd8f854925aeb453bc08a31da29a4801c6c3",
+  "inputs_sha256": "25578f1b18000f7e637e031a7f04e900322f9ec523f64da181e54d9606a8b590",
+  "full_booster_reproduced_exactly": true,
+  "no_validation_or_stress_fitting": true,
+  "final_accessed": false,
+  "aws_spend_usd": 0.0
+}
