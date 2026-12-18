@@ -193,8 +193,68 @@ def main():
             assert checked['sql_metrics_and_independent_bootstrap_bands_passed']
             assert checked['final_event_rows'] == checked['final_target_rows'] == 0
             assert not checked['final_accessed'] and checked['aws_spend_usd'] == 0
+    final_status = 'reserved'
+    final_path = ROOT / 'config/final-evaluation.json'
+    if final_path.exists():
+        final_config = json.loads(final_path.read_text())
+        report = ROOT / 'reports/recommendation' / final_config['run_id']
+        if (report / 'freeze.json').exists():
+            frozen = json.loads((report / 'freeze.json').read_text())
+            assert frozen['config_sha256'] == sha(final_path)
+            assert frozen['protocol_sha256'] == sha(ROOT / 'docs/final-evaluation-protocol.md')
+            assert frozen['preflight_sha256'] == sha(report / 'preflight.json')
+            assert not frozen['final_accessed_at_freeze'] and not frozen['ranker_refitted']
+            assert frozen['selected_artifact_sha256'] == final_config['selected_artifact_sha256']
+            assert frozen['reference_methods'] == ['fusion'] and len(frozen['features']) == 23
+            for mapping in [frozen['code_hashes'], frozen['prior_hashes']]:
+                for relative, digest in mapping.items():
+                    assert sha(ROOT / relative) == digest
+            final_status = 'prospectively frozen'
+            if (report / 'access.json').exists():
+                opened = json.loads((report / 'access.json').read_text())
+                assert opened['freeze_sha256'] == sha(report / 'freeze.json')
+                assert opened['code_hashes'] == frozen['code_hashes']
+                final_status = 'opened under committed freeze; scoring pending'
+            if (report / 'dataset.json').exists():
+                dataset = json.loads((report / 'dataset.json').read_text())
+                assert dataset['freeze_sha256'] == sha(report / 'freeze.json')
+                assert dataset['access_sha256'] == sha(report / 'access.json')
+                assert dataset['counts']['selected_sessions'] == min(final_config['evaluation_sessions'],dataset['counts']['eligible_sessions'])
+            if (report / 'snapshots.json').exists():
+                snapshots = json.loads((report / 'snapshots.json').read_text())
+                assert snapshots['freeze_sha256'] == sha(report / 'freeze.json')
+                assert snapshots['dataset_sha256'] == sha(report / 'dataset.json')
+                assert [s['cutoff_exclusive'] for s in snapshots['snapshots']] == final_config['snapshot_cutoffs']
+                for snapshot in snapshots['snapshots']:
+                    cutoff = dt.datetime.fromisoformat(snapshot['cutoff_exclusive'])
+                    assert dt.datetime.fromisoformat(snapshot['maximum_historical_end']) < cutoff
+                    assert snapshot['own_session_overlap'] == 0
+                    if snapshot['minimum_assigned_start'] is not None:
+                        assert dt.datetime.fromisoformat(snapshot['minimum_assigned_start']) >= cutoff
+                    assert json.loads((report / 'snapshots' / (snapshot['cutoff_exclusive']+'.json')).read_text()) == snapshot
+            if (report / 'result.json').exists():
+                result = json.loads((report / 'result.json').read_text())
+                assert result['freeze_sha256'] == sha(report / 'freeze.json')
+                assert result['dataset_sha256'] == sha(report / 'dataset.json')
+                assert result['snapshots_sha256'] == sha(report / 'snapshots.json')
+                assert result['scoring_ledger_sha256'] == sha(report / 'scoring-started.json')
+                assert result['final_scored_once'] and not result['ranker_refitted']
+                assert result['selected_learner'] == final_config['selected_learner'] and result['reference'] == 'fusion'
+                assert result['aws_spend_usd'] == 0
+                final_status = 'scored once; independent verification pending'
+            if (report / 'verification.json').exists():
+                checked = json.loads((report / 'verification.json').read_text())
+                assert checked['freeze_sha256'] == sha(report / 'freeze.json')
+                assert checked['result_sha256'] == sha(report / 'result.json')
+                assert checked['dataset_sha256'] == sha(report / 'dataset.json')
+                assert checked['snapshots_sha256'] == sha(report / 'snapshots.json')
+                assert checked['verifier_code_sha256'] == sha(ROOT / 'scripts/verify_final_evaluation.py')
+                assert checked['all_query_ranks_from_saved_scores_verified'] == result['queries']
+                assert checked['independent_sql_metrics_and_bootstrap_passed']
+                assert checked['previous_runs_and_selected_model_unchanged'] and checked['final_scored_once']
+                final_status = 'scored once and independently verified'
     count = local_links(ROOT)
-    print(f'Protocol, original audit hashes, reserved-test status and {count} documentation files checked. No raw data, network or AWS access.')
+    print(f'Frozen protocols/evidence and {count} documentation files checked. Active final status: {final_status}. No raw data, network or AWS access.')
 
 
 if __name__ == '__main__':

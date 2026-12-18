@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: check test verify-audit report download temporal-dataset baseline-fit baseline-evaluate training-export verify-baselines baseline-report refresh-fit refresh-evaluate verify-refresh refresh-report rerank-snapshots rerank-features verify-rerank-features rerank-fit rerank-validate rerank-stress verify-rerank rerank-report ablation-prepare ablation-fit ablation-evaluate verify-ablation ablation-report
+.PHONY: check test verify-audit report download temporal-dataset baseline-fit baseline-evaluate training-export verify-baselines baseline-report refresh-fit refresh-evaluate verify-refresh refresh-report rerank-snapshots rerank-features verify-rerank-features rerank-fit rerank-validate rerank-stress verify-rerank rerank-report ablation-prepare ablation-fit ablation-evaluate verify-ablation ablation-report final-preflight final-freeze final-open final-fit final-score verify-final final-report
 
 check:
 	$(PYTHON) scripts/check_project.py
@@ -85,3 +85,24 @@ verify-ablation:
 
 ablation-report:
 	MPLCONFIGDIR=.mplconfig $(PYTHON) scripts/report_feature_ablation.py
+
+final-preflight:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/run_final_evaluation.py preflight
+
+final-freeze:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/run_final_evaluation.py freeze
+
+final-open:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/run_final_evaluation.py open
+
+final-fit:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/run_final_evaluation.py fit
+
+final-score:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/run_final_evaluation.py score
+
+verify-final:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/verify_final_evaluation.py
+
+final-report:
+	MPLCONFIGDIR=.mplconfig $(PYTHON) scripts/report_final_evaluation.py

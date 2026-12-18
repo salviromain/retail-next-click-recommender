@@ -1,0 +1,14 @@
+{
+  "cutoff_exclusive": "2014-09-28",
+  "historical_sessions": 4114812,
+  "historical_items": 41498,
+  "first_historical_start": "2014-07-19 00:00:00.824000",
+  "maximum_historical_end": "2014-09-27 23:59:24.776000",
+  "binary_memberships": 11418610,
+  "fit_seconds": 12.665252625010908,
+  "artifact_sha256": "b456eda0b64f0f42ae154590ac8391bee7282969bb4770bcfd895e0e4e9cf891",
+  "artifact_bytes": 334396486,
+  "own_session_overlap": 0,
+  "minimum_assigned_start": "2014-09-28 00:00:06.386000",
+  "freeze_sha256": "eff4084975b7ba188e4bfee69d1effca63c953ab35bf074c205957d4eedb13bd"
+}
