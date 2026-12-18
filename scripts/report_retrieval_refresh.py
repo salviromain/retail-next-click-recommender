@@ -88,7 +88,7 @@ The middle policy updates popularity and its fallback catalog while leaving tran
 | --- | ---: | ---: | ---: | ---: |
 {chr(10).join(catalog)}
 
-“History or observed prefix” is the maximum target eligibility under that information policy, not achieved candidate recall. A product absent from both cannot be emitted by these ID-based sources. Recall below that eligibility bound also reflects retrieval scoring and candidate truncation.
+Here, catalog means item IDs observed in permitted historical clicks, not a complete live inventory or product-launch record. “History or observed prefix” is the maximum target eligibility under that information policy, not achieved candidate recall. A product absent from both cannot be emitted by these ID-based sources. Recall below that eligibility bound also reflects retrieval scoring and candidate truncation.
 
 Recovered targets were absent from the old top-200 list but present after full refresh. Lost targets did the opposite. This decomposition groups them by historical availability and counts both directions rather than displaying only wins:
 

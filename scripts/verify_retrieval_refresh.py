@@ -22,8 +22,8 @@ def main():
     assert fitted['reference_report_hashes']==reference_hashes()
     assert fitted['frozen_artifact_sha256']==sha(V1_LOCAL/'behavioral-models.pickle')
     con=connect_snapshot('validation')
-    assert con.execute("SELECT count(*) FROM events WHERE ts>='2014-09-24'").fetchone()[0]==0
-    assert con.execute("SELECT count(*) FROM queries WHERE target_time>='2014-09-24'").fetchone()[0]==0
+    assert con.execute("SELECT count(*) FROM events WHERE ts>='2014-09-24'").fetchall()[0][0]==0
+    assert con.execute("SELECT count(*) FROM queries WHERE target_time>='2014-09-24'").fetchall()[0][0]==0
     queries=pd.concat([cohort(con,s) for s in CONFIG['evaluation_splits']],ignore_index=True)
     frames={}
     for split in CONFIG['evaluation_splits']:
@@ -45,7 +45,7 @@ def main():
                 assert frame[field].between(0,200).all()
                 score=con.execute(f'''SELECT avg(cast({field} BETWEEN 1 AND 10 AS DOUBLE)),
                     avg(cast({field} BETWEEN 1 AND 100 AS DOUBLE)),avg(cast({field}>0 AS DOUBLE)),
-                    avg(CASE WHEN {field} BETWEEN 1 AND 10 THEN 1.0/{field} ELSE 0 END) FROM predictions''').fetchone()
+                    avg(CASE WHEN {field} BETWEEN 1 AND 10 THEN 1.0/{field} ELSE 0 END) FROM predictions''').fetchall()[0]
                 target=result['policies'][policy][method]['overall']
                 for key,value in zip(['click_hit_at_10','candidate_recall_at_100','candidate_recall_at_200','click_mrr_at_10'],score):
                     assert np.isclose(target[key],value),(split,policy,method,key)
@@ -53,7 +53,7 @@ def main():
                     (SELECT session_id,avg(cast({field} BETWEEN 1 AND 10 AS DOUBLE)) h,
                     avg(cast({field}>0 AS DOUBLE)) c,
                     avg(CASE WHEN {field} BETWEEN 1 AND 10 THEN 1.0/{field} ELSE 0 END) m
-                    FROM predictions GROUP BY session_id)''').fetchone()
+                    FROM predictions GROUP BY session_id)''').fetchall()[0]
                 for key,value in zip(['mean_session_hit_at_10','mean_session_candidate_recall_at_200','mean_session_mrr_at_10'],macro):
                     assert np.isclose(target[key],value)
                 if policy=='frozen_v1':
@@ -74,20 +74,27 @@ def main():
         assert cutoff<'2014-09-24'
         model=load_snapshot(info)
         historical_sessions(con,cutoff)
-        expected=con.execute('SELECT count(*),max(end_ts) FROM refresh_history').fetchone()
+        expected=con.execute('SELECT count(*),max(end_ts) FROM refresh_history').fetchall()[0]
         assert expected[0]==len(model.session_ids)==info['historical_sessions']
         assert pd.Timestamp(expected[1])<pd.Timestamp(cutoff)
+        # Independent event-level check: every catalog ID, count and support
+        # must be reproducible from strictly completed historical sessions.
+        population=con.execute('''SELECT e.item,count(*) AS clicks,count(DISTINCT e.session_id) AS support
+            FROM events e JOIN refresh_history h USING(session_id) GROUP BY e.item ORDER BY e.item''').fetchdf()
+        np.testing.assert_array_equal(model.items,population.item.to_numpy())
+        np.testing.assert_array_equal(model.counts,population.clicks.to_numpy())
+        np.testing.assert_array_equal(model.support,population.support.to_numpy())
         identities=pd.DataFrame({'session_id':model.session_ids,'row_id':np.arange(len(model.session_ids))})
         con.register('model_ids',identities)
         assert identities.session_id.is_unique
-        assert con.execute('SELECT count(*) FROM model_ids LEFT JOIN refresh_history h USING(session_id) WHERE h.session_id IS NULL').fetchone()[0]==0
+        assert con.execute('SELECT count(*) FROM model_ids LEFT JOIN refresh_history h USING(session_id) WHERE h.session_id IS NULL').fetchall()[0][0]==0
         assert con.execute('''SELECT count(*) FROM
             (SELECT h.end_ts,lag(h.end_ts) OVER (ORDER BY m.row_id) previous_end FROM model_ids m JOIN refresh_history h USING(session_id))
-            WHERE end_ts<previous_end''').fetchone()[0]==0
+            WHERE end_ts<previous_end''').fetchall()[0][0]==0
         active=queries.loc[queries.snapshot_cutoff.eq(cutoff)]
         assert active.session_start.min()>=pd.Timestamp(cutoff)
         con.register('active_sessions',active[['session_id']].drop_duplicates())
-        assert con.execute('SELECT count(*) FROM model_ids JOIN active_sessions USING(session_id)').fetchone()[0]==0
+        assert con.execute('SELECT count(*) FROM model_ids JOIN active_sessions USING(session_id)').fetchall()[0][0]==0
         # Independent catalog membership from the model and real saved targets.
         for split,frame in frames.items():
             group=frame.loc[frame.snapshot_cutoff.eq(cutoff)]
@@ -109,7 +116,7 @@ def main():
                 assert expected_rank==int(saved[policy+'__'+method+'_rank'])
         snapshot_checks.append({'cutoff':cutoff,'historical_session_membership_verified':True,
                                 'own_session_overlap':0,'strict_end_boundary_verified':True,
-                                'historical_order_verified':True,'real_query_predictions_reproduced':True})
+                                'historical_order_verified':True,'catalog_clicks_and_session_support_recomputed_from_past_events':True,'real_query_predictions_reproduced':True,'queries_reproduced':1})
         del model
     con.close()
     blocked=subprocess.run([sys.executable,str(ROOT/'scripts/run_retrieval_refresh.py'),'evaluate','--split','final_test'],capture_output=True,text=True)

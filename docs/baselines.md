@@ -1,5 +1,11 @@
 # Baselines and what we need to beat
 
+## Time-correct refresh comparison
+
+The unchanged fusion algorithm with daily historical snapshots reaches recall@200 of 87.56% / 87.91%, versus frozen-v1 56.67% / 55.28%, on the exact same development queries. Its mean-session Hit@10 is 62.33% / 63.69%. Popularity/catalog-only refresh reaches recall@200 of 59.40% / 57.89%; refreshing the behavioral sources provides most of the improvement. [Full evidence](retrieval-refresh-findings.md).
+
+This is a retrieval update, not a supervised reranking result. Compare any future learned ranker against refreshed behavioral references and the ordering of exactly its own candidate pool. Regenerate training candidates/features from models available before those training sessions. The original static design/results below remain a preserved control, and no final test was accessed.
+
 ## Latest implemented benchmark
 
 The temporal dataset, all eight local methods and the candidate-feature export are implemented. Fixed source fusion was selected on validation: 42.60% mean-session Hit@10, versus 35.33% for time-decayed transitions; the selected fusion achieved 41.56% on development stress. Both blocks use 20,000 sampled complete sessions and retain all their eligible prefixes. The final period remains unscored.

@@ -20,6 +20,8 @@ Save split assignments, source/config hashes, counts and exclusions in a new loc
 
 Eight explainable references are fitted/evaluated, and a real candidate-feature export is ready. Fixed fusion wins the current sampled development comparison. Its recall@200 remains below the stretch target; inspect a separately declared rolling catalog/retrieval refresh before extensive ranker tuning. The original frozen run remains unchanged.
 
+Follow-up complete: [daily time-correct refresh](retrieval-refresh-findings.md) raises the same fusion's recall@200 to 87.56% / 87.91%, above the stretch target on these development samples. Keep the frozen run as a control. The next implementation step is to regenerate ranker-training features using the historical snapshot rule before fitting supervised ranking models.
+
 Fit candidate generators and static item features using July 19–August 31 only. Recompute popularity, last-item and transitions on the new cohort. Add session-cooccurrence neighbors. Combine transition, neighbor, observed-prefix and popularity candidates into a deterministic union capped at 200. Freeze fusion and truncation before training ranking models.
 
 Measure candidate recall at 100/200, unfamiliar and rare-item coverage, repeats, latency and artifact size. Acceptance: unique candidates, deterministic ties, cold targets retained, no label injection. If coverage is weak, improve retrieval on development data first. A validation recall@200 of at least 80% is a stretch target, not a measured result.

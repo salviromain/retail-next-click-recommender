@@ -4,7 +4,7 @@ Recommend the ten products a shopper is most likely to view next, using the clic
 
 The project develops **candidate retrieval → learned reranking → top-ten recommendations**, evaluates on later shopping sessions, and packages the selected model for a small AWS demonstration. The dataset supplies anonymous item IDs, so the demo will show IDs and behavioral ranking signals.
 
-**Status:** temporal development dataset, eight explainable behavioral references and ranker-training candidate features are complete. Learned reranking, final evaluation and AWS deployment are planned. **Additional AWS spending: $0. Budget: $15 total.**
+**Status:** temporal data, eight explainable references and a time-correct daily refresh comparison are complete. Learned reranking, final evaluation and AWS deployment are planned. **Additional AWS spending: $0. Budget: $15 total.**
 
 ## Start here
 
@@ -18,8 +18,23 @@ The project develops **candidate retrieval → learned reranking → top-ten rec
 - [Milestones and recruiter evidence](docs/implementation-roadmap.md)
 - [GitHub implementation issues](docs/github-roadmap.md)
 - [Latest temporal baseline findings](docs/temporal-baseline-findings.md)
+- [Daily retrieval refresh: coverage comparison](docs/retrieval-refresh-findings.md)
 
-## Latest development results
+## Daily retrieval refresh results
+
+Daily models use only sessions completed before midnight on the visit's start date, held fixed throughout that visit. All algorithms, limits and fusion weights are unchanged. The comparison uses the exact same development queries as the frozen benchmark.
+
+| Fusion retrieval policy | Validation recall@200 | Development stress recall@200 |
+| --- | ---: | ---: |
+| Frozen before September 1 | 56.67% | 55.28% |
+| Refresh popularity/catalog only | 59.40% | 57.89% |
+| Refresh all behavioral sources daily | **87.56%** | **87.91%** |
+
+Full refresh adds **30.89 / 32.63 percentage points** of candidate coverage. Mean-session Hit@10 rises to **62.33% / 63.69%**. Updating only the fallback/popularity source yields a much smaller gain, supporting refresh of the actual behavioral relationships. These are sampled development findings, not a learned-reranker gain, final-test result or live conversion effect. [Timing guards, ablation, intervals and decomposition](docs/retrieval-refresh-findings.md).
+
+The next ranking experiment must regenerate its training candidates/features using the same historical snapshot rule; it must not silently combine frozen-v1 training features with refreshed serving features. The final period remains excluded.
+
+## Frozen retrieval benchmark — v1
 
 Retrieval was fitted on 2.62 million complete earlier sessions, stopping before September 1. All eight references scored identical fixed samples of 20,000 later sessions per week; the reserved final period was excluded from the development snapshot.
 
@@ -32,7 +47,7 @@ Retrieval was fitted on 2.62 million complete earlier sessions, stopping before 
 
 Fusion's candidate recall@200 is 56.67% / 55.28%. About 30% of validation targets were absent from the frozen fitting catalog, making product freshness a priority before extensive reranker tuning. These are sampled development results, not final-test scores or a learned-ranking gain. [All eight methods, slices, uncertainty and explanation formulas](docs/temporal-baseline-findings.md).
 
-The temporal query table contains 3.19 million development examples. The whole-session training sample supplies 49,999 prefixes and 9,999,800 actual candidate-feature rows, with missing targets retained. [Run manifests](reports/recommendation/temporal-baselines-v1).
+The temporal query table contains 3.19 million development examples. The frozen-v1 whole-session sample supplies 49,999 prefixes and 9,999,800 candidate-feature rows, with missing targets retained. That export remains preserved; refreshed ranker training needs new time-correct features. [V1 run manifests](reports/recommendation/temporal-baselines-v1).
 
 ## Earlier feasibility pilot
 
@@ -69,6 +84,8 @@ make test
 `make check` validates the protocol, checked-in evidence hashes and local documentation links without raw clicks, network or AWS access. `make test` runs active next-click guards. A manually triggered [GitHub check workflow](.github/workflows/checks.yml) runs the same checks; verify available Actions minutes before using it.
 
 The new modeling dataset and references have also been run locally. `make verify-baselines` independently checks their saved metrics, candidate labels/features, hashes and temporal isolation using the ignored local artifacts. `make baseline-report` regenerates the report/chart; install requirements-reporting.txt for plotting. Preparation/fitting/scoring/export targets refuse silent overwrites. The stages and exact commands are in [the findings](docs/temporal-baseline-findings.md#evidence-and-reproduction).
+
+The daily comparison has separate `refresh-fit`, `refresh-evaluate`, `verify-refresh` and `refresh-report` targets. The completed run refuses silent refitting/rescoring. `verify-refresh` needs the retained local snapshots; report regeneration uses aggregate development evidence. [Refresh protocol](docs/retrieval-refresh-protocol.md).
 
 The download and audit are already complete. `make download` retrieves/verifies the 343 MB archive into ignored data/raw/yoochoose/. `make verify-audit` recomputes saved pilot metrics when the original local CSV/database/predictions exist. A clean clone contains aggregates, not those local files. The audit refuses to overwrite its scored report; see [reproduction notes](docs/yoochoose-feasibility.md#reproduction-and-files). These commands do not train a reranker or open the final test.
 
