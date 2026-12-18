@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: check test verify-audit report download temporal-dataset baseline-fit baseline-evaluate training-export verify-baselines baseline-report refresh-fit refresh-evaluate verify-refresh refresh-report
+.PHONY: check test verify-audit report download temporal-dataset baseline-fit baseline-evaluate training-export verify-baselines baseline-report refresh-fit refresh-evaluate verify-refresh refresh-report rerank-snapshots rerank-features verify-rerank-features rerank-fit rerank-validate rerank-stress verify-rerank rerank-report
 
 check:
 	$(PYTHON) scripts/check_project.py
@@ -46,3 +46,27 @@ verify-refresh:
 
 refresh-report:
 	MPLCONFIGDIR=.mplconfig $(PYTHON) scripts/report_retrieval_refresh.py
+
+rerank-snapshots:
+	$(PYTHON) scripts/run_learned_reranking.py snapshots
+
+rerank-features:
+	$(PYTHON) scripts/run_learned_reranking.py features --split $(SPLIT)
+
+verify-rerank-features:
+	$(PYTHON) scripts/verify_learned_reranking.py features --split $(SPLIT)
+
+rerank-fit:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/run_learned_reranking.py fit
+
+rerank-validate:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/run_learned_reranking.py validate
+
+rerank-stress:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/run_learned_reranking.py stress
+
+verify-rerank:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/verify_learned_reranking.py results
+
+rerank-report:
+	MPLCONFIGDIR=.mplconfig $(PYTHON) scripts/report_learned_reranking.py

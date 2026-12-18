@@ -89,12 +89,30 @@ def verify_results():
     assert models['config_sha256']==selection['config_sha256']==sha(CONFIG_PATH)
     assert models['model_code_sha256']==selection['model_code_sha256']==sha(ROOT/'src/retail_recommender/reranking_models.py')
     assert models['reference_report_hashes']==reference_seals()
+    assert [r['spec'] for r in models['models']]==CONFIG['models']
+    training_matrix=LOCAL/'matrices/ranker_train/matrix.json'
+    assert sha(training_matrix)==models['matrix_manifest_sha256']
+    matrix=json.loads(training_matrix.read_text())
+    for name,digest in matrix['matrix_files'].items():
+        assert sha(training_matrix.parent/name)==digest
+    assert matrix['queries']==models['optimization_queries'] and matrix['candidate_rows']==models['optimization_rows']
+    validation=json.loads((REPORT/'validation.json').read_text())
+    key=lambda s:(s['overall']['mean_session_hit_at_10'],s['overall']['mean_session_mrr_at_10'])
+    ordered=[r['name'] for r in CONFIG['models']]
+    expected=max(ordered,key=lambda n:(*key(validation['learners'][n]),-ordered.index(n)))
+    expected_reference=max(refresh.METHODS,key=lambda n:(*key(validation['references'][n]),-refresh.METHODS.index(n)))
+    assert expected==selection['selected_learner'] and expected_reference==selection['selected_reference']
     con=connect_snapshot('validation')
     for split in ['validation','development_stress']:
         result=json.loads((REPORT/(split+'.json')).read_text())
         path=LOCAL/(split+'-predictions.parquet')
         assert result['predictions_sha256']==sha(path)
+        assert result['models_manifest_sha256']==sha(REPORT/'models.json')
+        assert result['feature_manifest_sha256']==sha(REPORT/(split+'-features.json'))
         frame=con.execute('SELECT * FROM read_parquet(?) ORDER BY query_id',[str(path)]).fetchdf()
+        original=con.execute('SELECT * FROM read_parquet(?) ORDER BY query_id',[str(LOCAL/(split+'-queries.parquet'))]).fetchdf()
+        for field in ['query_id','session_id','target_item','fusion_rank']+[n+'_rank' for n in refresh.METHODS if n!='fusion']:
+            np.testing.assert_array_equal(frame[field].to_numpy(),original[field].to_numpy())
         assert len(frame)==result['queries']
         con.register('predictions',frame)
         names=list(result['learners']) if split=='validation' else ['selected_learner']
@@ -150,6 +168,7 @@ def verify_results():
     importance_frame=pd.DataFrame({'feature':FEATURES,'importance':importance,'absolute_importance':np.abs(importance),'type':kind}).sort_values('absolute_importance',ascending=False)
     importance_frame.to_csv(REPORT/'feature-importance.csv',index=False)
     assert con.execute("SELECT count(*) FROM events WHERE ts>='2014-09-24'").fetchall()[0][0]==0
+    assert con.execute("SELECT count(*) FROM queries WHERE target_time>='2014-09-24'").fetchall()[0][0]==0
     con.close()
     write_json(REPORT/'verification.json',{'verified_at_utc':dt.datetime.now(dt.timezone.utc).isoformat(),
         'models_manifest_sha256':sha(REPORT/'models.json'),'selection_sha256':sha(REPORT/'selection.json'),
@@ -157,7 +176,8 @@ def verify_results():
         'independent_sql_metrics_recomputed':True,'same_candidate_coverage_for_all_learners':True,
         'selected_real_query_rank_reproduced':True,'additive_explanation_verified':True,
         'stress_not_used_for_selection_or_refit':True,'reference_reports_unchanged':True,
-        'final_event_rows':0,'final_accessed':False,'aws_spend_usd':0.0})
+        'training_matrix_hashes_verified':True,'validation_selection_independently_recomputed':True,
+        'final_event_rows':0,'final_target_rows':0,'final_accessed':False,'aws_spend_usd':0.0})
     print('Independent learned-score, candidate-coverage, selection and explanation verification passed.',flush=True)
 
 
