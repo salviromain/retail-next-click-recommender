@@ -166,11 +166,19 @@ def main():
             assert fitted['models'][0]['booster_text_sha256'] == inputs['control_booster_text_sha256']
             all_features = [field for family in ablation['families'].values() for field in family]
             assert len(all_features) == len(set(all_features)) == 23
+            feature_order = fitted['models'][0]['features']
+            assert set(feature_order) == set(all_features) and len(feature_order) == 23
             for record in fitted['models']:
                 name = record['variant']['name']
                 assert json.loads((report / 'fits' / (name + '.json')).read_text()) == record
-                assert set(record['features']) <= set(all_features)
-                assert not set(record['features']) & set(record['removed_features'])
+                variant = record['variant']
+                if 'keep_families' in variant:
+                    keep = {field for family in variant['keep_families'] for field in ablation['families'][family]}
+                else:
+                    removed = {field for family in variant['drop_families'] for field in ablation['families'][family]}
+                    keep = set(all_features) - removed
+                assert record['features'] == [field for field in feature_order if field in keep]
+                assert record['removed_features'] == [field for field in feature_order if field not in keep]
             for relative, digest in inputs['reference_report_and_code_hashes'].items():
                 assert sha(ROOT / relative) == digest
             for split, digest in checked['result_hashes'].items():
@@ -180,6 +188,7 @@ def main():
                 assert scores['statistics_code_sha256'] == sha(ROOT / 'src/retail_recommender/ablation_statistics.py')
                 assert scores['full_control_ranks_match_every_v3_query'] and scores['all_variants_reported_without_selection']
                 assert scores['candidate_coverage_unchanged'] and not scores['final_accessed']
+                assert list(scores['variants']) == [v['name'] for v in ablation['variants']]
             assert checked['removed_columns_absent_from_every_fitted_model']
             assert checked['sql_metrics_and_independent_bootstrap_bands_passed']
             assert checked['final_event_rows'] == checked['final_target_rows'] == 0

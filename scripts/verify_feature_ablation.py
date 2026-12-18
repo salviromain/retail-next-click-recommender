@@ -115,6 +115,12 @@ def verify():
         assert result['inputs_sha256'] == sha(experiment.REPORT / 'inputs.json')
         assert result['evaluation_code_sha256'] == sha(ROOT / 'src/retail_recommender/ablation_evaluation.py')
         assert result['statistics_code_sha256'] == sha(ROOT / 'src/retail_recommender/ablation_statistics.py')
+        assert list(result['variants']) == [v['name'] for v in experiment.CONFIG['variants']]
+        expected_removals = [v['name'] for v in experiment.CONFIG['variants']
+                             if v['kind'] in ['leave_one_family_out', 'joint_removal']]
+        assert result['paired_comparisons']['simultaneous_contrasts'] == expected_removals
+        assert result['paired_comparisons']['replicates'] == experiment.CONFIG['bootstrap']['replicates']
+        assert result['paired_comparisons']['seed'] == experiment.CONFIG['bootstrap']['seed']
         path = experiment.LOCAL / (split + '-predictions.parquet')
         assert result['predictions_sha256'] == sha(path)
         con = duckdb.connect()
