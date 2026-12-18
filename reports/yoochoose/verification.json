@@ -1,0 +1,61 @@
+{
+  "verified_at_utc": "2026-12-18T04:45:07.793696+00:00",
+  "audit_sha256": "4a6b0ff14281a3d1b37aa8dcfbf466fec243bca1c5d883b51d0c8ded47098ae8",
+  "frozen_hashes_match": true,
+  "saved_metrics_recomputed": true,
+  "independent_physical_line_count": 33003944,
+  "timestamps_without_utc_Z_suffix": 0,
+  "session_overlap_counts": {
+    "train_pilot": 0,
+    "train_reserved": 0,
+    "pilot_reserved": 0
+  },
+  "reserved_pairs_table_exists": false,
+  "reserved_final_week_scored": false,
+  "timestamp_block_sensitivity": {
+    "post_hoc": true,
+    "no_refitting": true,
+    "pairs_removed": 91,
+    "models": {
+      "training_click_popularity": {
+        "pairs": 897840,
+        "sessions": 299961,
+        "hit_at_10": 0.018113472333600642,
+        "mrr_at_10": 0.00890221584713365,
+        "hit_at_20": 0.029543125723959725,
+        "candidate_recall_at_100": 0.09870466898333778,
+        "mean_session_hit_at_10": 0.023408908890762022
+      },
+      "last_item_then_popularity": {
+        "pairs": 897840,
+        "sessions": 299961,
+        "hit_at_10": 0.1828622026196204,
+        "mrr_at_10": 0.1738929307763677,
+        "hit_at_20": 0.19182705159048383,
+        "candidate_recall_at_100": 0.24956562416466185,
+        "mean_session_hit_at_10": 0.2439249227764493
+      },
+      "first_order_transition_then_popularity": {
+        "pairs": 897840,
+        "sessions": 299961,
+        "hit_at_10": 0.555787222667736,
+        "mrr_at_10": 0.29362396868887447,
+        "hit_at_20": 0.6378976209569633,
+        "candidate_recall_at_100": 0.7562204847188808,
+        "mean_session_hit_at_10": 0.594006328784579
+      }
+    }
+  },
+  "literature_comparison": {
+    "original_challenge_paper_rows": 33040175,
+    "difference_from_original_paper": -36231,
+    "independent_published_rows": 33003944,
+    "independent_published_sessions": 9249729,
+    "independent_published_items": 52739,
+    "source": "https://www.jstage.jst.go.jp/article/transinf/E101.D/5/E101.D_2017EDL8210/_pdf",
+    "alternative_catalog": "https://github.com/RUCAIBox/RecSysDatasets/blob/master/dataset_info/YOOCHOOSE/README.md",
+    "matches_independent_counts": true,
+    "note": "Independent published statistics corroborate the mirror version; they do not prove byte identity with the original unavailable source."
+  },
+  "aws_spend_usd": 0.0
+}

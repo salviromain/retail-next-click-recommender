@@ -6,6 +6,8 @@ Predict which vehicle make, model, model year and component groups will receive 
 
 **Budget:** $15 total additional project spending. AWS remains in scope as a small, on-demand demonstration; no recurring deployment is planned.
 
+**Separate feasibility study:** [YOOCHOOSE next-click audit](docs/yoochoose-feasibility.md) downloads and verifies the retail clickstream, tests fixed references locally and reserves the final week unscored. This explores a possible recommendation project; it does not replace the recall study. AWS spending for the audit is $0.
+
 **Status (December 17, 2026):** completed the free local text test on previously unscored January–August 2025 forecasts. Adding TF-IDF text caught 11/48 campaigns versus 9/48 without text, but alert precision fell from 44.4% to 39.4% and average precision fell from 19.13% to 16.39%. It failed the decision rule frozen before evaluation; approximate improvement intervals include zero. Pause paid forecasting development and keep the AWS budget untouched. This does not establish how an LLM would perform. No AWS resources have been deployed.
 
 - [Start here: the project in plain English](docs/project-guide.md)

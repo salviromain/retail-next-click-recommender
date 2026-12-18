@@ -1,0 +1,1068 @@
+{
+  "completed_at_utc": "2026-12-18T04:43:05.018863+00:00",
+  "config": {
+    "purpose": "Local feasibility only; no project switch and no AWS",
+    "source_record": "https://zenodo.org/records/7412233",
+    "training_days": 60,
+    "pilot_days": 7,
+    "reserved_final_days": 7,
+    "split": "End is midnight UTC after the latest event day. Reserve the final 7 days unscored; pilot is the preceding 7 days; train is the preceding 60 days. Include only sessions fully contained in their split.",
+    "cleaning": "Sort by session, timestamp, original row index; drop exact session/timestamp/item/category duplicates; exclude immediate next-event pairs whose timestamps tie. Retain repeat-item clicks with increasing timestamps.",
+    "models": [
+      "training_click_popularity",
+      "last_item_then_popularity",
+      "first_order_transition_then_popularity"
+    ],
+    "transition_training": "Count strictly time-increasing adjacent clicks within cleaned training sessions. Break count ties by numeric item ID. No pilot fitting or tuning.",
+    "metrics": [
+      "Hit@10",
+      "MRR@10",
+      "Hit@20",
+      "candidate_recall@100"
+    ],
+    "primary": "Mean per-session Hit@10 across pilot sessions with at least one strictly time-increasing adjacent pair",
+    "slices": [
+      "all eligible pairs",
+      "next item differs from current item",
+      "next item unseen in training"
+    ],
+    "bootstrap": "2000 paired session-level replicates of macro Hit@10 difference between transitions and popularity; seed 2718",
+    "limitations": [
+      "Logged clicks are not randomized exposure or causal uplift",
+      "No user identity across sessions assumed",
+      "Final week is audited structurally but never scored by pilot models",
+      "No minimum-interaction filtering based on future data"
+    ]
+  },
+  "config_sha256": "4fa3a39baec319489fd9682d33833213e8d90b5a72cb605069fb3c066565bcc1",
+  "script_sha256": "c1cfd27494fd8880b135ca6ff68b73584051f3621813a8ce50cfc83c8defdf54",
+  "source": {
+    "source_record": "https://zenodo.org/api/records/7412233",
+    "download_url": "https://zenodo.org/api/records/7412233/files/yoochoose-clicks.dat.zip/content",
+    "checked_at_utc": "2026-12-18T04:41:43.036389+00:00",
+    "bytes": 342577078,
+    "md5": "39edd06da5910dd0d156eaab9b963a99",
+    "sha256": "0b7fe252a8fb9327d7063a43f0e993bcdaf130a81c52a188ccd19e99f9c9d839",
+    "zip_crc_passed": true,
+    "members": [
+      {
+        "name": "yoochoose-clicks.dat",
+        "bytes": 1486798186
+      }
+    ],
+    "http_headers": {
+      "server": "nginx",
+      "date": "Fri, 18 Dec 2026 04:38:54 GMT",
+      "content-type": "application/octet-stream",
+      "content-length": "342577078",
+      "content-disposition": "attachment; filename=yoochoose-clicks.dat.zip",
+      "oc-checksum": "MD5:39edd06da5910dd0d156eaab9b963a99",
+      "accept-ranges": "bytes",
+      "content-security-policy": "default-src 'self' fonts.googleapis.com *.gstatic.com data: 'unsafe-inline' 'unsafe-eval' blob: zenodo-broker.web.cern.ch zenodo-broker-qa.web.cern.ch maxcdn.bootstrapcdn.com cdnjs.cloudflare.com ajax.googleapis.com webanalytics.web.cern.ch",
+      "x-content-type-options": "nosniff",
+      "x-download-options": "noopen",
+      "x-permitted-cross-domain-policies": "none",
+      "x-frame-options": "sameorigin",
+      "x-xss-protection": "1; mode=block",
+      "x-ratelimit-limit": "133",
+      "x-ratelimit-remaining": "130",
+      "x-ratelimit-reset": "1797568737",
+      "retry-after": "2",
+      "strict-transport-security": "max-age=31556926; includeSubDomains",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "access-control-allow-origin": "*",
+      "access-control-expose-headers": "Content-Type, ETag, Link, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset",
+      "x-source": "files-primary",
+      "connection": "close"
+    },
+    "mirror_metadata": {
+      "title": "RecSys-Challenge-2015",
+      "doi": "10.5281/zenodo.7412233",
+      "publication_date": "2022-12-08",
+      "description": "<p>RecSys-Challenge-2015 dataset used for educational purposes</p>",
+      "access_right": "open",
+      "creators": [
+        {
+          "name": "Kim",
+          "affiliation": "Concordia University"
+        }
+      ],
+      "resource_type": {
+        "title": "Dataset",
+        "type": "dataset"
+      },
+      "license": {
+        "id": "cc-by-4.0"
+      },
+      "relations": {
+        "version": [
+          {
+            "index": 0,
+            "is_last": true,
+            "parent": {
+              "pid_type": "recid",
+              "pid_value": "7412232"
+            }
+          }
+        ]
+      }
+    },
+    "provenance_note": "Third-party educational mirror; its license metadata is not independent confirmation of original publisher rights."
+  },
+  "structural": {
+    "raw_rows": 33003944,
+    "raw_sessions": 9249729,
+    "raw_items": 52739,
+    "first_timestamp": "2014-04-01 03:00:00.124000",
+    "last_timestamp": "2014-09-30 02:59:59.430000",
+    "invalid_id_or_timestamp_rows": 0,
+    "missing_category_rows": 0,
+    "category_codes": 339,
+    "file_order_time_decreases_within_session": 0,
+    "clean_rows": 33003876,
+    "exact_duplicate_rows_removed": 68,
+    "sessions": {
+      "total": 9249729,
+      "single_click": 1259742,
+      "at_least_two_clicks": 7989987,
+      "at_least_two_distinct_items": 6756575,
+      "at_least_two_distinct_timestamps": 7989731,
+      "containing_tied_timestamps": 1007,
+      "click_length_quantiles_50_90_99": [
+        2.0,
+        7.0,
+        18.0
+      ],
+      "maximum_clicks": 200,
+      "duration_seconds_quantiles_50_90_99": [
+        127.939,
+        992.7714000000003,
+        3530.198720000017
+      ],
+      "maximum_duration_seconds": 245937.99599999998
+    },
+    "adjacent_pairs": {
+      "total": 23754147,
+      "tied_timestamp_pairs": 1049,
+      "strictly_future_pairs": 23753098,
+      "strictly_future_repeat_item_pairs": 4032332
+    },
+    "category_code_counts": [
+      {
+        "category": "0",
+        "rows": 16337653
+      },
+      {
+        "category": "S",
+        "rows": 10769610
+      },
+      {
+        "category": "1",
+        "rows": 1671754
+      },
+      {
+        "category": "2",
+        "rows": 1292249
+      },
+      {
+        "category": "3",
+        "rows": 789713
+      },
+      {
+        "category": "4",
+        "rows": 480569
+      },
+      {
+        "category": "5",
+        "rows": 471923
+      },
+      {
+        "category": "6",
+        "rows": 414696
+      },
+      {
+        "category": "7",
+        "rows": 389910
+      },
+      {
+        "category": "9",
+        "rows": 105282
+      }
+    ],
+    "daily_click_counts": [
+      {
+        "day": "2014-04-01 00:00:00",
+        "rows": 220872
+      },
+      {
+        "day": "2014-04-02 00:00:00",
+        "rows": 211495
+      },
+      {
+        "day": "2014-04-03 00:00:00",
+        "rows": 223702
+      },
+      {
+        "day": "2014-04-04 00:00:00",
+        "rows": 165630
+      },
+      {
+        "day": "2014-04-05 00:00:00",
+        "rows": 180876
+      },
+      {
+        "day": "2014-04-06 00:00:00",
+        "rows": 312974
+      },
+      {
+        "day": "2014-04-07 00:00:00",
+        "rows": 239043
+      },
+      {
+        "day": "2014-04-08 00:00:00",
+        "rows": 179555
+      },
+      {
+        "day": "2014-04-09 00:00:00",
+        "rows": 202836
+      },
+      {
+        "day": "2014-04-10 00:00:00",
+        "rows": 184023
+      },
+      {
+        "day": "2014-04-11 00:00:00",
+        "rows": 126438
+      },
+      {
+        "day": "2014-04-12 00:00:00",
+        "rows": 155628
+      },
+      {
+        "day": "2014-04-13 00:00:00",
+        "rows": 305382
+      },
+      {
+        "day": "2014-04-14 00:00:00",
+        "rows": 265090
+      },
+      {
+        "day": "2014-04-15 00:00:00",
+        "rows": 190776
+      },
+      {
+        "day": "2014-04-16 00:00:00",
+        "rows": 157538
+      },
+      {
+        "day": "2014-04-17 00:00:00",
+        "rows": 108397
+      },
+      {
+        "day": "2014-04-18 00:00:00",
+        "rows": 154294
+      },
+      {
+        "day": "2014-04-19 00:00:00",
+        "rows": 106011
+      },
+      {
+        "day": "2014-04-20 00:00:00",
+        "rows": 167032
+      },
+      {
+        "day": "2014-04-21 00:00:00",
+        "rows": 239873
+      },
+      {
+        "day": "2014-04-22 00:00:00",
+        "rows": 208588
+      },
+      {
+        "day": "2014-04-23 00:00:00",
+        "rows": 203029
+      },
+      {
+        "day": "2014-04-24 00:00:00",
+        "rows": 198235
+      },
+      {
+        "day": "2014-04-25 00:00:00",
+        "rows": 144800
+      },
+      {
+        "day": "2014-04-26 00:00:00",
+        "rows": 180269
+      },
+      {
+        "day": "2014-04-27 00:00:00",
+        "rows": 350504
+      },
+      {
+        "day": "2014-04-28 00:00:00",
+        "rows": 257429
+      },
+      {
+        "day": "2014-04-29 00:00:00",
+        "rows": 184027
+      },
+      {
+        "day": "2014-04-30 00:00:00",
+        "rows": 149025
+      },
+      {
+        "day": "2014-05-01 00:00:00",
+        "rows": 162578
+      },
+      {
+        "day": "2014-05-02 00:00:00",
+        "rows": 150304
+      },
+      {
+        "day": "2014-05-03 00:00:00",
+        "rows": 146648
+      },
+      {
+        "day": "2014-05-04 00:00:00",
+        "rows": 271647
+      },
+      {
+        "day": "2014-05-05 00:00:00",
+        "rows": 128157
+      },
+      {
+        "day": "2014-05-06 00:00:00",
+        "rows": 8001
+      },
+      {
+        "day": "2014-05-07 00:00:00",
+        "rows": 191778
+      },
+      {
+        "day": "2014-05-08 00:00:00",
+        "rows": 193172
+      },
+      {
+        "day": "2014-05-09 00:00:00",
+        "rows": 139663
+      },
+      {
+        "day": "2014-05-10 00:00:00",
+        "rows": 175114
+      },
+      {
+        "day": "2014-05-11 00:00:00",
+        "rows": 323783
+      },
+      {
+        "day": "2014-05-12 00:00:00",
+        "rows": 337757
+      },
+      {
+        "day": "2014-05-13 00:00:00",
+        "rows": 200820
+      },
+      {
+        "day": "2014-05-14 00:00:00",
+        "rows": 191478
+      },
+      {
+        "day": "2014-05-15 00:00:00",
+        "rows": 178878
+      },
+      {
+        "day": "2014-05-16 00:00:00",
+        "rows": 127844
+      },
+      {
+        "day": "2014-05-17 00:00:00",
+        "rows": 136673
+      },
+      {
+        "day": "2014-05-18 00:00:00",
+        "rows": 274357
+      },
+      {
+        "day": "2014-05-19 00:00:00",
+        "rows": 232635
+      },
+      {
+        "day": "2014-05-20 00:00:00",
+        "rows": 185931
+      },
+      {
+        "day": "2014-05-21 00:00:00",
+        "rows": 175351
+      },
+      {
+        "day": "2014-05-22 00:00:00",
+        "rows": 163180
+      },
+      {
+        "day": "2014-05-23 00:00:00",
+        "rows": 139713
+      },
+      {
+        "day": "2014-05-24 00:00:00",
+        "rows": 140230
+      },
+      {
+        "day": "2014-05-25 00:00:00",
+        "rows": 251730
+      },
+      {
+        "day": "2014-05-26 00:00:00",
+        "rows": 251787
+      },
+      {
+        "day": "2014-05-27 00:00:00",
+        "rows": 10603
+      },
+      {
+        "day": "2014-05-28 00:00:00",
+        "rows": 181128
+      },
+      {
+        "day": "2014-05-29 00:00:00",
+        "rows": 171519
+      },
+      {
+        "day": "2014-05-30 00:00:00",
+        "rows": 143181
+      },
+      {
+        "day": "2014-05-31 00:00:00",
+        "rows": 158789
+      },
+      {
+        "day": "2014-06-01 00:00:00",
+        "rows": 317601
+      },
+      {
+        "day": "2014-06-02 00:00:00",
+        "rows": 296899
+      },
+      {
+        "day": "2014-06-03 00:00:00",
+        "rows": 10563
+      },
+      {
+        "day": "2014-06-04 00:00:00",
+        "rows": 202546
+      },
+      {
+        "day": "2014-06-05 00:00:00",
+        "rows": 187778
+      },
+      {
+        "day": "2014-06-06 00:00:00",
+        "rows": 125494
+      },
+      {
+        "day": "2014-06-07 00:00:00",
+        "rows": 118835
+      },
+      {
+        "day": "2014-06-08 00:00:00",
+        "rows": 212520
+      },
+      {
+        "day": "2014-06-09 00:00:00",
+        "rows": 246295
+      },
+      {
+        "day": "2014-06-10 00:00:00",
+        "rows": 238588
+      },
+      {
+        "day": "2014-06-11 00:00:00",
+        "rows": 226478
+      },
+      {
+        "day": "2014-06-12 00:00:00",
+        "rows": 200067
+      },
+      {
+        "day": "2014-06-13 00:00:00",
+        "rows": 139728
+      },
+      {
+        "day": "2014-06-14 00:00:00",
+        "rows": 151732
+      },
+      {
+        "day": "2014-06-15 00:00:00",
+        "rows": 262795
+      },
+      {
+        "day": "2014-06-16 00:00:00",
+        "rows": 203821
+      },
+      {
+        "day": "2014-06-17 00:00:00",
+        "rows": 8276
+      },
+      {
+        "day": "2014-06-18 00:00:00",
+        "rows": 137357
+      },
+      {
+        "day": "2014-06-19 00:00:00",
+        "rows": 126974
+      },
+      {
+        "day": "2014-06-20 00:00:00",
+        "rows": 117126
+      },
+      {
+        "day": "2014-06-21 00:00:00",
+        "rows": 130542
+      },
+      {
+        "day": "2014-06-22 00:00:00",
+        "rows": 263183
+      },
+      {
+        "day": "2014-06-23 00:00:00",
+        "rows": 204955
+      },
+      {
+        "day": "2014-06-24 00:00:00",
+        "rows": 8465
+      },
+      {
+        "day": "2014-06-25 00:00:00",
+        "rows": 158077
+      },
+      {
+        "day": "2014-06-26 00:00:00",
+        "rows": 136286
+      },
+      {
+        "day": "2014-06-27 00:00:00",
+        "rows": 108517
+      },
+      {
+        "day": "2014-06-28 00:00:00",
+        "rows": 129297
+      },
+      {
+        "day": "2014-06-29 00:00:00",
+        "rows": 262712
+      },
+      {
+        "day": "2014-06-30 00:00:00",
+        "rows": 193518
+      },
+      {
+        "day": "2014-07-01 00:00:00",
+        "rows": 6928
+      },
+      {
+        "day": "2014-07-02 00:00:00",
+        "rows": 142256
+      },
+      {
+        "day": "2014-07-03 00:00:00",
+        "rows": 111314
+      },
+      {
+        "day": "2014-07-04 00:00:00",
+        "rows": 76363
+      },
+      {
+        "day": "2014-07-05 00:00:00",
+        "rows": 107319
+      },
+      {
+        "day": "2014-07-06 00:00:00",
+        "rows": 196246
+      },
+      {
+        "day": "2014-07-07 00:00:00",
+        "rows": 182377
+      },
+      {
+        "day": "2014-07-08 00:00:00",
+        "rows": 8520
+      },
+      {
+        "day": "2014-07-09 00:00:00",
+        "rows": 172649
+      },
+      {
+        "day": "2014-07-10 00:00:00",
+        "rows": 164338
+      },
+      {
+        "day": "2014-07-11 00:00:00",
+        "rows": 121250
+      },
+      {
+        "day": "2014-07-12 00:00:00",
+        "rows": 134913
+      },
+      {
+        "day": "2014-07-13 00:00:00",
+        "rows": 222615
+      },
+      {
+        "day": "2014-07-14 00:00:00",
+        "rows": 189703
+      },
+      {
+        "day": "2014-07-15 00:00:00",
+        "rows": 8991
+      },
+      {
+        "day": "2014-07-16 00:00:00",
+        "rows": 161261
+      },
+      {
+        "day": "2014-07-17 00:00:00",
+        "rows": 158160
+      },
+      {
+        "day": "2014-07-18 00:00:00",
+        "rows": 115160
+      },
+      {
+        "day": "2014-07-19 00:00:00",
+        "rows": 118169
+      },
+      {
+        "day": "2014-07-20 00:00:00",
+        "rows": 240352
+      },
+      {
+        "day": "2014-07-21 00:00:00",
+        "rows": 266232
+      },
+      {
+        "day": "2014-07-22 00:00:00",
+        "rows": 9623
+      },
+      {
+        "day": "2014-07-23 00:00:00",
+        "rows": 182724
+      },
+      {
+        "day": "2014-07-24 00:00:00",
+        "rows": 186748
+      },
+      {
+        "day": "2014-07-25 00:00:00",
+        "rows": 134847
+      },
+      {
+        "day": "2014-07-26 00:00:00",
+        "rows": 134265
+      },
+      {
+        "day": "2014-07-27 00:00:00",
+        "rows": 258907
+      },
+      {
+        "day": "2014-07-28 00:00:00",
+        "rows": 245352
+      },
+      {
+        "day": "2014-07-29 00:00:00",
+        "rows": 52652
+      },
+      {
+        "day": "2014-07-30 00:00:00",
+        "rows": 172050
+      },
+      {
+        "day": "2014-07-31 00:00:00",
+        "rows": 151772
+      },
+      {
+        "day": "2014-08-01 00:00:00",
+        "rows": 113359
+      },
+      {
+        "day": "2014-08-02 00:00:00",
+        "rows": 122375
+      },
+      {
+        "day": "2014-08-03 00:00:00",
+        "rows": 243361
+      },
+      {
+        "day": "2014-08-04 00:00:00",
+        "rows": 244243
+      },
+      {
+        "day": "2014-08-05 00:00:00",
+        "rows": 57973
+      },
+      {
+        "day": "2014-08-06 00:00:00",
+        "rows": 175642
+      },
+      {
+        "day": "2014-08-07 00:00:00",
+        "rows": 184093
+      },
+      {
+        "day": "2014-08-08 00:00:00",
+        "rows": 141451
+      },
+      {
+        "day": "2014-08-09 00:00:00",
+        "rows": 191516
+      },
+      {
+        "day": "2014-08-10 00:00:00",
+        "rows": 393950
+      },
+      {
+        "day": "2014-08-11 00:00:00",
+        "rows": 348631
+      },
+      {
+        "day": "2014-08-12 00:00:00",
+        "rows": 72298
+      },
+      {
+        "day": "2014-08-13 00:00:00",
+        "rows": 240548
+      },
+      {
+        "day": "2014-08-14 00:00:00",
+        "rows": 239105
+      },
+      {
+        "day": "2014-08-15 00:00:00",
+        "rows": 184754
+      },
+      {
+        "day": "2014-08-16 00:00:00",
+        "rows": 187867
+      },
+      {
+        "day": "2014-08-17 00:00:00",
+        "rows": 358344
+      },
+      {
+        "day": "2014-08-18 00:00:00",
+        "rows": 362134
+      },
+      {
+        "day": "2014-08-19 00:00:00",
+        "rows": 78523
+      },
+      {
+        "day": "2014-08-20 00:00:00",
+        "rows": 261071
+      },
+      {
+        "day": "2014-08-21 00:00:00",
+        "rows": 256916
+      },
+      {
+        "day": "2014-08-22 00:00:00",
+        "rows": 189176
+      },
+      {
+        "day": "2014-08-23 00:00:00",
+        "rows": 202887
+      },
+      {
+        "day": "2014-08-24 00:00:00",
+        "rows": 328787
+      },
+      {
+        "day": "2014-08-25 00:00:00",
+        "rows": 306222
+      },
+      {
+        "day": "2014-08-26 00:00:00",
+        "rows": 60942
+      },
+      {
+        "day": "2014-08-27 00:00:00",
+        "rows": 220475
+      },
+      {
+        "day": "2014-08-28 00:00:00",
+        "rows": 199295
+      },
+      {
+        "day": "2014-08-29 00:00:00",
+        "rows": 148084
+      },
+      {
+        "day": "2014-08-30 00:00:00",
+        "rows": 166730
+      },
+      {
+        "day": "2014-08-31 00:00:00",
+        "rows": 365789
+      },
+      {
+        "day": "2014-09-01 00:00:00",
+        "rows": 326860
+      },
+      {
+        "day": "2014-09-02 00:00:00",
+        "rows": 55470
+      },
+      {
+        "day": "2014-09-03 00:00:00",
+        "rows": 60312
+      },
+      {
+        "day": "2014-09-04 00:00:00",
+        "rows": 203255
+      },
+      {
+        "day": "2014-09-05 00:00:00",
+        "rows": 154637
+      },
+      {
+        "day": "2014-09-06 00:00:00",
+        "rows": 97536
+      },
+      {
+        "day": "2014-09-07 00:00:00",
+        "rows": 393589
+      },
+      {
+        "day": "2014-09-08 00:00:00",
+        "rows": 338077
+      },
+      {
+        "day": "2014-09-09 00:00:00",
+        "rows": 65939
+      },
+      {
+        "day": "2014-09-10 00:00:00",
+        "rows": 253237
+      },
+      {
+        "day": "2014-09-11 00:00:00",
+        "rows": 77038
+      },
+      {
+        "day": "2014-09-12 00:00:00",
+        "rows": 196823
+      },
+      {
+        "day": "2014-09-13 00:00:00",
+        "rows": 240777
+      },
+      {
+        "day": "2014-09-14 00:00:00",
+        "rows": 389276
+      },
+      {
+        "day": "2014-09-15 00:00:00",
+        "rows": 320013
+      },
+      {
+        "day": "2014-09-16 00:00:00",
+        "rows": 53941
+      },
+      {
+        "day": "2014-09-17 00:00:00",
+        "rows": 176526
+      },
+      {
+        "day": "2014-09-18 00:00:00",
+        "rows": 164240
+      },
+      {
+        "day": "2014-09-19 00:00:00",
+        "rows": 121196
+      },
+      {
+        "day": "2014-09-20 00:00:00",
+        "rows": 171537
+      },
+      {
+        "day": "2014-09-21 00:00:00",
+        "rows": 326405
+      },
+      {
+        "day": "2014-09-22 00:00:00",
+        "rows": 272782
+      },
+      {
+        "day": "2014-09-23 00:00:00",
+        "rows": 44413
+      },
+      {
+        "day": "2014-09-24 00:00:00",
+        "rows": 188687
+      },
+      {
+        "day": "2014-09-25 00:00:00",
+        "rows": 180986
+      },
+      {
+        "day": "2014-09-26 00:00:00",
+        "rows": 135716
+      },
+      {
+        "day": "2014-09-27 00:00:00",
+        "rows": 122198
+      },
+      {
+        "day": "2014-09-28 00:00:00",
+        "rows": 66239
+      },
+      {
+        "day": "2014-09-29 00:00:00",
+        "rows": 78597
+      },
+      {
+        "day": "2014-09-30 00:00:00",
+        "rows": 2220
+      }
+    ]
+  },
+  "splits": {
+    "train": {
+      "start_inclusive": "2014-07-19",
+      "end_exclusive": "2014-09-17",
+      "sessions": 3549787,
+      "clicks": 12026822,
+      "boundary_crossing_sessions_excluded": 51,
+      "strictly_future_pairs": 8476757
+    },
+    "pilot": {
+      "start_inclusive": "2014-09-17",
+      "end_exclusive": "2014-09-24",
+      "sessions": 378822,
+      "clicks": 1276830,
+      "boundary_crossing_sessions_excluded": 47,
+      "strictly_future_pairs": 897931
+    },
+    "reserved": {
+      "start_inclusive": "2014-09-24",
+      "end_exclusive": "2014-10-01",
+      "sessions": 230850,
+      "clicks": 774504,
+      "boundary_crossing_sessions_excluded": 29
+    }
+  },
+  "pilot": {
+    "rows": 897931,
+    "repeat_current_item_fraction": 0.17035050577382896,
+    "target_seen_in_training_fraction": 0.9813259593443149,
+    "current_item_seen_in_training_fraction": 0.9823895154527463,
+    "current_has_training_transition_fraction": 0.9809205829846614,
+    "unique_target_items": 20454,
+    "training_unique_items": 39821
+  },
+  "models": {
+    "training_click_popularity": {
+      "all": {
+        "pairs": 897931,
+        "sessions": 299975,
+        "hit_at_10": 0.01811275031154955,
+        "mrr_at_10": 0.008901499272056699,
+        "hit_at_20": 0.029542359045405493,
+        "candidate_recall_at_100": 0.09869689319112493,
+        "mean_session_hit_at_10": 0.02340780134512433
+      },
+      "different_next_item": {
+        "pairs": 744968,
+        "sessions": 250403,
+        "hit_at_10": 0.015651678998292545,
+        "mrr_at_10": 0.0071097301207185114,
+        "hit_at_20": 0.026335359371140774,
+        "candidate_recall_at_100": 0.09559202542928018,
+        "mean_session_hit_at_10": 0.020321289924951993
+      },
+      "target_unseen_in_training": {
+        "pairs": 16768,
+        "sessions": 11167,
+        "hit_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "hit_at_20": 0.0,
+        "candidate_recall_at_100": 0.0,
+        "mean_session_hit_at_10": 0.0
+      }
+    },
+    "last_item_then_popularity": {
+      "all": {
+        "pairs": 897931,
+        "sessions": 299975,
+        "hit_at_10": 0.18285257998665821,
+        "mrr_at_10": 0.17388326255068243,
+        "hit_at_20": 0.19181763409437919,
+        "candidate_recall_at_100": 0.24955035520546678,
+        "mean_session_hit_at_10": 0.24391867073930817
+      },
+      "different_next_item": {
+        "pairs": 744968,
+        "sessions": 250403,
+        "hit_at_10": 0.015069103639350953,
+        "mrr_at_10": 0.004258131658536777,
+        "hit_at_20": 0.025874936910041772,
+        "candidate_recall_at_100": 0.0954618184942172,
+        "mean_session_hit_at_10": 0.019876674605807318
+      },
+      "target_unseen_in_training": {
+        "pairs": 16768,
+        "sessions": 11167,
+        "hit_at_10": 0.10836116412213741,
+        "mrr_at_10": 0.10836116412213741,
+        "hit_at_20": 0.10836116412213741,
+        "candidate_recall_at_100": 0.10836116412213741,
+        "mean_session_hit_at_10": 0.09045426142163378
+      }
+    },
+    "first_order_transition_then_popularity": {
+      "all": {
+        "pairs": 897931,
+        "sessions": 299975,
+        "hit_at_10": 0.555768761742272,
+        "mrr_at_10": 0.2936121872623118,
+        "hit_at_20": 0.6378786343271365,
+        "candidate_recall_at_100": 0.7562151212064179,
+        "mean_session_hit_at_10": 0.5939986602197015
+      },
+      "different_next_item": {
+        "pairs": 744968,
+        "sessions": 250403,
+        "hit_at_10": 0.469777225330484,
+        "mrr_at_10": 0.19687682174651414,
+        "hit_at_20": 0.5683707219638965,
+        "candidate_recall_at_100": 0.7109553698950828,
+        "mean_session_hit_at_10": 0.4849219814660306
+      },
+      "target_unseen_in_training": {
+        "pairs": 16768,
+        "sessions": 11167,
+        "hit_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "hit_at_20": 0.0,
+        "candidate_recall_at_100": 0.0,
+        "mean_session_hit_at_10": 0.0
+      }
+    }
+  },
+  "paired_session_bootstrap": {
+    "point_macro_hit10_difference": 0.5705908588745773,
+    "percentile_95_interval": [
+      0.5691182804242162,
+      0.5721755472008155
+    ],
+    "sessions": 299975,
+    "replicates": 2000,
+    "caution": "Session bootstrap within one week; shared items and time dependence remain. Not a causal uplift estimate."
+  },
+  "reserved_final_week_scored": false,
+  "aws_spend_usd": 0.0,
+  "original_paper_click_count": 33040175,
+  "runtime": {
+    "duckdb": "2.0.1",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  }
+}
