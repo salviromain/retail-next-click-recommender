@@ -1,0 +1,25 @@
+{
+  "verified_at_utc": "2026-12-18T18:31:11.168458+00:00",
+  "verifier_code_sha256": "20b5c9c2fd3351cffac6a6a9eb5439e226839b6b604b6460b20580295005310c",
+  "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+  "inputs_sha256": "25578f1b18000f7e637e031a7f04e900322f9ec523f64da181e54d9606a8b590",
+  "models_sha256": "10d46f7f5a35dde56ecb504eb9d455a230ad461ac933db96a1d1b6e08d6a6bd3",
+  "result_hashes": {
+    "validation": "b00cb05f719df7c0fc68aebd4241e8fd30660f1cc412e42c3db59e3feaf4a1e8",
+    "development_stress": "d09551bfbd4e1423f993c04142cc4e6d9a0d290c0295f2852228cc19d3b4a5fa"
+  },
+  "importance_sha256": "405f10d59688330cc06c6f136733e1908614fb2fab26b152e2a8692cdac64496",
+  "models_verified": 10,
+  "source_matrix_hashes_rechecked": true,
+  "full_booster_and_all_reference_ranks_exactly_reproduced": true,
+  "removed_columns_absent_from_every_fitted_model": true,
+  "same_fixed_hyperparameters": true,
+  "sql_metrics_and_independent_bootstrap_bands_passed": true,
+  "real_query_replays": 20,
+  "tie_bounds_verified": true,
+  "v3_selected_model_and_all_prior_reports_unchanged": true,
+  "final_event_rows": 0,
+  "final_target_rows": 0,
+  "final_accessed": false,
+  "aws_spend_usd": 0.0
+}

@@ -1,0 +1,2211 @@
+{
+  "evaluated_at_utc": "2026-12-18T18:30:16.031482+00:00",
+  "split": "development_stress",
+  "queries": 59551,
+  "sessions": 20000,
+  "variants": {
+    "full_reproduction": {
+      "overall": {
+        "queries": 59551,
+        "sessions": 20000,
+        "mean_session_hit_at_10": 0.6532753437636994,
+        "mean_session_mrr_at_10": 0.37241179335969227,
+        "click_hit_at_10": 0.629393293143692,
+        "click_mrr_at_10": 0.33180419184516513,
+        "click_ndcg_at_10": 0.40271082520484924,
+        "click_hit_at_20": 0.7182079226209468,
+        "candidate_recall_at_100": 0.853470134842404,
+        "candidate_recall_at_200": 0.8791288139577841
+      },
+      "slices": {
+        "different_next_item": {
+          "queries": 49419,
+          "sessions": 16762,
+          "mean_session_hit_at_10": 0.5572243110283487,
+          "mean_session_mrr_at_10": 0.21758262190789093,
+          "click_hit_at_10": 0.5534713369351869,
+          "click_mrr_at_10": 0.2283796685742294,
+          "click_ndcg_at_10": 0.3053905963897705,
+          "click_hit_at_20": 0.6604342459377972,
+          "candidate_recall_at_100": 0.8234282361035229,
+          "candidate_recall_at_200": 0.8543475181610312
+        },
+        "repeat_current_item": {
+          "queries": 10132,
+          "sessions": 6655,
+          "mean_session_hit_at_10": 0.9997896318557477,
+          "mean_session_mrr_at_10": 0.8464302359924073,
+          "click_hit_at_10": 0.9997039084090011,
+          "click_mrr_at_10": 0.8362590394099473,
+          "click_ndcg_at_10": 0.877392053604126,
+          "click_hit_at_20": 1.0,
+          "candidate_recall_at_100": 1.0,
+          "candidate_recall_at_200": 1.0
+        },
+        "unseen_in_snapshot": {
+          "queries": 112,
+          "sessions": 80,
+          "mean_session_hit_at_10": 0.22916666666666669,
+          "mean_session_mrr_at_10": 0.1984375,
+          "click_hit_at_10": 0.25,
+          "click_mrr_at_10": 0.20505952380952383,
+          "click_ndcg_at_10": 0.21595333516597748,
+          "click_hit_at_20": 0.25,
+          "candidate_recall_at_100": 0.25892857142857145,
+          "candidate_recall_at_200": 0.25892857142857145
+        },
+        "prefix_length_1": {
+          "queries": 19998,
+          "sessions": 19998,
+          "mean_session_hit_at_10": 0.6537653765376538,
+          "mean_session_mrr_at_10": 0.3749582101067249,
+          "click_hit_at_10": 0.6537653765376538,
+          "click_mrr_at_10": 0.3749582101067249,
+          "click_ndcg_at_10": 0.44177737832069397,
+          "click_hit_at_20": 0.7273727372737274,
+          "candidate_recall_at_100": 0.8508850885088509,
+          "candidate_recall_at_200": 0.873987398739874
+        },
+        "prefix_length_2_5": {
+          "queries": 26512,
+          "sessions": 11146,
+          "mean_session_hit_at_10": 0.6459193133560619,
+          "mean_session_mrr_at_10": 0.33981192507906127,
+          "click_hit_at_10": 0.6418602896801449,
+          "click_mrr_at_10": 0.3288465061643244,
+          "click_ndcg_at_10": 0.4033047556877136,
+          "click_hit_at_20": 0.7335923355461678,
+          "candidate_recall_at_100": 0.8641747133373566,
+          "candidate_recall_at_200": 0.8891068195534098
+        },
+        "prefix_length_over_5": {
+          "queries": 13041,
+          "sessions": 2475,
+          "mean_session_hit_at_10": 0.5907328187916822,
+          "mean_session_mrr_at_10": 0.29075276548324286,
+          "click_hit_at_10": 0.5666743347902768,
+          "click_mrr_at_10": 0.27164163572031064,
+          "click_ndcg_at_10": 0.3415960371494293,
+          "click_hit_at_20": 0.6728778467908902,
+          "candidate_recall_at_100": 0.8356721110344298,
+          "candidate_recall_at_200": 0.8667280116555479
+        }
+      },
+      "daily": {
+        "2014-09-17": {
+          "queries": 8533,
+          "sessions": 2884,
+          "mean_session_hit_at_10": 0.663612701407968,
+          "mean_session_mrr_at_10": 0.3716595267623273,
+          "click_hit_at_10": 0.6381108637056135,
+          "click_mrr_at_10": 0.3324166308579762,
+          "click_ndcg_at_10": 0.40542247891426086,
+          "click_hit_at_20": 0.7288175319348412,
+          "candidate_recall_at_100": 0.8621821164889254,
+          "candidate_recall_at_200": 0.8865580686745576
+        },
+        "2014-09-18": {
+          "queries": 7376,
+          "sessions": 2652,
+          "mean_session_hit_at_10": 0.658455571622682,
+          "mean_session_mrr_at_10": 0.38132201165140134,
+          "click_hit_at_10": 0.6275759219088937,
+          "click_mrr_at_10": 0.33667218649932856,
+          "click_ndcg_at_10": 0.40623974800109863,
+          "click_hit_at_20": 0.7177331887201736,
+          "candidate_recall_at_100": 0.8547993492407809,
+          "candidate_recall_at_200": 0.8835412147505423
+        },
+        "2014-09-19": {
+          "queries": 5552,
+          "sessions": 1936,
+          "mean_session_hit_at_10": 0.6437637429339736,
+          "mean_session_mrr_at_10": 0.3613232500972061,
+          "click_hit_at_10": 0.6244596541786743,
+          "click_mrr_at_10": 0.3287697697955263,
+          "click_ndcg_at_10": 0.39935681223869324,
+          "click_hit_at_20": 0.7089337175792507,
+          "candidate_recall_at_100": 0.837536023054755,
+          "candidate_recall_at_200": 0.8631123919308358
+        },
+        "2014-09-20": {
+          "queries": 8004,
+          "sessions": 2611,
+          "mean_session_hit_at_10": 0.6416247778339618,
+          "mean_session_mrr_at_10": 0.37470478291859594,
+          "click_hit_at_10": 0.6143178410794603,
+          "click_mrr_at_10": 0.33333700213385375,
+          "click_ndcg_at_10": 0.4003136456012726,
+          "click_hit_at_20": 0.7032733633183408,
+          "candidate_recall_at_100": 0.8370814592703648,
+          "candidate_recall_at_200": 0.8601949025487257
+        },
+        "2014-09-21": {
+          "queries": 15740,
+          "sessions": 5056,
+          "mean_session_hit_at_10": 0.6548652784958607,
+          "mean_session_mrr_at_10": 0.372747866748056,
+          "click_hit_at_10": 0.6282083862770013,
+          "click_mrr_at_10": 0.3256644934551542,
+          "click_ndcg_at_10": 0.397575318813324,
+          "click_hit_at_20": 0.7197585768742059,
+          "candidate_recall_at_100": 0.8569250317662007,
+          "candidate_recall_at_200": 0.8838627700127065
+        },
+        "2014-09-22": {
+          "queries": 12372,
+          "sessions": 4300,
+          "mean_session_hit_at_10": 0.6499307044767675,
+          "mean_session_mrr_at_10": 0.36675428923098113,
+          "click_hit_at_10": 0.6373262204978984,
+          "click_mrr_at_10": 0.3350462385622425,
+          "click_ndcg_at_10": 0.40698057413101196,
+          "click_hit_at_20": 0.7221952796637569,
+          "candidate_recall_at_100": 0.8611380536695764,
+          "candidate_recall_at_200": 0.8849822179114128
+        },
+        "2014-09-23": {
+          "queries": 1974,
+          "sessions": 568,
+          "mean_session_hit_at_10": 0.6728382843899553,
+          "mean_session_mrr_at_10": 0.40203909075894206,
+          "click_hit_at_10": 0.6332320162107397,
+          "click_mrr_at_10": 0.3419229748637044,
+          "click_ndcg_at_10": 0.41114553809165955,
+          "click_hit_at_20": 0.723404255319149,
+          "candidate_recall_at_100": 0.8465045592705167,
+          "candidate_recall_at_200": 0.8779128672745694
+        }
+      }
+    },
+    "without_fusion_order": {
+      "overall": {
+        "queries": 59551,
+        "sessions": 20000,
+        "mean_session_hit_at_10": 0.6533742615743701,
+        "mean_session_mrr_at_10": 0.3724641412140102,
+        "click_hit_at_10": 0.6291749928632601,
+        "click_mrr_at_10": 0.3318301333284289,
+        "click_ndcg_at_10": 0.40267980098724365,
+        "click_hit_at_20": 0.7180735839868349,
+        "candidate_recall_at_100": 0.853470134842404,
+        "candidate_recall_at_200": 0.8791288139577841
+      },
+      "slices": {
+        "different_next_item": {
+          "queries": 49419,
+          "sessions": 16762,
+          "mean_session_hit_at_10": 0.5573942377947189,
+          "mean_session_mrr_at_10": 0.2173557791241501,
+          "click_hit_at_10": 0.5532487504805844,
+          "click_mrr_at_10": 0.22853924507539516,
+          "click_ndcg_at_10": 0.3054655194282532,
+          "click_hit_at_20": 0.6602723648799045,
+          "candidate_recall_at_100": 0.8234282361035229,
+          "candidate_recall_at_200": 0.8543475181610312
+        },
+        "repeat_current_item": {
+          "queries": 10132,
+          "sessions": 6655,
+          "mean_session_hit_at_10": 0.9996393688955673,
+          "mean_session_mrr_at_10": 0.8457786941501925,
+          "click_hit_at_10": 0.999506514015002,
+          "click_mrr_at_10": 0.835633173851196,
+          "click_ndcg_at_10": 0.8768442273139954,
+          "click_hit_at_20": 1.0,
+          "candidate_recall_at_100": 1.0,
+          "candidate_recall_at_200": 1.0
+        },
+        "unseen_in_snapshot": {
+          "queries": 112,
+          "sessions": 80,
+          "mean_session_hit_at_10": 0.22916666666666669,
+          "mean_session_mrr_at_10": 0.196875,
+          "click_hit_at_10": 0.25,
+          "click_mrr_at_10": 0.20505952380952383,
+          "click_ndcg_at_10": 0.21595333516597748,
+          "click_hit_at_20": 0.25,
+          "candidate_recall_at_100": 0.25892857142857145,
+          "candidate_recall_at_200": 0.25892857142857145
+        },
+        "prefix_length_1": {
+          "queries": 19998,
+          "sessions": 19998,
+          "mean_session_hit_at_10": 0.6544654465446544,
+          "mean_session_mrr_at_10": 0.3748962991537249,
+          "click_hit_at_10": 0.6544654465446544,
+          "click_mrr_at_10": 0.3748962991537249,
+          "click_ndcg_at_10": 0.44184839725494385,
+          "click_hit_at_20": 0.7271727172717272,
+          "candidate_recall_at_100": 0.8510851085108511,
+          "candidate_recall_at_200": 0.873987398739874
+        },
+        "prefix_length_2_5": {
+          "queries": 26512,
+          "sessions": 11146,
+          "mean_session_hit_at_10": 0.6446183982295591,
+          "mean_session_mrr_at_10": 0.339751035913897,
+          "click_hit_at_10": 0.6408041641520821,
+          "click_mrr_at_10": 0.3286465667538389,
+          "click_ndcg_at_10": 0.4029277265071869,
+          "click_hit_at_20": 0.733516898008449,
+          "candidate_recall_at_100": 0.8638729631864815,
+          "candidate_recall_at_200": 0.8891068195534098
+        },
+        "prefix_length_over_5": {
+          "queries": 13041,
+          "sessions": 2475,
+          "mean_session_hit_at_10": 0.5896368362615272,
+          "mean_session_mrr_at_10": 0.2913586696305063,
+          "click_hit_at_10": 0.5667510160263783,
+          "click_mrr_at_10": 0.27226150614119327,
+          "click_ndcg_at_10": 0.34211188554763794,
+          "click_hit_at_20": 0.6727244843186873,
+          "candidate_recall_at_100": 0.8359788359788359,
+          "candidate_recall_at_200": 0.8667280116555479
+        }
+      },
+      "daily": {
+        "2014-09-17": {
+          "queries": 8533,
+          "sessions": 2884,
+          "mean_session_hit_at_10": 0.6648725594181577,
+          "mean_session_mrr_at_10": 0.3713033429060727,
+          "click_hit_at_10": 0.6393999765615844,
+          "click_mrr_at_10": 0.3314517029125022,
+          "click_ndcg_at_10": 0.4049466848373413,
+          "click_hit_at_20": 0.7272940349232392,
+          "candidate_recall_at_100": 0.8622993085667409,
+          "candidate_recall_at_200": 0.8865580686745576
+        },
+        "2014-09-18": {
+          "queries": 7376,
+          "sessions": 2652,
+          "mean_session_hit_at_10": 0.6576364120695511,
+          "mean_session_mrr_at_10": 0.3825687740636047,
+          "click_hit_at_10": 0.6266268980477223,
+          "click_mrr_at_10": 0.3378128443170471,
+          "click_ndcg_at_10": 0.4068681299686432,
+          "click_hit_at_20": 0.7181399132321041,
+          "candidate_recall_at_100": 0.8545281995661606,
+          "candidate_recall_at_200": 0.8835412147505423
+        },
+        "2014-09-19": {
+          "queries": 5552,
+          "sessions": 1936,
+          "mean_session_hit_at_10": 0.6428917052669852,
+          "mean_session_mrr_at_10": 0.3641296760600107,
+          "click_hit_at_10": 0.6230187319884726,
+          "click_mrr_at_10": 0.3312181224555144,
+          "click_ndcg_at_10": 0.40090352296829224,
+          "click_hit_at_20": 0.7082132564841499,
+          "candidate_recall_at_100": 0.8357348703170029,
+          "candidate_recall_at_200": 0.8631123919308358
+        },
+        "2014-09-20": {
+          "queries": 8004,
+          "sessions": 2611,
+          "mean_session_hit_at_10": 0.6439738891687065,
+          "mean_session_mrr_at_10": 0.3744031190416158,
+          "click_hit_at_10": 0.6156921539230384,
+          "click_mrr_at_10": 0.33210621871603885,
+          "click_ndcg_at_10": 0.39969518780708313,
+          "click_hit_at_20": 0.7058970514742628,
+          "candidate_recall_at_100": 0.8373313343328336,
+          "candidate_recall_at_200": 0.8601949025487257
+        },
+        "2014-09-21": {
+          "queries": 15740,
+          "sessions": 5056,
+          "mean_session_hit_at_10": 0.6547818509803185,
+          "mean_session_mrr_at_10": 0.3717307264949396,
+          "click_hit_at_10": 0.6273824650571792,
+          "click_mrr_at_10": 0.3256071378148888,
+          "click_ndcg_at_10": 0.3973519206047058,
+          "click_hit_at_20": 0.7197585768742059,
+          "candidate_recall_at_100": 0.8574332909783989,
+          "candidate_recall_at_200": 0.8838627700127065
+        },
+        "2014-09-22": {
+          "queries": 12372,
+          "sessions": 4300,
+          "mean_session_hit_at_10": 0.6482906921448708,
+          "mean_session_mrr_at_10": 0.36676798706487884,
+          "click_hit_at_10": 0.6364371160685419,
+          "click_mrr_at_10": 0.33530896058175397,
+          "click_ndcg_at_10": 0.40699276328086853,
+          "click_hit_at_20": 0.7211445198836082,
+          "candidate_recall_at_100": 0.8612997090203686,
+          "candidate_recall_at_200": 0.8849822179114128
+        },
+        "2014-09-23": {
+          "queries": 1974,
+          "sessions": 568,
+          "mean_session_hit_at_10": 0.6790811270324458,
+          "mean_session_mrr_at_10": 0.40062660427198804,
+          "click_hit_at_10": 0.6352583586626139,
+          "click_mrr_at_10": 0.33952955886846464,
+          "click_ndcg_at_10": 0.40977969765663147,
+          "click_hit_at_20": 0.7223910840932117,
+          "candidate_recall_at_100": 0.8459979736575481,
+          "candidate_recall_at_200": 0.8779128672745694
+        }
+      }
+    },
+    "without_transitions": {
+      "overall": {
+        "queries": 59551,
+        "sessions": 20000,
+        "mean_session_hit_at_10": 0.6435842554240382,
+        "mean_session_mrr_at_10": 0.36733758339426603,
+        "click_hit_at_10": 0.618696579402529,
+        "click_mrr_at_10": 0.32185770873198455,
+        "click_ndcg_at_10": 0.39249223470687866,
+        "click_hit_at_20": 0.7094927037329348,
+        "candidate_recall_at_100": 0.8483652667461503,
+        "candidate_recall_at_200": 0.8791288139577841
+      },
+      "slices": {
+        "different_next_item": {
+          "queries": 49419,
+          "sessions": 16762,
+          "mean_session_hit_at_10": 0.5444974544579535,
+          "mean_session_mrr_at_10": 0.20932535584174178,
+          "click_hit_at_10": 0.5405410874360064,
+          "click_mrr_at_10": 0.21604538386848834,
+          "click_ndcg_at_10": 0.2928440272808075,
+          "click_hit_at_20": 0.6499322123070074,
+          "candidate_recall_at_100": 0.8172767559035998,
+          "candidate_recall_at_200": 0.8543475181610312
+        },
+        "repeat_current_item": {
+          "queries": 10132,
+          "sessions": 6655,
+          "mean_session_hit_at_10": 0.9999248685199098,
+          "mean_session_mrr_at_10": 0.851198839729751,
+          "click_hit_at_10": 0.9999013028030004,
+          "click_mrr_at_10": 0.8379590986282657,
+          "click_ndcg_at_10": 0.8785280585289001,
+          "click_hit_at_20": 1.0,
+          "candidate_recall_at_100": 1.0,
+          "candidate_recall_at_200": 1.0
+        },
+        "unseen_in_snapshot": {
+          "queries": 112,
+          "sessions": 80,
+          "mean_session_hit_at_10": 0.22916666666666669,
+          "mean_session_mrr_at_10": 0.1928125,
+          "click_hit_at_10": 0.25,
+          "click_mrr_at_10": 0.19672619047619047,
+          "click_ndcg_at_10": 0.20949287712574005,
+          "click_hit_at_20": 0.25892857142857145,
+          "candidate_recall_at_100": 0.25892857142857145,
+          "candidate_recall_at_200": 0.25892857142857145
+        },
+        "prefix_length_1": {
+          "queries": 19998,
+          "sessions": 19998,
+          "mean_session_hit_at_10": 0.6414141414141414,
+          "mean_session_mrr_at_10": 0.3704077352179662,
+          "click_hit_at_10": 0.6414141414141414,
+          "click_mrr_at_10": 0.3704077352179662,
+          "click_ndcg_at_10": 0.43531179428100586,
+          "click_hit_at_20": 0.7152715271527152,
+          "candidate_recall_at_100": 0.8431343134313432,
+          "candidate_recall_at_200": 0.873987398739874
+        },
+        "prefix_length_2_5": {
+          "queries": 26512,
+          "sessions": 11146,
+          "mean_session_hit_at_10": 0.6385923201148394,
+          "mean_session_mrr_at_10": 0.3327586794133089,
+          "click_hit_at_10": 0.6339770669885335,
+          "click_mrr_at_10": 0.3207831763514096,
+          "click_ndcg_at_10": 0.3952542841434479,
+          "click_hit_at_20": 0.7258222691611346,
+          "candidate_recall_at_100": 0.8599124924562462,
+          "candidate_recall_at_200": 0.8891068195534098
+        },
+        "prefix_length_over_5": {
+          "queries": 13041,
+          "sessions": 2475,
+          "mean_session_hit_at_10": 0.5816227135882774,
+          "mean_session_mrr_at_10": 0.2791780552938788,
+          "click_hit_at_10": 0.5527950310559007,
+          "click_mrr_at_10": 0.24959212885368856,
+          "click_ndcg_at_10": 0.32121455669403076,
+          "click_hit_at_20": 0.6674334790276819,
+          "candidate_recall_at_100": 0.8329115865347749,
+          "candidate_recall_at_200": 0.8667280116555479
+        }
+      },
+      "daily": {
+        "2014-09-17": {
+          "queries": 8533,
+          "sessions": 2884,
+          "mean_session_hit_at_10": 0.654388975092545,
+          "mean_session_mrr_at_10": 0.36682945296469716,
+          "click_hit_at_10": 0.6282667291691082,
+          "click_mrr_at_10": 0.32215213949949684,
+          "click_ndcg_at_10": 0.39520859718322754,
+          "click_hit_at_20": 0.7196765498652291,
+          "candidate_recall_at_100": 0.8552677838978086,
+          "candidate_recall_at_200": 0.8865580686745576
+        },
+        "2014-09-18": {
+          "queries": 7376,
+          "sessions": 2652,
+          "mean_session_hit_at_10": 0.6510065075873014,
+          "mean_session_mrr_at_10": 0.3777106769251411,
+          "click_hit_at_10": 0.6186279826464208,
+          "click_mrr_at_10": 0.32752013178734984,
+          "click_ndcg_at_10": 0.3968728184700012,
+          "click_hit_at_20": 0.7101409978308026,
+          "candidate_recall_at_100": 0.8473427331887202,
+          "candidate_recall_at_200": 0.8835412147505423
+        },
+        "2014-09-19": {
+          "queries": 5552,
+          "sessions": 1936,
+          "mean_session_hit_at_10": 0.632882362918695,
+          "mean_session_mrr_at_10": 0.3599413155841606,
+          "click_hit_at_10": 0.6086095100864554,
+          "click_mrr_at_10": 0.3193469534787979,
+          "click_ndcg_at_10": 0.3883696496486664,
+          "click_hit_at_20": 0.6997478386167147,
+          "candidate_recall_at_100": 0.8314121037463977,
+          "candidate_recall_at_200": 0.8631123919308358
+        },
+        "2014-09-20": {
+          "queries": 8004,
+          "sessions": 2611,
+          "mean_session_hit_at_10": 0.6340053913672371,
+          "mean_session_mrr_at_10": 0.3699501046061964,
+          "click_hit_at_10": 0.6065717141429285,
+          "click_mrr_at_10": 0.32566653181345834,
+          "click_ndcg_at_10": 0.39252912998199463,
+          "click_hit_at_20": 0.6962768615692154,
+          "candidate_recall_at_100": 0.8319590204897551,
+          "candidate_recall_at_200": 0.8601949025487257
+        },
+        "2014-09-21": {
+          "queries": 15740,
+          "sessions": 5056,
+          "mean_session_hit_at_10": 0.6431465982203372,
+          "mean_session_mrr_at_10": 0.3669272396971078,
+          "click_hit_at_10": 0.6153113087674714,
+          "click_mrr_at_10": 0.31611002702648194,
+          "click_ndcg_at_10": 0.387209951877594,
+          "click_hit_at_20": 0.7108005082592121,
+          "candidate_recall_at_100": 0.852858958068615,
+          "candidate_recall_at_200": 0.8838627700127065
+        },
+        "2014-09-22": {
+          "queries": 12372,
+          "sessions": 4300,
+          "mean_session_hit_at_10": 0.6395641020367318,
+          "mean_session_mrr_at_10": 0.35964095708877325,
+          "click_hit_at_10": 0.6269802780472034,
+          "click_mrr_at_10": 0.32236681395265293,
+          "click_ndcg_at_10": 0.3947242498397827,
+          "click_hit_at_20": 0.7127384416424184,
+          "candidate_recall_at_100": 0.8570966698997737,
+          "candidate_recall_at_200": 0.8849822179114128
+        },
+        "2014-09-23": {
+          "queries": 1974,
+          "sessions": 568,
+          "mean_session_hit_at_10": 0.6680643578126784,
+          "mean_session_mrr_at_10": 0.3963418033399265,
+          "click_hit_at_10": 0.630192502532928,
+          "click_mrr_at_10": 0.33368412376771034,
+          "click_ndcg_at_10": 0.40395790338516235,
+          "click_hit_at_20": 0.713272543059777,
+          "candidate_recall_at_100": 0.8459979736575481,
+          "candidate_recall_at_200": 0.8779128672745694
+        }
+      }
+    },
+    "without_item_neighbors": {
+      "overall": {
+        "queries": 59551,
+        "sessions": 20000,
+        "mean_session_hit_at_10": 0.6520145222384712,
+        "mean_session_mrr_at_10": 0.3723204620956848,
+        "click_hit_at_10": 0.6287887692901882,
+        "click_mrr_at_10": 0.3310093615902922,
+        "click_ndcg_at_10": 0.40196356177330017,
+        "click_hit_at_20": 0.7147319104633003,
+        "candidate_recall_at_100": 0.8472233883561989,
+        "candidate_recall_at_200": 0.8791288139577841
+      },
+      "slices": {
+        "different_next_item": {
+          "queries": 49419,
+          "sessions": 16762,
+          "mean_session_hit_at_10": 0.5554643145234638,
+          "mean_session_mrr_at_10": 0.21445559720667273,
+          "click_hit_at_10": 0.5526821667779599,
+          "click_mrr_at_10": 0.22349150301101978,
+          "click_ndcg_at_10": 0.30155497789382935,
+          "click_hit_at_20": 0.6562455735648233,
+          "candidate_recall_at_100": 0.8159007669115118,
+          "candidate_recall_at_200": 0.8543475181610312
+        },
+        "repeat_current_item": {
+          "queries": 10132,
+          "sessions": 6655,
+          "mean_session_hit_at_10": 1.0,
+          "mean_session_mrr_at_10": 0.8616182115500565,
+          "click_hit_at_10": 1.0,
+          "click_mrr_at_10": 0.8554295208016093,
+          "click_ndcg_at_10": 0.8917081356048584,
+          "click_hit_at_20": 1.0,
+          "candidate_recall_at_100": 1.0,
+          "candidate_recall_at_200": 1.0
+        },
+        "unseen_in_snapshot": {
+          "queries": 112,
+          "sessions": 80,
+          "mean_session_hit_at_10": 0.22916666666666669,
+          "mean_session_mrr_at_10": 0.19539930555555557,
+          "click_hit_at_10": 0.25,
+          "click_mrr_at_10": 0.20076884920634921,
+          "click_ndcg_at_10": 0.21279241144657135,
+          "click_hit_at_20": 0.25892857142857145,
+          "candidate_recall_at_100": 0.25892857142857145,
+          "candidate_recall_at_200": 0.25892857142857145
+        },
+        "prefix_length_1": {
+          "queries": 19998,
+          "sessions": 19998,
+          "mean_session_hit_at_10": 0.6523152315231523,
+          "mean_session_mrr_at_10": 0.3741449343347033,
+          "click_hit_at_10": 0.6523152315231523,
+          "click_mrr_at_10": 0.3741449343347033,
+          "click_ndcg_at_10": 0.44081926345825195,
+          "click_hit_at_20": 0.7261226122612261,
+          "candidate_recall_at_100": 0.8478847884788479,
+          "candidate_recall_at_200": 0.873987398739874
+        },
+        "prefix_length_2_5": {
+          "queries": 26512,
+          "sessions": 11146,
+          "mean_session_hit_at_10": 0.6443791494706621,
+          "mean_session_mrr_at_10": 0.3392516634671892,
+          "click_hit_at_10": 0.6410304767652384,
+          "click_mrr_at_10": 0.32855295834889975,
+          "click_ndcg_at_10": 0.4028806984424591,
+          "click_hit_at_20": 0.7295187085093543,
+          "candidate_recall_at_100": 0.8570081472540736,
+          "candidate_recall_at_200": 0.8891068195534098
+        },
+        "prefix_length_over_5": {
+          "queries": 13041,
+          "sessions": 2475,
+          "mean_session_hit_at_10": 0.592816080757387,
+          "mean_session_mrr_at_10": 0.2926598872902735,
+          "click_hit_at_10": 0.5678245533317997,
+          "click_mrr_at_10": 0.26985599750725126,
+          "click_ndcg_at_10": 0.3405148983001709,
+          "click_hit_at_20": 0.6672034353193773,
+          "candidate_recall_at_100": 0.8263170002300437,
+          "candidate_recall_at_200": 0.8667280116555479
+        }
+      },
+      "daily": {
+        "2014-09-17": {
+          "queries": 8533,
+          "sessions": 2884,
+          "mean_session_hit_at_10": 0.6644142867297457,
+          "mean_session_mrr_at_10": 0.37025197262173615,
+          "click_hit_at_10": 0.6390484003281378,
+          "click_mrr_at_10": 0.32938977341004766,
+          "click_ndcg_at_10": 0.40333929657936096,
+          "click_hit_at_20": 0.7253017696003751,
+          "candidate_recall_at_100": 0.8552677838978086,
+          "candidate_recall_at_200": 0.8865580686745576
+        },
+        "2014-09-18": {
+          "queries": 7376,
+          "sessions": 2652,
+          "mean_session_hit_at_10": 0.6578584477864781,
+          "mean_session_mrr_at_10": 0.38166487815587913,
+          "click_hit_at_10": 0.6287960954446855,
+          "click_mrr_at_10": 0.3373490384946459,
+          "click_ndcg_at_10": 0.4069693684577942,
+          "click_hit_at_20": 0.7156995661605207,
+          "candidate_recall_at_100": 0.8492407809110629,
+          "candidate_recall_at_200": 0.8835412147505423
+        },
+        "2014-09-19": {
+          "queries": 5552,
+          "sessions": 1936,
+          "mean_session_hit_at_10": 0.6434249205267673,
+          "mean_session_mrr_at_10": 0.3644345916626322,
+          "click_hit_at_10": 0.6231988472622478,
+          "click_mrr_at_10": 0.328524827318055,
+          "click_ndcg_at_10": 0.398871511220932,
+          "click_hit_at_20": 0.7046109510086456,
+          "candidate_recall_at_100": 0.833393371757925,
+          "candidate_recall_at_200": 0.8631123919308358
+        },
+        "2014-09-20": {
+          "queries": 8004,
+          "sessions": 2611,
+          "mean_session_hit_at_10": 0.6409686970524285,
+          "mean_session_mrr_at_10": 0.3733623980104447,
+          "click_hit_at_10": 0.6153173413293354,
+          "click_mrr_at_10": 0.33080310043391004,
+          "click_ndcg_at_10": 0.39859673380851746,
+          "click_hit_at_20": 0.7010244877561219,
+          "candidate_recall_at_100": 0.8290854572713643,
+          "candidate_recall_at_200": 0.8601949025487257
+        },
+        "2014-09-21": {
+          "queries": 15740,
+          "sessions": 5056,
+          "mean_session_hit_at_10": 0.6529369789986106,
+          "mean_session_mrr_at_10": 0.3731766640407435,
+          "click_hit_at_10": 0.6267471410419314,
+          "click_mrr_at_10": 0.3273424295597104,
+          "click_ndcg_at_10": 0.39850690960884094,
+          "click_hit_at_20": 0.7162007623888182,
+          "candidate_recall_at_100": 0.8508259212198221,
+          "candidate_recall_at_200": 0.8838627700127065
+        },
+        "2014-09-22": {
+          "queries": 12372,
+          "sessions": 4300,
+          "mean_session_hit_at_10": 0.646745580617512,
+          "mean_session_mrr_at_10": 0.36653948442994255,
+          "click_hit_at_10": 0.6350630455868089,
+          "click_mrr_at_10": 0.3329841064564634,
+          "click_ndcg_at_10": 0.40492114424705505,
+          "click_hit_at_20": 0.7177497575169738,
+          "candidate_recall_at_100": 0.8543485289363077,
+          "candidate_recall_at_200": 0.8849822179114128
+        },
+        "2014-09-23": {
+          "queries": 1974,
+          "sessions": 568,
+          "mean_session_hit_at_10": 0.6726091854372649,
+          "mean_session_mrr_at_10": 0.3975801962496572,
+          "click_hit_at_10": 0.6317122593718338,
+          "click_mrr_at_10": 0.339008097328766,
+          "click_ndcg_at_10": 0.4086858332157135,
+          "click_hit_at_20": 0.7188449848024316,
+          "candidate_recall_at_100": 0.8439716312056738,
+          "candidate_recall_at_200": 0.8779128672745694
+        }
+      }
+    },
+    "without_session_neighbors": {
+      "overall": {
+        "queries": 59551,
+        "sessions": 20000,
+        "mean_session_hit_at_10": 0.6538291740461482,
+        "mean_session_mrr_at_10": 0.37100458767014816,
+        "click_hit_at_10": 0.6305183792043795,
+        "click_mrr_at_10": 0.3304099220809268,
+        "click_ndcg_at_10": 0.4018769860267639,
+        "click_hit_at_20": 0.7189971620963543,
+        "candidate_recall_at_100": 0.853470134842404,
+        "candidate_recall_at_200": 0.8791288139577841
+      },
+      "slices": {
+        "different_next_item": {
+          "queries": 49419,
+          "sessions": 16762,
+          "mean_session_hit_at_10": 0.5580967135235326,
+          "mean_session_mrr_at_10": 0.21692880968299963,
+          "click_hit_at_10": 0.5547663853983286,
+          "click_mrr_at_10": 0.22762843928994603,
+          "click_ndcg_at_10": 0.305074542760849,
+          "click_hit_at_20": 0.6613852971529169,
+          "candidate_recall_at_100": 0.8234282361035229,
+          "candidate_recall_at_200": 0.8543475181610312
+        },
+        "repeat_current_item": {
+          "queries": 10132,
+          "sessions": 6655,
+          "mean_session_hit_at_10": 1.0,
+          "mean_session_mrr_at_10": 0.8434195675279448,
+          "click_hit_at_10": 1.0,
+          "click_mrr_at_10": 0.8317283289154587,
+          "click_ndcg_at_10": 0.8740324974060059,
+          "click_hit_at_20": 1.0,
+          "candidate_recall_at_100": 1.0,
+          "candidate_recall_at_200": 1.0
+        },
+        "unseen_in_snapshot": {
+          "queries": 112,
+          "sessions": 80,
+          "mean_session_hit_at_10": 0.22916666666666669,
+          "mean_session_mrr_at_10": 0.19463541666666667,
+          "click_hit_at_10": 0.25,
+          "click_mrr_at_10": 0.19933035714285713,
+          "click_ndcg_at_10": 0.2114211767911911,
+          "click_hit_at_20": 0.25892857142857145,
+          "candidate_recall_at_100": 0.25892857142857145,
+          "candidate_recall_at_200": 0.25892857142857145
+        },
+        "prefix_length_1": {
+          "queries": 19998,
+          "sessions": 19998,
+          "mean_session_hit_at_10": 0.6542654265426543,
+          "mean_session_mrr_at_10": 0.37457755696204537,
+          "click_hit_at_10": 0.6542654265426543,
+          "click_mrr_at_10": 0.37457755696204537,
+          "click_ndcg_at_10": 0.4415707588195801,
+          "click_hit_at_20": 0.7277727772777278,
+          "candidate_recall_at_100": 0.851035103510351,
+          "candidate_recall_at_200": 0.873987398739874
+        },
+        "prefix_length_2_5": {
+          "queries": 26512,
+          "sessions": 11146,
+          "mean_session_hit_at_10": 0.6460912734015192,
+          "mean_session_mrr_at_10": 0.3360698240857042,
+          "click_hit_at_10": 0.6428409776704889,
+          "click_mrr_at_10": 0.32610794393194814,
+          "click_ndcg_at_10": 0.40141087770462036,
+          "click_hit_at_20": 0.7338940856970428,
+          "candidate_recall_at_100": 0.8642878696439348,
+          "candidate_recall_at_200": 0.8891068195534098
+        },
+        "prefix_length_over_5": {
+          "queries": 13041,
+          "sessions": 2475,
+          "mean_session_hit_at_10": 0.5942597421656011,
+          "mean_session_mrr_at_10": 0.29049788298286955,
+          "click_hit_at_10": 0.5690514531094242,
+          "click_mrr_at_10": 0.2714259241001822,
+          "click_ndcg_at_10": 0.3419553339481354,
+          "click_hit_at_20": 0.6752549651100376,
+          "candidate_recall_at_100": 0.8352120236178208,
+          "candidate_recall_at_200": 0.8667280116555479
+        }
+      },
+      "daily": {
+        "2014-09-17": {
+          "queries": 8533,
+          "sessions": 2884,
+          "mean_session_hit_at_10": 0.6646704756304959,
+          "mean_session_mrr_at_10": 0.3709732549378238,
+          "click_hit_at_10": 0.6398687448728466,
+          "click_mrr_at_10": 0.33040776332408817,
+          "click_ndcg_at_10": 0.40426361560821533,
+          "click_hit_at_20": 0.7301066447908121,
+          "candidate_recall_at_100": 0.8619477323332942,
+          "candidate_recall_at_200": 0.8865580686745576
+        },
+        "2014-09-18": {
+          "queries": 7376,
+          "sessions": 2652,
+          "mean_session_hit_at_10": 0.6594954640116042,
+          "mean_session_mrr_at_10": 0.3787403290957456,
+          "click_hit_at_10": 0.6304229934924078,
+          "click_mrr_at_10": 0.3345041188926764,
+          "click_ndcg_at_10": 0.40517565608024597,
+          "click_hit_at_20": 0.7209869848156182,
+          "candidate_recall_at_100": 0.8552060737527115,
+          "candidate_recall_at_200": 0.8835412147505423
+        },
+        "2014-09-19": {
+          "queries": 5552,
+          "sessions": 1936,
+          "mean_session_hit_at_10": 0.6458512594107286,
+          "mean_session_mrr_at_10": 0.3616440680322153,
+          "click_hit_at_10": 0.6262608069164265,
+          "click_mrr_at_10": 0.3283337764740863,
+          "click_ndcg_at_10": 0.3994291126728058,
+          "click_hit_at_20": 0.7062319884726225,
+          "candidate_recall_at_100": 0.8373559077809798,
+          "candidate_recall_at_200": 0.8631123919308358
+        },
+        "2014-09-20": {
+          "queries": 8004,
+          "sessions": 2611,
+          "mean_session_hit_at_10": 0.6404359120363298,
+          "mean_session_mrr_at_10": 0.3730281442072692,
+          "click_hit_at_10": 0.6155672163918041,
+          "click_mrr_at_10": 0.3317660614137376,
+          "click_ndcg_at_10": 0.39937326312065125,
+          "click_hit_at_20": 0.7041479260369815,
+          "candidate_recall_at_100": 0.8372063968015993,
+          "candidate_recall_at_200": 0.8601949025487257
+        },
+        "2014-09-21": {
+          "queries": 15740,
+          "sessions": 5056,
+          "mean_session_hit_at_10": 0.6564321466999318,
+          "mean_session_mrr_at_10": 0.3709770271156954,
+          "click_hit_at_10": 0.6293519695044473,
+          "click_mrr_at_10": 0.3244003499324337,
+          "click_ndcg_at_10": 0.39680323004722595,
+          "click_hit_at_20": 0.7207750952986023,
+          "candidate_recall_at_100": 0.8566709021601017,
+          "candidate_recall_at_200": 0.8838627700127065
+        },
+        "2014-09-22": {
+          "queries": 12372,
+          "sessions": 4300,
+          "mean_session_hit_at_10": 0.6491815935185444,
+          "mean_session_mrr_at_10": 0.36590881738120296,
+          "click_hit_at_10": 0.6370029097963142,
+          "click_mrr_at_10": 0.3345913583668191,
+          "click_ndcg_at_10": 0.4065696895122528,
+          "click_hit_at_20": 0.7226802457161332,
+          "candidate_recall_at_100": 0.8609763983187844,
+          "candidate_recall_at_200": 0.8849822179114128
+        },
+        "2014-09-23": {
+          "queries": 1974,
+          "sessions": 568,
+          "mean_session_hit_at_10": 0.6721672760164822,
+          "mean_session_mrr_at_10": 0.39652061832575175,
+          "click_hit_at_10": 0.6317122593718338,
+          "click_mrr_at_10": 0.33717272961193934,
+          "click_ndcg_at_10": 0.40731653571128845,
+          "click_hit_at_20": 0.7223910840932117,
+          "candidate_recall_at_100": 0.8490374873353597,
+          "candidate_recall_at_200": 0.8779128672745694
+        }
+      }
+    },
+    "without_prefix_repeat": {
+      "overall": {
+        "queries": 59551,
+        "sessions": 20000,
+        "mean_session_hit_at_10": 0.6523106061834247,
+        "mean_session_mrr_at_10": 0.37114047326902044,
+        "click_hit_at_10": 0.6278148141928767,
+        "click_mrr_at_10": 0.32928175742654087,
+        "click_ndcg_at_10": 0.4004199206829071,
+        "click_hit_at_20": 0.7143456868902286,
+        "candidate_recall_at_100": 0.8511024164161811,
+        "candidate_recall_at_200": 0.8791288139577841
+      },
+      "slices": {
+        "different_next_item": {
+          "queries": 49419,
+          "sessions": 16762,
+          "mean_session_hit_at_10": 0.5559930227363434,
+          "mean_session_mrr_at_10": 0.21675325581132177,
+          "click_hit_at_10": 0.5520144074141524,
+          "click_mrr_at_10": 0.22591544701816055,
+          "click_ndcg_at_10": 0.30309587717056274,
+          "click_hit_at_20": 0.655962281713511,
+          "candidate_recall_at_100": 0.8205953175904005,
+          "candidate_recall_at_200": 0.8543475181610312
+        },
+        "repeat_current_item": {
+          "queries": 10132,
+          "sessions": 6655,
+          "mean_session_hit_at_10": 0.9982386058719642,
+          "mean_session_mrr_at_10": 0.8480561986044438,
+          "click_hit_at_10": 0.9975325700750098,
+          "click_mrr_at_10": 0.8334526707774832,
+          "click_ndcg_at_10": 0.8751195073127747,
+          "click_hit_at_20": 0.9991117252270035,
+          "candidate_recall_at_100": 0.9999013028030004,
+          "candidate_recall_at_200": 1.0
+        },
+        "unseen_in_snapshot": {
+          "queries": 112,
+          "sessions": 80,
+          "mean_session_hit_at_10": 0.184375,
+          "mean_session_mrr_at_10": 0.17916666666666667,
+          "click_hit_at_10": 0.17857142857142858,
+          "click_mrr_at_10": 0.16815476190476192,
+          "click_ndcg_at_10": 0.17081187665462494,
+          "click_hit_at_20": 0.19642857142857142,
+          "candidate_recall_at_100": 0.24107142857142858,
+          "candidate_recall_at_200": 0.25892857142857145
+        },
+        "prefix_length_1": {
+          "queries": 19998,
+          "sessions": 19998,
+          "mean_session_hit_at_10": 0.6541154115411542,
+          "mean_session_mrr_at_10": 0.37486623662366236,
+          "click_hit_at_10": 0.6541154115411542,
+          "click_mrr_at_10": 0.37486623662366236,
+          "click_ndcg_at_10": 0.4417712688446045,
+          "click_hit_at_20": 0.7276727672767277,
+          "candidate_recall_at_100": 0.8506350635063507,
+          "candidate_recall_at_200": 0.873987398739874
+        },
+        "prefix_length_2_5": {
+          "queries": 26512,
+          "sessions": 11146,
+          "mean_session_hit_at_10": 0.6425025420180632,
+          "mean_session_mrr_at_10": 0.3374780510625208,
+          "click_hit_at_10": 0.6391822570911285,
+          "click_mrr_at_10": 0.3271393726470673,
+          "click_ndcg_at_10": 0.4013794958591461,
+          "click_hit_at_20": 0.7272555823777912,
+          "candidate_recall_at_100": 0.8616098370549186,
+          "candidate_recall_at_200": 0.8891068195534098
+        },
+        "prefix_length_over_5": {
+          "queries": 13041,
+          "sessions": 2475,
+          "mean_session_hit_at_10": 0.5855061925148941,
+          "mean_session_mrr_at_10": 0.28181632775102333,
+          "click_hit_at_10": 0.564373897707231,
+          "click_mrr_at_10": 0.2637346744029514,
+          "click_ndcg_at_10": 0.33505794405937195,
+          "click_hit_at_20": 0.6676635227359865,
+          "candidate_recall_at_100": 0.8304577869795261,
+          "candidate_recall_at_200": 0.8667280116555479
+        }
+      },
+      "daily": {
+        "2014-09-17": {
+          "queries": 8533,
+          "sessions": 2884,
+          "mean_session_hit_at_10": 0.6643444013657122,
+          "mean_session_mrr_at_10": 0.37127900185463536,
+          "click_hit_at_10": 0.6390484003281378,
+          "click_mrr_at_10": 0.33114230652611054,
+          "click_ndcg_at_10": 0.4046099781990051,
+          "click_hit_at_20": 0.7247158092112973,
+          "candidate_recall_at_100": 0.8587835462322747,
+          "candidate_recall_at_200": 0.8865580686745576
+        },
+        "2014-09-18": {
+          "queries": 7376,
+          "sessions": 2652,
+          "mean_session_hit_at_10": 0.6582094694800149,
+          "mean_session_mrr_at_10": 0.37973904833782585,
+          "click_hit_at_10": 0.6262201735357917,
+          "click_mrr_at_10": 0.33361750249629857,
+          "click_ndcg_at_10": 0.4035816788673401,
+          "click_hit_at_20": 0.7162418655097614,
+          "candidate_recall_at_100": 0.8515455531453362,
+          "candidate_recall_at_200": 0.8835412147505423
+        },
+        "2014-09-19": {
+          "queries": 5552,
+          "sessions": 1936,
+          "mean_session_hit_at_10": 0.6432703303927492,
+          "mean_session_mrr_at_10": 0.3593852860150863,
+          "click_hit_at_10": 0.6233789625360231,
+          "click_mrr_at_10": 0.3264008965738073,
+          "click_ndcg_at_10": 0.3972969651222229,
+          "click_hit_at_20": 0.704971181556196,
+          "candidate_recall_at_100": 0.836635446685879,
+          "candidate_recall_at_200": 0.8631123919308358
+        },
+        "2014-09-20": {
+          "queries": 8004,
+          "sessions": 2611,
+          "mean_session_hit_at_10": 0.6423149633635177,
+          "mean_session_mrr_at_10": 0.37354542961540715,
+          "click_hit_at_10": 0.6144427786106946,
+          "click_mrr_at_10": 0.33001981152281007,
+          "click_ndcg_at_10": 0.39776942133903503,
+          "click_hit_at_20": 0.6986506746626686,
+          "candidate_recall_at_100": 0.8345827086456772,
+          "candidate_recall_at_200": 0.8601949025487257
+        },
+        "2014-09-21": {
+          "queries": 15740,
+          "sessions": 5056,
+          "mean_session_hit_at_10": 0.6531822700657693,
+          "mean_session_mrr_at_10": 0.3724405959825755,
+          "click_hit_at_10": 0.6258576874205845,
+          "click_mrr_at_10": 0.3246494372844437,
+          "click_ndcg_at_10": 0.39626750349998474,
+          "click_hit_at_20": 0.7151842439644218,
+          "candidate_recall_at_100": 0.8550825921219822,
+          "candidate_recall_at_200": 0.8838627700127065
+        },
+        "2014-09-22": {
+          "queries": 12372,
+          "sessions": 4300,
+          "mean_session_hit_at_10": 0.647584169466292,
+          "mean_session_mrr_at_10": 0.36514840082292416,
+          "click_hit_at_10": 0.6347397348852247,
+          "click_mrr_at_10": 0.332019049671814,
+          "click_ndcg_at_10": 0.40410947799682617,
+          "click_hit_at_20": 0.719447138700291,
+          "candidate_recall_at_100": 0.8591981894600711,
+          "candidate_recall_at_200": 0.8849822179114128
+        },
+        "2014-09-23": {
+          "queries": 1974,
+          "sessions": 568,
+          "mean_session_hit_at_10": 0.6674836811536566,
+          "mean_session_mrr_at_10": 0.39342238536155155,
+          "click_hit_at_10": 0.624113475177305,
+          "click_mrr_at_10": 0.32992895739856226,
+          "click_ndcg_at_10": 0.40000954270362854,
+          "click_hit_at_20": 0.7137791286727457,
+          "candidate_recall_at_100": 0.8414387031408308,
+          "candidate_recall_at_200": 0.8779128672745694
+        }
+      }
+    },
+    "without_popularity": {
+      "overall": {
+        "queries": 59551,
+        "sessions": 20000,
+        "mean_session_hit_at_10": 0.6538551583091263,
+        "mean_session_mrr_at_10": 0.37265313528779637,
+        "click_hit_at_10": 0.6299474400094037,
+        "click_mrr_at_10": 0.3318304465186969,
+        "click_ndcg_at_10": 0.40286779403686523,
+        "click_hit_at_20": 0.7191147084012023,
+        "candidate_recall_at_100": 0.8532518345619721,
+        "candidate_recall_at_200": 0.8791288139577841
+      },
+      "slices": {
+        "different_next_item": {
+          "queries": 49419,
+          "sessions": 16762,
+          "mean_session_hit_at_10": 0.5579418605313121,
+          "mean_session_mrr_at_10": 0.21595344346133827,
+          "click_hit_at_10": 0.5541593314312309,
+          "click_mrr_at_10": 0.22667868890475582,
+          "click_ndcg_at_10": 0.30429065227508545,
+          "click_hit_at_20": 0.6615269430785731,
+          "candidate_recall_at_100": 0.8231651793844473,
+          "candidate_recall_at_200": 0.8543475181610312
+        },
+        "repeat_current_item": {
+          "queries": 10132,
+          "sessions": 6655,
+          "mean_session_hit_at_10": 0.9997520661157026,
+          "mean_session_mrr_at_10": 0.8549634783603336,
+          "click_hit_at_10": 0.9996052112120016,
+          "click_mrr_at_10": 0.84470990857193,
+          "click_ndcg_at_10": 0.8836792707443237,
+          "click_hit_at_20": 1.0,
+          "candidate_recall_at_100": 1.0,
+          "candidate_recall_at_200": 1.0
+        },
+        "unseen_in_snapshot": {
+          "queries": 112,
+          "sessions": 80,
+          "mean_session_hit_at_10": 0.22916666666666669,
+          "mean_session_mrr_at_10": 0.19516369047619048,
+          "click_hit_at_10": 0.25,
+          "click_mrr_at_10": 0.2003826530612245,
+          "click_ndcg_at_10": 0.21245382726192474,
+          "click_hit_at_20": 0.25892857142857145,
+          "candidate_recall_at_100": 0.25892857142857145,
+          "candidate_recall_at_200": 0.25892857142857145
+        },
+        "prefix_length_1": {
+          "queries": 19998,
+          "sessions": 19998,
+          "mean_session_hit_at_10": 0.6542154215421542,
+          "mean_session_mrr_at_10": 0.37456539304724124,
+          "click_hit_at_10": 0.6542154215421542,
+          "click_mrr_at_10": 0.37456539304724124,
+          "click_ndcg_at_10": 0.441596657037735,
+          "click_hit_at_20": 0.7286728672867286,
+          "candidate_recall_at_100": 0.8506850685068507,
+          "candidate_recall_at_200": 0.873987398739874
+        },
+        "prefix_length_2_5": {
+          "queries": 26512,
+          "sessions": 11146,
+          "mean_session_hit_at_10": 0.6457996889766134,
+          "mean_session_mrr_at_10": 0.3400882330672166,
+          "click_hit_at_10": 0.6420111647555824,
+          "click_mrr_at_10": 0.329423708102231,
+          "click_ndcg_at_10": 0.40379971265792847,
+          "click_hit_at_20": 0.7341203983101992,
+          "candidate_recall_at_100": 0.8637975256487628,
+          "candidate_recall_at_200": 0.8891068195534098
+        },
+        "prefix_length_over_5": {
+          "queries": 13041,
+          "sessions": 2475,
+          "mean_session_hit_at_10": 0.5909109092913342,
+          "mean_session_mrr_at_10": 0.2921558286387139,
+          "click_hit_at_10": 0.5682079595123073,
+          "click_mrr_at_10": 0.2711904640188514,
+          "click_ndcg_at_10": 0.34158360958099365,
+          "click_hit_at_20": 0.6739513840963116,
+          "candidate_recall_at_100": 0.8357487922705314,
+          "candidate_recall_at_200": 0.8667280116555479
+        }
+      },
+      "daily": {
+        "2014-09-17": {
+          "queries": 8533,
+          "sessions": 2884,
+          "mean_session_hit_at_10": 0.6625838445802161,
+          "mean_session_mrr_at_10": 0.3709896328506054,
+          "click_hit_at_10": 0.6371733270830892,
+          "click_mrr_at_10": 0.3313995245349986,
+          "click_ndcg_at_10": 0.40448421239852905,
+          "click_hit_at_20": 0.728348763623579,
+          "candidate_recall_at_100": 0.86101019571077,
+          "candidate_recall_at_200": 0.8865580686745576
+        },
+        "2014-09-18": {
+          "queries": 7376,
+          "sessions": 2652,
+          "mean_session_hit_at_10": 0.6593284885900035,
+          "mean_session_mrr_at_10": 0.3819458870126562,
+          "click_hit_at_10": 0.627847071583514,
+          "click_mrr_at_10": 0.3372070077127019,
+          "click_ndcg_at_10": 0.40668782591819763,
+          "click_hit_at_20": 0.7188177874186551,
+          "candidate_recall_at_100": 0.8538503253796096,
+          "candidate_recall_at_200": 0.8835412147505423
+        },
+        "2014-09-19": {
+          "queries": 5552,
+          "sessions": 1936,
+          "mean_session_hit_at_10": 0.6431679237837581,
+          "mean_session_mrr_at_10": 0.36277578304613295,
+          "click_hit_at_10": 0.6239193083573487,
+          "click_mrr_at_10": 0.328306544760075,
+          "click_ndcg_at_10": 0.3988448679447174,
+          "click_hit_at_20": 0.7080331412103746,
+          "candidate_recall_at_100": 0.8371757925072046,
+          "candidate_recall_at_200": 0.8631123919308358
+        },
+        "2014-09-20": {
+          "queries": 8004,
+          "sessions": 2611,
+          "mean_session_hit_at_10": 0.642579187561329,
+          "mean_session_mrr_at_10": 0.37468884153907933,
+          "click_hit_at_10": 0.6144427786106946,
+          "click_mrr_at_10": 0.33331756740677276,
+          "click_ndcg_at_10": 0.4003562331199646,
+          "click_hit_at_20": 0.7021489255372314,
+          "candidate_recall_at_100": 0.8377061469265368,
+          "candidate_recall_at_200": 0.8601949025487257
+        },
+        "2014-09-21": {
+          "queries": 15740,
+          "sessions": 5056,
+          "mean_session_hit_at_10": 0.6555239939923413,
+          "mean_session_mrr_at_10": 0.37368849031440526,
+          "click_hit_at_10": 0.6290978398983481,
+          "click_mrr_at_10": 0.3264362104435167,
+          "click_ndcg_at_10": 0.39837557077407837,
+          "click_hit_at_20": 0.7227445997458704,
+          "candidate_recall_at_100": 0.8573062261753495,
+          "candidate_recall_at_200": 0.8838627700127065
+        },
+        "2014-09-22": {
+          "queries": 12372,
+          "sessions": 4300,
+          "mean_session_hit_at_10": 0.6512858490031432,
+          "mean_session_mrr_at_10": 0.36687020252037317,
+          "click_hit_at_10": 0.6388619463304236,
+          "click_mrr_at_10": 0.33523637604626944,
+          "click_ndcg_at_10": 0.407482385635376,
+          "click_hit_at_20": 0.7234885224700938,
+          "candidate_recall_at_100": 0.8606530876172002,
+          "candidate_recall_at_200": 0.8849822179114128
+        },
+        "2014-09-23": {
+          "queries": 1974,
+          "sessions": 568,
+          "mean_session_hit_at_10": 0.675923659857337,
+          "mean_session_mrr_at_10": 0.39689394288690477,
+          "click_hit_at_10": 0.6372847011144883,
+          "click_mrr_at_10": 0.3391498206847751,
+          "click_ndcg_at_10": 0.41000184416770935,
+          "click_hit_at_20": 0.7239108409321175,
+          "candidate_recall_at_100": 0.8470111448834853,
+          "candidate_recall_at_200": 0.8779128672745694
+        }
+      }
+    },
+    "without_session_context": {
+      "overall": {
+        "queries": 59551,
+        "sessions": 20000,
+        "mean_session_hit_at_10": 0.6536128459856756,
+        "mean_session_mrr_at_10": 0.3719391874095404,
+        "click_hit_at_10": 0.6298634783630838,
+        "click_mrr_at_10": 0.3311005732581357,
+        "click_ndcg_at_10": 0.4022787809371948,
+        "click_hit_at_20": 0.7182918842672668,
+        "candidate_recall_at_100": 0.8532350422327081,
+        "candidate_recall_at_200": 0.8791288139577841
+      },
+      "slices": {
+        "different_next_item": {
+          "queries": 49419,
+          "sessions": 16762,
+          "mean_session_hit_at_10": 0.5576574331098475,
+          "mean_session_mrr_at_10": 0.21611152937334385,
+          "click_hit_at_10": 0.5539974503733381,
+          "click_mrr_at_10": 0.22679971426708512,
+          "click_ndcg_at_10": 0.30430951714515686,
+          "click_hit_at_20": 0.6605354215989802,
+          "candidate_recall_at_100": 0.8231449442522107,
+          "candidate_recall_at_200": 0.8543475181610312
+        },
+        "repeat_current_item": {
+          "queries": 10132,
+          "sessions": 6655,
+          "mean_session_hit_at_10": 0.999969947407964,
+          "mean_session_mrr_at_10": 0.8505945225712319,
+          "click_hit_at_10": 0.9999013028030004,
+          "click_mrr_at_10": 0.8398297630013973,
+          "click_ndcg_at_10": 0.8801254034042358,
+          "click_hit_at_20": 1.0,
+          "candidate_recall_at_100": 1.0,
+          "candidate_recall_at_200": 1.0
+        },
+        "unseen_in_snapshot": {
+          "queries": 112,
+          "sessions": 80,
+          "mean_session_hit_at_10": 0.22916666666666669,
+          "mean_session_mrr_at_10": 0.1955208333333333,
+          "click_hit_at_10": 0.25,
+          "click_mrr_at_10": 0.20089285714285715,
+          "click_ndcg_at_10": 0.21293167769908905,
+          "click_hit_at_20": 0.25,
+          "candidate_recall_at_100": 0.25892857142857145,
+          "candidate_recall_at_200": 0.25892857142857145
+        },
+        "prefix_length_1": {
+          "queries": 19998,
+          "sessions": 19998,
+          "mean_session_hit_at_10": 0.6539153915391539,
+          "mean_session_mrr_at_10": 0.37475126480902055,
+          "click_hit_at_10": 0.6539153915391539,
+          "click_mrr_at_10": 0.37475126480902055,
+          "click_ndcg_at_10": 0.4416559934616089,
+          "click_hit_at_20": 0.7273727372737274,
+          "candidate_recall_at_100": 0.8509850985098509,
+          "candidate_recall_at_200": 0.873987398739874
+        },
+        "prefix_length_2_5": {
+          "queries": 26512,
+          "sessions": 11146,
+          "mean_session_hit_at_10": 0.646128656020097,
+          "mean_session_mrr_at_10": 0.3381087789104118,
+          "click_hit_at_10": 0.6422374773687387,
+          "click_mrr_at_10": 0.3279106166958838,
+          "click_ndcg_at_10": 0.4026821255683899,
+          "click_hit_at_20": 0.7336677730838865,
+          "candidate_recall_at_100": 0.8639861194930597,
+          "candidate_recall_at_200": 0.8891068195534098
+        },
+        "prefix_length_over_5": {
+          "queries": 13041,
+          "sessions": 2475,
+          "mean_session_hit_at_10": 0.592028655239427,
+          "mean_session_mrr_at_10": 0.29183161732696244,
+          "click_hit_at_10": 0.5678245533317997,
+          "click_mrr_at_10": 0.270648583283734,
+          "click_ndcg_at_10": 0.34107500314712524,
+          "click_hit_at_20": 0.6731078904991948,
+          "candidate_recall_at_100": 0.8348286174373131,
+          "candidate_recall_at_200": 0.8667280116555479
+        }
+      },
+      "daily": {
+        "2014-09-17": {
+          "queries": 8533,
+          "sessions": 2884,
+          "mean_session_hit_at_10": 0.6649855261371964,
+          "mean_session_mrr_at_10": 0.37008209542763,
+          "click_hit_at_10": 0.6392827844837689,
+          "click_mrr_at_10": 0.3300555360235426,
+          "click_ndcg_at_10": 0.40389013290405273,
+          "click_hit_at_20": 0.7287003398570256,
+          "candidate_recall_at_100": 0.8619477323332942,
+          "candidate_recall_at_200": 0.8865580686745576
+        },
+        "2014-09-18": {
+          "queries": 7376,
+          "sessions": 2652,
+          "mean_session_hit_at_10": 0.6592622216379205,
+          "mean_session_mrr_at_10": 0.3810846364657368,
+          "click_hit_at_10": 0.6287960954446855,
+          "click_mrr_at_10": 0.33672641643425266,
+          "click_ndcg_at_10": 0.40653276443481445,
+          "click_hit_at_20": 0.7178687635574837,
+          "candidate_recall_at_100": 0.8545281995661606,
+          "candidate_recall_at_200": 0.8835412147505423
+        },
+        "2014-09-19": {
+          "queries": 5552,
+          "sessions": 1936,
+          "mean_session_hit_at_10": 0.6434146275893778,
+          "mean_session_mrr_at_10": 0.36271895811362453,
+          "click_hit_at_10": 0.6244596541786743,
+          "click_mrr_at_10": 0.3286859304240428,
+          "click_ndcg_at_10": 0.3992508351802826,
+          "click_hit_at_20": 0.708393371757925,
+          "candidate_recall_at_100": 0.836635446685879,
+          "candidate_recall_at_200": 0.8631123919308358
+        },
+        "2014-09-20": {
+          "queries": 8004,
+          "sessions": 2611,
+          "mean_session_hit_at_10": 0.6420373747936304,
+          "mean_session_mrr_at_10": 0.3742328261972194,
+          "click_hit_at_10": 0.6156921539230384,
+          "click_mrr_at_10": 0.332300466830077,
+          "click_ndcg_at_10": 0.39984530210494995,
+          "click_hit_at_20": 0.703023488255872,
+          "candidate_recall_at_100": 0.8365817091454273,
+          "candidate_recall_at_200": 0.8601949025487257
+        },
+        "2014-09-21": {
+          "queries": 15740,
+          "sessions": 5056,
+          "mean_session_hit_at_10": 0.6546414793358847,
+          "mean_session_mrr_at_10": 0.37325793941830604,
+          "click_hit_at_10": 0.6280813214739517,
+          "click_mrr_at_10": 0.32622829309614576,
+          "click_ndcg_at_10": 0.3979759216308594,
+          "click_hit_at_20": 0.7203303684879289,
+          "candidate_recall_at_100": 0.8572426937738247,
+          "candidate_recall_at_200": 0.8838627700127065
+        },
+        "2014-09-22": {
+          "queries": 12372,
+          "sessions": 4300,
+          "mean_session_hit_at_10": 0.6501549246743479,
+          "mean_session_mrr_at_10": 0.36547930893178376,
+          "click_hit_at_10": 0.6369220821209182,
+          "click_mrr_at_10": 0.3336731303147404,
+          "click_ndcg_at_10": 0.405855268239975,
+          "click_hit_at_20": 0.7222761073391529,
+          "candidate_recall_at_100": 0.8607339152925961,
+          "candidate_recall_at_200": 0.8849822179114128
+        },
+        "2014-09-23": {
+          "queries": 1974,
+          "sessions": 568,
+          "mean_session_hit_at_10": 0.6735000691822706,
+          "mean_session_mrr_at_10": 0.3970243771724253,
+          "click_hit_at_10": 0.6357649442755826,
+          "click_mrr_at_10": 0.3392491275469998,
+          "click_ndcg_at_10": 0.4096951484680176,
+          "click_hit_at_20": 0.723404255319149,
+          "candidate_recall_at_100": 0.8459979736575481,
+          "candidate_recall_at_200": 0.8779128672745694
+        }
+      }
+    },
+    "fusion_only": {
+      "overall": {
+        "queries": 59551,
+        "sessions": 20000,
+        "mean_session_hit_at_10": 0.6369451638522071,
+        "mean_session_mrr_at_10": 0.3601275034762854,
+        "click_hit_at_10": 0.6124330405870598,
+        "click_mrr_at_10": 0.3102016998635023,
+        "click_ndcg_at_10": 0.3821053206920624,
+        "click_hit_at_20": 0.7006095615522829,
+        "candidate_recall_at_100": 0.8409094725529378,
+        "candidate_recall_at_200": 0.8791288139577841
+      },
+      "slices": {
+        "different_next_item": {
+          "queries": 49419,
+          "sessions": 16762,
+          "mean_session_hit_at_10": 0.5356765549934736,
+          "mean_session_mrr_at_10": 0.20398405355446267,
+          "click_hit_at_10": 0.5333576154920172,
+          "click_mrr_at_10": 0.19425322244480867,
+          "click_ndcg_at_10": 0.27440476417541504,
+          "click_hit_at_20": 0.6394301786762177,
+          "candidate_recall_at_100": 0.8083328274550274,
+          "candidate_recall_at_200": 0.8543475181610312
+        },
+        "repeat_current_item": {
+          "queries": 10132,
+          "sessions": 6655,
+          "mean_session_hit_at_10": 0.9983802823772772,
+          "mean_session_mrr_at_10": 0.8821712303752124,
+          "click_hit_at_10": 0.9981247532570074,
+          "click_mrr_at_10": 0.8757423439174327,
+          "click_ndcg_at_10": 0.9074166417121887,
+          "click_hit_at_20": 0.9990130280300039,
+          "candidate_recall_at_100": 0.9998026056060008,
+          "candidate_recall_at_200": 1.0
+        },
+        "unseen_in_snapshot": {
+          "queries": 112,
+          "sessions": 80,
+          "mean_session_hit_at_10": 0.184375,
+          "mean_session_mrr_at_10": 0.17875000000000002,
+          "click_hit_at_10": 0.17857142857142858,
+          "click_mrr_at_10": 0.1669642857142857,
+          "click_ndcg_at_10": 0.16980162262916565,
+          "click_hit_at_20": 0.19642857142857142,
+          "candidate_recall_at_100": 0.23214285714285715,
+          "candidate_recall_at_200": 0.25892857142857145
+        },
+        "prefix_length_1": {
+          "queries": 19998,
+          "sessions": 19998,
+          "mean_session_hit_at_10": 0.637063706370637,
+          "mean_session_mrr_at_10": 0.37131977086597545,
+          "click_hit_at_10": 0.637063706370637,
+          "click_mrr_at_10": 0.37131977086597545,
+          "click_ndcg_at_10": 0.43503257632255554,
+          "click_hit_at_20": 0.7118211821182118,
+          "candidate_recall_at_100": 0.841034103410341,
+          "candidate_recall_at_200": 0.873987398739874
+        },
+        "prefix_length_2_5": {
+          "queries": 26512,
+          "sessions": 11146,
+          "mean_session_hit_at_10": 0.6294560081344578,
+          "mean_session_mrr_at_10": 0.3144327140160847,
+          "click_hit_at_10": 0.6260184067592034,
+          "click_mrr_at_10": 0.3021399863254495,
+          "click_ndcg_at_10": 0.3792392611503601,
+          "click_hit_at_20": 0.7134505129752565,
+          "candidate_recall_at_100": 0.8517652383826192,
+          "candidate_recall_at_200": 0.8891068195534098
+        },
+        "prefix_length_over_5": {
+          "queries": 13041,
+          "sessions": 2475,
+          "mean_session_hit_at_10": 0.5729048594338597,
+          "mean_session_mrr_at_10": 0.2638361208406401,
+          "click_hit_at_10": 0.5470439383482861,
+          "click_mrr_at_10": 0.23286813383431743,
+          "click_ndcg_at_10": 0.3067694902420044,
+          "click_hit_at_20": 0.6573115558622805,
+          "candidate_recall_at_100": 0.8186488766198912,
+          "candidate_recall_at_200": 0.8667280116555479
+        }
+      },
+      "daily": {
+        "2014-09-17": {
+          "queries": 8533,
+          "sessions": 2884,
+          "mean_session_hit_at_10": 0.6470109796892999,
+          "mean_session_mrr_at_10": 0.35740474219046203,
+          "click_hit_at_10": 0.6208836282667292,
+          "click_mrr_at_10": 0.31053445168059024,
+          "click_ndcg_at_10": 0.3844258487224579,
+          "click_hit_at_20": 0.7122934489628501,
+          "candidate_recall_at_100": 0.850814484940818,
+          "candidate_recall_at_200": 0.8865580686745576
+        },
+        "2014-09-18": {
+          "queries": 7376,
+          "sessions": 2652,
+          "mean_session_hit_at_10": 0.6469416005217762,
+          "mean_session_mrr_at_10": 0.36779497499589814,
+          "click_hit_at_10": 0.6142895878524945,
+          "click_mrr_at_10": 0.31084318940880756,
+          "click_ndcg_at_10": 0.38306424021720886,
+          "click_hit_at_20": 0.7005151843817787,
+          "candidate_recall_at_100": 0.8424620390455532,
+          "candidate_recall_at_200": 0.8835412147505423
+        },
+        "2014-09-19": {
+          "queries": 5552,
+          "sessions": 1936,
+          "mean_session_hit_at_10": 0.6264185465142371,
+          "mean_session_mrr_at_10": 0.3510184769536946,
+          "click_hit_at_10": 0.6078890489913544,
+          "click_mrr_at_10": 0.305385303737249,
+          "click_ndcg_at_10": 0.37736380100250244,
+          "click_hit_at_20": 0.6925432276657061,
+          "candidate_recall_at_100": 0.825828530259366,
+          "candidate_recall_at_200": 0.8631123919308358
+        },
+        "2014-09-20": {
+          "queries": 8004,
+          "sessions": 2611,
+          "mean_session_hit_at_10": 0.6269413281905687,
+          "mean_session_mrr_at_10": 0.3638876272391738,
+          "click_hit_at_10": 0.5993253373313343,
+          "click_mrr_at_10": 0.31657911123803173,
+          "click_ndcg_at_10": 0.3839574456214905,
+          "click_hit_at_20": 0.6859070464767616,
+          "candidate_recall_at_100": 0.8252123938030984,
+          "candidate_recall_at_200": 0.8601949025487257
+        },
+        "2014-09-21": {
+          "queries": 15740,
+          "sessions": 5056,
+          "mean_session_hit_at_10": 0.6363091836359096,
+          "mean_session_mrr_at_10": 0.3609325616939589,
+          "click_hit_at_10": 0.6101016518424397,
+          "click_mrr_at_10": 0.3076526038200117,
+          "click_ndcg_at_10": 0.3795788884162903,
+          "click_hit_at_20": 0.7015883100381194,
+          "candidate_recall_at_100": 0.843138500635324,
+          "candidate_recall_at_200": 0.8838627700127065
+        },
+        "2014-09-22": {
+          "queries": 12372,
+          "sessions": 4300,
+          "mean_session_hit_at_10": 0.6330206549194924,
+          "mean_session_mrr_at_10": 0.35495914350480096,
+          "click_hit_at_10": 0.6188975105075978,
+          "click_mrr_at_10": 0.3098130250591453,
+          "click_ndcg_at_10": 0.3832184970378876,
+          "click_hit_at_20": 0.7051406401551892,
+          "candidate_recall_at_100": 0.8483672809569996,
+          "candidate_recall_at_200": 0.8849822179114128
+        },
+        "2014-09-23": {
+          "queries": 1974,
+          "sessions": 568,
+          "mean_session_hit_at_10": 0.6556373315810171,
+          "mean_session_mrr_at_10": 0.3823799337311282,
+          "click_hit_at_10": 0.6129685916919959,
+          "click_mrr_at_10": 0.31681582798604074,
+          "click_ndcg_at_10": 0.3874853849411011,
+          "click_hit_at_20": 0.6965552178318136,
+          "candidate_recall_at_100": 0.8338399189463019,
+          "candidate_recall_at_200": 0.8779128672745694
+        }
+      }
+    },
+    "without_fusion_and_transitions": {
+      "overall": {
+        "queries": 59551,
+        "sessions": 20000,
+        "mean_session_hit_at_10": 0.6344954560082159,
+        "mean_session_mrr_at_10": 0.36199466192838575,
+        "click_hit_at_10": 0.6042383839062316,
+        "click_mrr_at_10": 0.3143374706434101,
+        "click_ndcg_at_10": 0.38322368264198303,
+        "click_hit_at_20": 0.6964282715655489,
+        "candidate_recall_at_100": 0.8441671844301523,
+        "candidate_recall_at_200": 0.8791288139577841
+      },
+      "slices": {
+        "different_next_item": {
+          "queries": 49419,
+          "sessions": 16762,
+          "mean_session_hit_at_10": 0.5330590145458597,
+          "mean_session_mrr_at_10": 0.20285927094965764,
+          "click_hit_at_10": 0.5232198142414861,
+          "click_mrr_at_10": 0.20535957990580708,
+          "click_ndcg_at_10": 0.28044766187667847,
+          "click_hit_at_20": 0.634189279426941,
+          "candidate_recall_at_100": 0.8122179728444525,
+          "candidate_recall_at_200": 0.8543475181610312
+        },
+        "repeat_current_item": {
+          "queries": 10132,
+          "sessions": 6655,
+          "mean_session_hit_at_10": 0.9997166469893742,
+          "mean_session_mrr_at_10": 0.8543238911071637,
+          "click_hit_at_10": 0.9994078168180024,
+          "click_mrr_at_10": 0.8458789612041684,
+          "click_ndcg_at_10": 0.8845154047012329,
+          "click_hit_at_20": 1.0,
+          "candidate_recall_at_100": 1.0,
+          "candidate_recall_at_200": 1.0
+        },
+        "unseen_in_snapshot": {
+          "queries": 112,
+          "sessions": 80,
+          "mean_session_hit_at_10": 0.22916666666666669,
+          "mean_session_mrr_at_10": 0.19708333333333333,
+          "click_hit_at_10": 0.25,
+          "click_mrr_at_10": 0.20290178571428572,
+          "click_ndcg_at_10": 0.21426178514957428,
+          "click_hit_at_20": 0.25,
+          "candidate_recall_at_100": 0.25892857142857145,
+          "candidate_recall_at_200": 0.25892857142857145
+        },
+        "prefix_length_1": {
+          "queries": 19998,
+          "sessions": 19998,
+          "mean_session_hit_at_10": 0.6342634263426342,
+          "mean_session_mrr_at_10": 0.3660992686570244,
+          "click_hit_at_10": 0.6342634263426342,
+          "click_mrr_at_10": 0.3660992686570244,
+          "click_ndcg_at_10": 0.43023672699928284,
+          "click_hit_at_20": 0.7073207320732073,
+          "candidate_recall_at_100": 0.8383338333833383,
+          "candidate_recall_at_200": 0.873987398739874
+        },
+        "prefix_length_2_5": {
+          "queries": 26512,
+          "sessions": 11146,
+          "mean_session_hit_at_10": 0.6279382738202045,
+          "mean_session_mrr_at_10": 0.327655937143085,
+          "click_hit_at_10": 0.6230763427881714,
+          "click_mrr_at_10": 0.31466378507246795,
+          "click_ndcg_at_10": 0.3878992199897766,
+          "click_hit_at_20": 0.7151478575739287,
+          "candidate_recall_at_100": 0.8562160531080265,
+          "candidate_recall_at_200": 0.8891068195534098
+        },
+        "prefix_length_over_5": {
+          "queries": 13041,
+          "sessions": 2475,
+          "mean_session_hit_at_10": 0.5580122628969642,
+          "mean_session_mrr_at_10": 0.26588832691203595,
+          "click_hit_at_10": 0.519898780768346,
+          "click_mrr_at_10": 0.23429884746884977,
+          "click_ndcg_at_10": 0.30162516236305237,
+          "click_hit_at_20": 0.6416685836975692,
+          "candidate_recall_at_100": 0.8286174373130895,
+          "candidate_recall_at_200": 0.8667280116555479
+        }
+      },
+      "daily": {
+        "2014-09-17": {
+          "queries": 8533,
+          "sessions": 2884,
+          "mean_session_hit_at_10": 0.6460381507875256,
+          "mean_session_mrr_at_10": 0.36182038005620815,
+          "click_hit_at_10": 0.6139692956756123,
+          "click_mrr_at_10": 0.3150716917885557,
+          "click_ndcg_at_10": 0.3863378167152405,
+          "click_hit_at_20": 0.7073713816945975,
+          "candidate_recall_at_100": 0.8510488690964491,
+          "candidate_recall_at_200": 0.8865580686745576
+        },
+        "2014-09-18": {
+          "queries": 7376,
+          "sessions": 2652,
+          "mean_session_hit_at_10": 0.6434304840398164,
+          "mean_session_mrr_at_10": 0.3719225100189801,
+          "click_hit_at_10": 0.6064262472885033,
+          "click_mrr_at_10": 0.319466448455738,
+          "click_ndcg_at_10": 0.3876785933971405,
+          "click_hit_at_20": 0.6950921908893709,
+          "candidate_recall_at_100": 0.8406995661605207,
+          "candidate_recall_at_200": 0.8835412147505423
+        },
+        "2014-09-19": {
+          "queries": 5552,
+          "sessions": 1936,
+          "mean_session_hit_at_10": 0.6189547724116582,
+          "mean_session_mrr_at_10": 0.353571295447063,
+          "click_hit_at_10": 0.5938400576368876,
+          "click_mrr_at_10": 0.3092125388820274,
+          "click_ndcg_at_10": 0.3770291209220886,
+          "click_hit_at_20": 0.6878602305475504,
+          "candidate_recall_at_100": 0.827449567723343,
+          "candidate_recall_at_200": 0.8631123919308358
+        },
+        "2014-09-20": {
+          "queries": 8004,
+          "sessions": 2611,
+          "mean_session_hit_at_10": 0.6261542756761674,
+          "mean_session_mrr_at_10": 0.36563142466181997,
+          "click_hit_at_10": 0.592328835582209,
+          "click_mrr_at_10": 0.3197522270610726,
+          "click_ndcg_at_10": 0.3846404552459717,
+          "click_hit_at_20": 0.6841579210394803,
+          "candidate_recall_at_100": 0.8277111444277861,
+          "candidate_recall_at_200": 0.8601949025487257
+        },
+        "2014-09-21": {
+          "queries": 15740,
+          "sessions": 5056,
+          "mean_session_hit_at_10": 0.636503936855208,
+          "mean_session_mrr_at_10": 0.3613229223069551,
+          "click_hit_at_10": 0.6024142312579416,
+          "click_mrr_at_10": 0.3089947005909522,
+          "click_ndcg_at_10": 0.3785766363143921,
+          "click_hit_at_20": 0.6979034307496823,
+          "candidate_recall_at_100": 0.8510800508259212,
+          "candidate_recall_at_200": 0.8838627700127065
+        },
+        "2014-09-22": {
+          "queries": 12372,
+          "sessions": 4300,
+          "mean_session_hit_at_10": 0.6273193066245322,
+          "mean_session_mrr_at_10": 0.3546785144478672,
+          "click_hit_at_10": 0.6079049466537343,
+          "click_mrr_at_10": 0.31484945524712743,
+          "click_ndcg_at_10": 0.3843887150287628,
+          "click_hit_at_20": 0.6976236663433559,
+          "candidate_recall_at_100": 0.8518428709990301,
+          "candidate_recall_at_200": 0.8849822179114128
+        },
+        "2014-09-23": {
+          "queries": 1974,
+          "sessions": 568,
+          "mean_session_hit_at_10": 0.6607634396883759,
+          "mean_session_mrr_at_10": 0.3902302175238805,
+          "click_hit_at_10": 0.6231003039513677,
+          "click_mrr_at_10": 0.32385033209501296,
+          "click_ndcg_at_10": 0.39454570412635803,
+          "click_hit_at_20": 0.7087132725430598,
+          "candidate_recall_at_100": 0.8378926038500507,
+          "candidate_recall_at_200": 0.8779128672745694
+        }
+      }
+    }
+  },
+  "fusion": {
+    "overall": {
+      "queries": 59551,
+      "sessions": 20000,
+      "mean_session_hit_at_10": 0.6369451638522071,
+      "mean_session_mrr_at_10": 0.3601275034762854,
+      "click_hit_at_10": 0.6124330405870598,
+      "click_mrr_at_10": 0.3102016998635023,
+      "click_ndcg_at_10": 0.3821053145066466,
+      "click_hit_at_20": 0.7006095615522829,
+      "candidate_recall_at_100": 0.8418162583331934,
+      "candidate_recall_at_200": 0.8791288139577841
+    },
+    "slices": {
+      "different_next_item": {
+        "queries": 49419,
+        "sessions": 16762,
+        "mean_session_hit_at_10": 0.5356765549934736,
+        "mean_session_mrr_at_10": 0.20398405355446267,
+        "click_hit_at_10": 0.5333576154920172,
+        "click_mrr_at_10": 0.19425322244480867,
+        "click_ndcg_at_10": 0.27440476639067957,
+        "click_hit_at_20": 0.6394301786762177,
+        "candidate_recall_at_100": 0.8094052894635666,
+        "candidate_recall_at_200": 0.8543475181610312
+      },
+      "repeat_current_item": {
+        "queries": 10132,
+        "sessions": 6655,
+        "mean_session_hit_at_10": 0.9983802823772772,
+        "mean_session_mrr_at_10": 0.8821712303752124,
+        "click_hit_at_10": 0.9981247532570074,
+        "click_mrr_at_10": 0.8757423439174327,
+        "click_ndcg_at_10": 0.907416544998452,
+        "click_hit_at_20": 0.9990130280300039,
+        "candidate_recall_at_100": 0.9999013028030004,
+        "candidate_recall_at_200": 1.0
+      },
+      "unseen_in_snapshot": {
+        "queries": 112,
+        "sessions": 80,
+        "mean_session_hit_at_10": 0.184375,
+        "mean_session_mrr_at_10": 0.17875000000000002,
+        "click_hit_at_10": 0.17857142857142858,
+        "click_mrr_at_10": 0.1669642857142857,
+        "click_ndcg_at_10": 0.16980163000719642,
+        "click_hit_at_20": 0.19642857142857142,
+        "candidate_recall_at_100": 0.23214285714285715,
+        "candidate_recall_at_200": 0.25892857142857145
+      },
+      "prefix_length_1": {
+        "queries": 19998,
+        "sessions": 19998,
+        "mean_session_hit_at_10": 0.637063706370637,
+        "mean_session_mrr_at_10": 0.37131977086597545,
+        "click_hit_at_10": 0.637063706370637,
+        "click_mrr_at_10": 0.37131977086597545,
+        "click_ndcg_at_10": 0.4350325950047553,
+        "click_hit_at_20": 0.7118211821182118,
+        "candidate_recall_at_100": 0.8422342234223422,
+        "candidate_recall_at_200": 0.873987398739874
+      },
+      "prefix_length_2_5": {
+        "queries": 26512,
+        "sessions": 11146,
+        "mean_session_hit_at_10": 0.6294560081344578,
+        "mean_session_mrr_at_10": 0.3144327140160847,
+        "click_hit_at_10": 0.6260184067592034,
+        "click_mrr_at_10": 0.3021399863254495,
+        "click_ndcg_at_10": 0.37923924892556243,
+        "click_hit_at_20": 0.7134505129752565,
+        "candidate_recall_at_100": 0.852632770066385,
+        "candidate_recall_at_200": 0.8891068195534098
+      },
+      "prefix_length_over_5": {
+        "queries": 13041,
+        "sessions": 2475,
+        "mean_session_hit_at_10": 0.5729048594338597,
+        "mean_session_mrr_at_10": 0.2638361208406401,
+        "click_hit_at_10": 0.5470439383482861,
+        "click_mrr_at_10": 0.23286813383431743,
+        "click_ndcg_at_10": 0.306769479469803,
+        "click_hit_at_20": 0.6573115558622805,
+        "candidate_recall_at_100": 0.8191856452726018,
+        "candidate_recall_at_200": 0.8667280116555479
+      }
+    },
+    "daily": {
+      "2014-09-17": {
+        "queries": 8533,
+        "sessions": 2884,
+        "mean_session_hit_at_10": 0.6470109796892999,
+        "mean_session_mrr_at_10": 0.35740474219046203,
+        "click_hit_at_10": 0.6208836282667292,
+        "click_mrr_at_10": 0.31053445168059024,
+        "click_ndcg_at_10": 0.3844258315022548,
+        "click_hit_at_20": 0.7122934489628501,
+        "candidate_recall_at_100": 0.8512832532520802,
+        "candidate_recall_at_200": 0.8865580686745576
+      },
+      "2014-09-18": {
+        "queries": 7376,
+        "sessions": 2652,
+        "mean_session_hit_at_10": 0.6469416005217762,
+        "mean_session_mrr_at_10": 0.36779497499589814,
+        "click_hit_at_10": 0.6142895878524945,
+        "click_mrr_at_10": 0.31084318940880756,
+        "click_ndcg_at_10": 0.3830642588452776,
+        "click_hit_at_20": 0.7005151843817787,
+        "candidate_recall_at_100": 0.8420553145336226,
+        "candidate_recall_at_200": 0.8835412147505423
+      },
+      "2014-09-19": {
+        "queries": 5552,
+        "sessions": 1936,
+        "mean_session_hit_at_10": 0.6264185465142371,
+        "mean_session_mrr_at_10": 0.3510184769536946,
+        "click_hit_at_10": 0.6078890489913544,
+        "click_mrr_at_10": 0.305385303737249,
+        "click_ndcg_at_10": 0.3773637750546668,
+        "click_hit_at_20": 0.6925432276657061,
+        "candidate_recall_at_100": 0.8265489913544669,
+        "candidate_recall_at_200": 0.8631123919308358
+      },
+      "2014-09-20": {
+        "queries": 8004,
+        "sessions": 2611,
+        "mean_session_hit_at_10": 0.6269413281905687,
+        "mean_session_mrr_at_10": 0.3638876272391738,
+        "click_hit_at_10": 0.5993253373313343,
+        "click_mrr_at_10": 0.31657911123803173,
+        "click_ndcg_at_10": 0.3839574044303609,
+        "click_hit_at_20": 0.6859070464767616,
+        "candidate_recall_at_100": 0.8265867066466767,
+        "candidate_recall_at_200": 0.8601949025487257
+      },
+      "2014-09-21": {
+        "queries": 15740,
+        "sessions": 5056,
+        "mean_session_hit_at_10": 0.6363091836359096,
+        "mean_session_mrr_at_10": 0.3609325616939589,
+        "click_hit_at_10": 0.6101016518424397,
+        "click_mrr_at_10": 0.3076526038200117,
+        "click_ndcg_at_10": 0.3795788972539129,
+        "click_hit_at_20": 0.7015883100381194,
+        "candidate_recall_at_100": 0.8442185514612452,
+        "candidate_recall_at_200": 0.8838627700127065
+      },
+      "2014-09-22": {
+        "queries": 12372,
+        "sessions": 4300,
+        "mean_session_hit_at_10": 0.6330206549194924,
+        "mean_session_mrr_at_10": 0.35495914350480096,
+        "click_hit_at_10": 0.6188975105075978,
+        "click_mrr_at_10": 0.3098130250591453,
+        "click_ndcg_at_10": 0.38321849597185115,
+        "click_hit_at_20": 0.7051406401551892,
+        "candidate_recall_at_100": 0.8496605237633366,
+        "candidate_recall_at_200": 0.8849822179114128
+      },
+      "2014-09-23": {
+        "queries": 1974,
+        "sessions": 568,
+        "mean_session_hit_at_10": 0.6556373315810171,
+        "mean_session_mrr_at_10": 0.3823799337311282,
+        "click_hit_at_10": 0.6129685916919959,
+        "click_mrr_at_10": 0.31681582798604074,
+        "click_ndcg_at_10": 0.38748539596218295,
+        "click_hit_at_20": 0.6965552178318136,
+        "candidate_recall_at_100": 0.8363728470111449,
+        "candidate_recall_at_200": 0.8779128672745694
+      }
+    }
+  },
+  "paired_comparisons": {
+    "variants": {
+      "full_reproduction": {
+        "hit10_gain_vs_fusion": 0.016330179911492104,
+        "gain_pointwise_95_interval": [
+          0.014194875009564744,
+          0.018437793669457334
+        ],
+        "hit10_loss_vs_full": 0.0,
+        "loss_pointwise_95_interval": [
+          0.0,
+          0.0
+        ],
+        "loss_simultaneous_95_band": null
+      },
+      "without_fusion_order": {
+        "hit10_gain_vs_fusion": 0.016429097722162722,
+        "gain_pointwise_95_interval": [
+          0.014293389606205159,
+          0.018609726111980793
+        ],
+        "hit10_loss_vs_full": -9.891781067061789e-05,
+        "loss_pointwise_95_interval": [
+          -0.001136995829328008,
+          0.000987663375141179
+        ],
+        "loss_simultaneous_95_band": [
+          -0.001547240556008406,
+          0.0013494049346671703
+        ]
+      },
+      "without_transitions": {
+        "hit10_gain_vs_fusion": 0.0066390915718318455,
+        "gain_pointwise_95_interval": [
+          0.005095940696870216,
+          0.008261776146048975
+        ],
+        "hit10_loss_vs_full": 0.009691088339660259,
+        "loss_pointwise_95_interval": [
+          0.007756143125196224,
+          0.011737313314501598
+        ],
+        "loss_simultaneous_95_band": [
+          0.0070419132002840475,
+          0.01234026347903647
+        ]
+      },
+      "without_item_neighbors": {
+        "hit10_gain_vs_fusion": 0.015069358386265108,
+        "gain_pointwise_95_interval": [
+          0.012951647154779334,
+          0.01720878505332131
+        ],
+        "hit10_loss_vs_full": 0.001260821525226996,
+        "loss_pointwise_95_interval": [
+          6.259250178348996e-05,
+          0.0024009902413165687
+        ],
+        "loss_simultaneous_95_band": [
+          -0.0002900493275615932,
+          0.002811692378015585
+        ]
+      },
+      "without_session_neighbors": {
+        "hit10_gain_vs_fusion": 0.016884010193940813,
+        "gain_pointwise_95_interval": [
+          0.014743356168811944,
+          0.018948581456360372
+        ],
+        "hit10_loss_vs_full": -0.0005538302824487085,
+        "loss_pointwise_95_interval": [
+          -0.001778490624255541,
+          0.0006976253530160095
+        ],
+        "loss_simultaneous_95_band": [
+          -0.0022218644162940856,
+          0.0011142038513966685
+        ]
+      },
+      "without_prefix_repeat": {
+        "hit10_gain_vs_fusion": 0.015365442331217616,
+        "gain_pointwise_95_interval": [
+          0.013281134028459382,
+          0.017538116005567976
+        ],
+        "hit10_loss_vs_full": 0.0009647375802744884,
+        "loss_pointwise_95_interval": [
+          4.7966428159362803e-05,
+          0.0018925258360209748
+        ],
+        "loss_simultaneous_95_band": [
+          -0.0002842737939188131,
+          0.00221374895446779
+        ]
+      },
+      "without_popularity": {
+        "hit10_gain_vs_fusion": 0.01690999445691921,
+        "gain_pointwise_95_interval": [
+          0.014811323717326871,
+          0.01902926189293654
+        ],
+        "hit10_loss_vs_full": -0.0005798145454271042,
+        "loss_pointwise_95_interval": [
+          -0.0015842170737993626,
+          0.00038488018393174054
+        ],
+        "loss_simultaneous_95_band": [
+          -0.0019123708408121352,
+          0.0007527417499579268
+        ]
+      },
+      "without_session_context": {
+        "hit10_gain_vs_fusion": 0.016667682133468475,
+        "gain_pointwise_95_interval": [
+          0.014473250222546544,
+          0.018800178049928666
+        ],
+        "hit10_loss_vs_full": -0.00033750222197637125,
+        "loss_pointwise_95_interval": [
+          -0.0010996096601462474,
+          0.0003833668257493343
+        ],
+        "loss_simultaneous_95_band": [
+          -0.0013157350507876958,
+          0.0006407306068349533
+        ]
+      },
+      "fusion_only": {
+        "hit10_gain_vs_fusion": 0.0,
+        "gain_pointwise_95_interval": [
+          0.0,
+          0.0
+        ],
+        "hit10_loss_vs_full": 0.016330179911492104,
+        "loss_pointwise_95_interval": [
+          0.014194875009564744,
+          0.018437793669457334
+        ],
+        "loss_simultaneous_95_band": null
+      },
+      "without_fusion_and_transitions": {
+        "hit10_gain_vs_fusion": -0.002449707843990123,
+        "gain_pointwise_95_interval": [
+          -0.0047625318062786744,
+          -0.00010834686797604956
+        ],
+        "hit10_loss_vs_full": 0.018779887755482227,
+        "loss_pointwise_95_interval": [
+          0.01650822258557819,
+          0.021225463052824432
+        ],
+        "loss_simultaneous_95_band": [
+          0.015574184247294223,
+          0.02198559126367023
+        ]
+      }
+    },
+    "sessions": 20000,
+    "replicates": 2000,
+    "seed": 2718,
+    "simultaneous_contrasts": [
+      "without_fusion_order",
+      "without_transitions",
+      "without_item_neighbors",
+      "without_session_neighbors",
+      "without_prefix_repeat",
+      "without_popularity",
+      "without_session_context",
+      "without_fusion_and_transitions"
+    ],
+    "simultaneous_critical_value": 2.64522396913823,
+    "method": "Paired whole-session shared bootstrap; centered standardized maximum error across eight removal contrasts within this period.",
+    "caution": "Descriptive development comparisons; correlated sources, shared products and temporal dependence remain. No correction across the two inspected periods."
+  },
+  "tie_diagnostics": {
+    "full_reproduction": {
+      "target_score_tied_queries": 673,
+      "top10_boundary_tie_queries": 1,
+      "fixed_tie_hits_that_could_miss": 1,
+      "optimistic_mean_session_hit_at_10": 0.6532753437636994,
+      "pessimistic_mean_session_hit_at_10": 0.6532628437636995,
+      "optimistic_click_hit_at_10": 0.629393293143692,
+      "pessimistic_click_hit_at_10": 0.629376500814428
+    },
+    "without_fusion_order": {
+      "target_score_tied_queries": 887,
+      "top10_boundary_tie_queries": 3,
+      "fixed_tie_hits_that_could_miss": 1,
+      "optimistic_mean_session_hit_at_10": 0.65340551157437,
+      "pessimistic_mean_session_hit_at_10": 0.6533659282410367,
+      "optimistic_click_hit_at_10": 0.629208577521788,
+      "pessimistic_click_hit_at_10": 0.6291582005339961
+    },
+    "without_transitions": {
+      "target_score_tied_queries": 814,
+      "top10_boundary_tie_queries": 3,
+      "fixed_tie_hits_that_could_miss": 1,
+      "optimistic_mean_session_hit_at_10": 0.6435964349112178,
+      "pessimistic_mean_session_hit_at_10": 0.6435342554240382,
+      "optimistic_click_hit_at_10": 0.618730164061057,
+      "pessimistic_click_hit_at_10": 0.618679787073265
+    },
+    "without_item_neighbors": {
+      "target_score_tied_queries": 1328,
+      "top10_boundary_tie_queries": 7,
+      "fixed_tie_hits_that_could_miss": 3,
+      "optimistic_mean_session_hit_at_10": 0.6521075777940268,
+      "pessimistic_mean_session_hit_at_10": 0.6519917543813284,
+      "optimistic_click_hit_at_10": 0.6288559386072442,
+      "pessimistic_click_hit_at_10": 0.6287383923023963
+    },
+    "without_session_neighbors": {
+      "target_score_tied_queries": 682,
+      "top10_boundary_tie_queries": 4,
+      "fixed_tie_hits_that_could_miss": 3,
+      "optimistic_mean_session_hit_at_10": 0.6538354240461481,
+      "pessimistic_mean_session_hit_at_10": 0.653809399610058,
+      "optimistic_click_hit_at_10": 0.6305351715336435,
+      "pessimistic_click_hit_at_10": 0.6304680022165875
+    },
+    "without_prefix_repeat": {
+      "target_score_tied_queries": 532,
+      "top10_boundary_tie_queries": 1,
+      "fixed_tie_hits_that_could_miss": 0,
+      "optimistic_mean_session_hit_at_10": 0.6523356061834247,
+      "pessimistic_mean_session_hit_at_10": 0.6523106061834247,
+      "optimistic_click_hit_at_10": 0.6278316065221407,
+      "pessimistic_click_hit_at_10": 0.6278148141928767
+    },
+    "without_popularity": {
+      "target_score_tied_queries": 1169,
+      "top10_boundary_tie_queries": 5,
+      "fixed_tie_hits_that_could_miss": 3,
+      "optimistic_mean_session_hit_at_10": 0.6539051583091263,
+      "pessimistic_mean_session_hit_at_10": 0.6538319440234119,
+      "optimistic_click_hit_at_10": 0.6299810246679317,
+      "pessimistic_click_hit_at_10": 0.6298970630216117
+    },
+    "without_session_context": {
+      "target_score_tied_queries": 671,
+      "top10_boundary_tie_queries": 0,
+      "fixed_tie_hits_that_could_miss": 0,
+      "optimistic_mean_session_hit_at_10": 0.6536128459856756,
+      "pessimistic_mean_session_hit_at_10": 0.6536128459856756,
+      "optimistic_click_hit_at_10": 0.6298634783630838,
+      "pessimistic_click_hit_at_10": 0.6298634783630838
+    },
+    "fusion_only": {
+      "target_score_tied_queries": 47564,
+      "top10_boundary_tie_queries": 0,
+      "fixed_tie_hits_that_could_miss": 0,
+      "optimistic_mean_session_hit_at_10": 0.6369451638522071,
+      "pessimistic_mean_session_hit_at_10": 0.6369451638522071,
+      "optimistic_click_hit_at_10": 0.6124330405870598,
+      "pessimistic_click_hit_at_10": 0.6124330405870598
+    },
+    "without_fusion_and_transitions": {
+      "target_score_tied_queries": 1998,
+      "top10_boundary_tie_queries": 12,
+      "fixed_tie_hits_that_could_miss": 6,
+      "optimistic_mean_session_hit_at_10": 0.6346650988653587,
+      "pessimistic_mean_session_hit_at_10": 0.6344267438870038,
+      "optimistic_click_hit_at_10": 0.6043391378818156,
+      "pessimistic_click_hit_at_10": 0.6041376299306477
+    }
+  },
+  "evaluation_seconds": {
+    "full_reproduction": 53.10360774901346,
+    "without_fusion_order": 49.156453208008315,
+    "without_transitions": 47.29147200001171,
+    "without_item_neighbors": 47.174769292003475,
+    "without_session_neighbors": 52.67068916698918,
+    "without_prefix_repeat": 57.45521512499545,
+    "without_popularity": 55.23680799998692,
+    "without_session_context": 56.17109466603142,
+    "fusion_only": 54.30197191599291,
+    "without_fusion_and_transitions": 51.30847241700394
+  },
+  "predictions_sha256": "a466f63379feaca2b1b20ea6c0ea1caf968bdc37d634a2e82d60353c84570eaa",
+  "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+  "inputs_sha256": "25578f1b18000f7e637e031a7f04e900322f9ec523f64da181e54d9606a8b590",
+  "models_manifest_sha256": "10d46f7f5a35dde56ecb504eb9d455a230ad461ac933db96a1d1b6e08d6a6bd3",
+  "evaluation_code_sha256": "492da9fc892adfb15f78b42ade77c77fd984c50411fb1b2c8197c5436ecd5706",
+  "statistics_code_sha256": "b114e676a848873d0e86f758d5c0163d8f94177337ee55491472067caa893865",
+  "full_control_ranks_match_every_v3_query": true,
+  "candidate_coverage_unchanged": true,
+  "all_variants_reported_without_selection": true,
+  "final_accessed": false,
+  "aws_spend_usd": 0.0
+}
