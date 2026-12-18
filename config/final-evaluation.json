@@ -1,0 +1,73 @@
+{
+  "version": "5.0",
+  "run_id": "frozen-final-evaluation-v5",
+  "purpose": "One prospective final evaluation of the previously selected model and baseline, locally with zero AWS spending.",
+  "final_start_inclusive": "2014-09-24",
+  "final_end_exclusive": "2014-10-01",
+  "partial_date": "2014-09-30",
+  "history_start_inclusive": "2014-07-19",
+  "snapshot_cutoffs": [
+    "2014-09-24",
+    "2014-09-25",
+    "2014-09-26",
+    "2014-09-27",
+    "2014-09-28",
+    "2014-09-29",
+    "2014-09-30"
+  ],
+  "selected_run": "causal-learned-reranking-v3",
+  "selected_learner": "lambdarank_leaves15_trees200",
+  "selected_artifact_sha256": "c0eced95f926898a0a250906ad47c03a4371cdde4f8d3aaa1e764261746e1bcc",
+  "selected_reference": "fusion",
+  "matched_pool_reference": "fusion",
+  "weights_and_preprocessing": "Use the exact v3 selected model and training-only scaler, all 23 features, no weight refit or feature change. Do not score other learners or ablation variants.",
+  "retrieval_policy": "Same full daily refresh as v2/v3: expanding history from July 19, using sessions with start>=history_start and observed end strictly before midnight UTC of evaluated session start date. Hold snapshot fixed throughout that visit. Earlier completed final-period sessions may enter subsequent daily retrieval snapshots; ranker weights/scaler never learn from final labels.",
+  "eligibility": "Use audited exact-deduplicated events; fully contain each evaluation session in final interval. Sort timestamp then original event index; use immediate adjacent pairs only when time strictly increases and both endpoint timestamp blocks have size one. Do not bridge ambiguity. Keep repeat targets and all retrieval misses.",
+  "evaluation_sessions": 50000,
+  "seed": 2718,
+  "sampling": "Compute all eligible final sessions independently of item identity; select first 50000 by ascending MD5(str(session_id)+\":2718\"), tie by session ID. Keep every eligible prefix of each selected visit. If fewer sessions exist, use all and report count. No sampling after inspecting model success.",
+  "candidate_limit": 200,
+  "query_batch_size": 500,
+  "retrieval_cache_prefixes": 256,
+  "prediction_contract": "Build candidates and features without target access. Store all 200 candidate IDs and selected-model scores locally; attach observed labels after prediction. Learned-score ties preserve original fusion rank then numeric item ID.",
+  "preflight": "Before freeze/access, reproduce new query/sampling rules on the exact v1/v3 20000-session development-stress cohort; reproduce a Sept23 retrieval model text/artifact and replay 100 same-day queries with exact prior candidate/selected ranks.",
+  "primary_metric": "mean_session_hit_at_10",
+  "metrics": "Use frozen development definitions for overall mean-session/click Hit/MRR/NDCG, recall@100/200, Hit@20. Recall@200 is fixed-pool coverage; learned recall@100 refers to its first 100 outputs. Add recommendation catalog coverage: unique top10 IDs / union historical snapshot item IDs plus observed prefix IDs from sampled queries.",
+  "slices": [
+    "different_next_item",
+    "repeat_current_item",
+    "unseen_in_snapshot",
+    "prefix_length_1",
+    "prefix_length_2_5",
+    "prefix_length_over_5",
+    "target_history_clicks_1_5",
+    "target_history_clicks_6_50",
+    "target_history_clicks_over_50",
+    "prediction_date_utc"
+  ],
+  "complete_day_sensitivity": "Use exactly the saved predictions for sampled sessions whose observed end is before 2014-09-30 00:00 UTC. Partial-date scores use prediction timestamps on Sep30, including visits started earlier. Primary decision always uses the full reserved interval.",
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 2718,
+    "unit": "paired whole sessions",
+    "interval": 0.95,
+    "contrasts": [
+      "mean_session_hit10_difference",
+      "mean_session_mrr_relative_change",
+      "different_item_click_hit10_difference"
+    ],
+    "limitations": "Resample evaluation sessions with models fixed. Shared products, temporal dependence and training/selection uncertainty are not removed; descriptive intervals. Complete-day/partial-date analyses are sensitivity diagnostics, not alternative selection criteria."
+  },
+  "gain_holds_rule": "Positive full-period mean-session Hit10 difference and positive paired 95% lower bound, MRR relative change>=-1%, different-item click Hit10 change>=-2pp. Report a partial outcome if only primary gain is positive. This directional replication rule is separate from the unchanged aspirational strong-result rule.",
+  "strong_result_rule": {
+    "absolute_mean_session_hit10_gain": 0.02,
+    "minimum_mean_session_mrr_relative_change": -0.01,
+    "minimum_different_item_click_hit10_change": -0.02,
+    "positive_paired_interval": true
+  },
+  "execution_guard": "Commit freeze with source/config/code/model/preflight hashes before original full-source access. Claim exclusive access ledger before materializing final data, seal dataset and seven snapshot artifacts before selected-model scoring, commit their manifests before score. Refuse second ordinary open/fit/score. Explicit technical resume may reuse only hash-matching checkpoints/artifacts under the identical committed freeze; it never rewrites completed scores or changes design.",
+  "reporting": "Report every predeclared outcome including disappointing results, dates/counts/exclusions, sampled-cohort scope, partial-day sensitivity and both named comparisons (same fusion baseline). No post-final tuning, promotion, replacement, new ablations or refitting. Preserve original development guards and prior manifests as historical controls.",
+  "aws_spend_usd": 0,
+  "cpu_threads": 2,
+  "final_access_requires_committed_freeze": true
+}
