@@ -242,6 +242,11 @@ def main():
                 assert result['selected_learner'] == final_config['selected_learner'] and result['reference'] == 'fusion'
                 assert result['aws_spend_usd'] == 0
                 final_status = 'scored once; independent verification pending'
+            elif (report / 'scoring-started.json').exists():
+                ledger = json.loads((report / 'scoring-started.json').read_text())
+                assert ledger['freeze_sha256'] == sha(report / 'freeze.json')
+                assert ledger['code_hashes'] == frozen['code_hashes']
+                final_status = 'single scoring run started; result pending'
             if (report / 'verification.json').exists():
                 checked = json.loads((report / 'verification.json').read_text())
                 assert checked['freeze_sha256'] == sha(report / 'freeze.json')
