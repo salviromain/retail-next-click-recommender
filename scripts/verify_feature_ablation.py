@@ -121,6 +121,10 @@ def verify():
         assert result['paired_comparisons']['simultaneous_contrasts'] == expected_removals
         assert result['paired_comparisons']['replicates'] == experiment.CONFIG['bootstrap']['replicates']
         assert result['paired_comparisons']['seed'] == experiment.CONFIG['bootstrap']['seed']
+        prior = json.loads((experiment.source_data.REPORT / (split + '.json')).read_text())
+        np.testing.assert_allclose(
+            result['paired_comparisons']['variants']['full_reproduction']['gain_pointwise_95_interval'],
+            prior['paired_comparisons']['same_pool_fusion']['paired_hit10']['percentile_95_interval'], atol=1e-11)
         path = experiment.LOCAL / (split + '-predictions.parquet')
         assert result['predictions_sha256'] == sha(path)
         con = duckdb.connect()
