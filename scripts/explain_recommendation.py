@@ -15,6 +15,8 @@ def main():
     args=p.parse_args()
     if not 1<=args.top<=10:
         p.error('--top must be between 1 and 10')
+    if len(args.items)>200 or any(item<=0 for item in args.items):
+        p.error('Supply at most 200 positive observed item IDs')
     model=load()
     ranking,_=model.rank_all(args.items)
     print(json.dumps({'observed_prefix':args.items,'method':'fusion','recommendations':[model.explain(args.items,item) for item in ranking['fusion'][:args.top]]},indent=2))

@@ -1,5 +1,6 @@
 """Explainable frozen behavioral retrieval; inference accepts prefixes, never labels."""
 import datetime as dt
+from itertools import chain
 import json
 import pickle
 import time
@@ -21,7 +22,7 @@ def top_indices(ids, scores, k):
 def complete_ranking(native, popularity, limit):
     seen = set()
     result = []
-    for item in list(native) + list(popularity):
+    for item in chain(native, popularity):
         item = int(item)
         if item not in seen:
             result.append(item)

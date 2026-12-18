@@ -4,11 +4,19 @@ import unittest
 import numpy as np
 from scipy import sparse
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from retail_recommender.baselines import BehavioralModels, relation_matrix
+from retail_recommender.baselines import BehavioralModels, complete_ranking, relation_matrix
 from retail_recommender.training import candidate_features
 
 
 class BehavioralChecks(unittest.TestCase):
+    def test_lazy_fallback_is_identical_to_eager_fallback(self):
+        rng=np.random.default_rng(2718)
+        for _ in range(100):
+            native=rng.integers(1,30,size=20).tolist()
+            popularity=rng.permutation(40)+1
+            expected=list(dict.fromkeys(list(native)+list(popularity)))[:15]
+            self.assertEqual(complete_ranking(native,popularity,15),expected)
+
     def model(self):
         x=sparse.csr_matrix(np.array([[1,1,0],[1,0,1],[0,1,1]],dtype=np.float32))
         co=(x.T@x).tocsr();co.setdiag(0);co.eliminate_zeros()
