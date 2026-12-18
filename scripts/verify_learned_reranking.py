@@ -188,6 +188,8 @@ def main():
     args=p.parse_args()
     if args.split is not None:
         require_split(args.split)
+        if args.stage!='features':
+            p.error('--split is only valid for the features stage')
     if args.stage=='features':
         if args.split is None:
             p.error('features requires --split')

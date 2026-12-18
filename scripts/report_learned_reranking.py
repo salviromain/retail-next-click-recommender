@@ -55,6 +55,7 @@ def main():
     lines = ['# Does learned reranking add value?', '',
              'This is a local development experiment with daily historical retrieval snapshots. The learner changes the order of exactly the same 200 candidates. September 24–30 remains excluded; additional AWS spending is **$0**.', '',
              '## Result', '',
+             'A Hit@10 means the actual next product is in the ten recommendations. Mean-session Hit@10 gives every visit equal weight. MRR rewards putting the actual next product nearer the top. Recall@200 measures whether retrieval supplied the product at all; reranking cannot fix a missing candidate.', '',
              f'Validation selected **{winner}**, then its unchanged fitted artifact was scored on the later development week. The strongest validation-selected refreshed reference is **{reference}**.', '',
              '| Period | Daily fusion mean-session Hit@10 | Selected learner | Gain | Fusion / learner mean-session MRR@10 | Recall@200, both |',
              '| --- | ---: | ---: | ---: | ---: | ---: |']
@@ -82,6 +83,19 @@ def main():
         name = record['spec']['name']; score = validation['learners'][name]; overall = score['overall']
         lines.append(f"| {name} | {pct(overall['mean_session_hit_at_10'])} | {overall['mean_session_mrr_at_10']:.4f} | {pct(overall['click_hit_at_10'])} | {pct(score['slices']['different_next_item']['click_hit_at_10'])} | {record['fit_seconds']:.1f} |")
     lines += ['', 'Selection used mean-session Hit@10, then mean-session MRR@10, then predeclared configuration order. Only the winner was scored on stress. No validation refit or stress retuning occurred.', '',
+              '## Later-period diagnostics', '',
+              '| Stress slice | Queries | Fusion click Hit@10 | Learner click Hit@10 |',
+              '| --- | ---: | ---: | ---: |']
+    for name, score in stress['learner']['slices'].items():
+        baseline = stress['references']['fusion']['slices'][name]
+        if score['queries']:
+            lines.append(f"| {name} | {score['queries']:,} | {pct(baseline['click_hit_at_10'])} | {pct(score['click_hit_at_10'])} |")
+    lines += ['', '| Prediction date, UTC | Queries | Fusion mean-session Hit@10 | Learner mean-session Hit@10 |',
+              '| --- | ---: | ---: | ---: |']
+    for day, score in stress['learner']['daily'].items():
+        baseline = stress['references']['fusion']['daily'][day]
+        lines.append(f"| {day} | {score['queries']:,} | {pct(baseline['mean_session_hit_at_10'])} | {pct(score['mean_session_hit_at_10'])} |")
+    lines += ['', 'Slice scores are descriptive and do not replace the predeclared overall decision. A session can contribute queries to more than one prediction date; daily macro scores are not components to average into the overall session metric.', '',
               '## What the dataset and checks establish', '',
               f"Training uses the original **{train['queries']:,} prefixes / {train['sessions']:,} complete sessions**, regenerated into **{train['candidate_rows']:,} candidate rows** from nine September 1–9 snapshots. The target is retrieved for {train['queries_with_target']:,} groups ({pct(train['candidate_recall_at_200'])}); {train['queries_without_target']:,} missing-target groups are omitted only from optimization. Fitting uses {fitted['optimization_rows']:,} rows, 23 features and two CPU threads per model.", '',
               'Each snapshot includes sessions completed strictly before midnight UTC on the evaluated visit’s start date and stays fixed for that entire visit. No evaluated session enters its own snapshot. The same causal feature function and candidate policy serve training, validation and stress. Earlier completed development visits may enter subsequent snapshots; ranker weights and preprocessing remain training-only.', '',
@@ -112,7 +126,7 @@ def main():
               'make rerank-fit', 'make rerank-validate',
               '# Commit models.json, validation.json and selection.json before stress scoring.',
               'make rerank-stress', 'make verify-rerank', 'make rerank-report', 'make check', 'make test', '```', '',
-              'The independent verifier needs retained ignored local artifacts. The chart/report generator reads aggregate files only; offline project checks need neither events nor cloud access.', '',
+              'The commands assume the completed v1 development database and v2 retrieval artifacts already exist. They describe the stage order, not an instruction to overwrite this completed run. Use the verification/report targets to check retained artifacts; a new experiment needs its own declared run. The independent verifier needs retained ignored local artifacts. The chart/report generator reads aggregate files only; offline project checks need neither events nor cloud access. In the CSV, the inherited `candidate_recall_at_100` field means the target is in that method’s first 100 outputs; only recall@200 describes coverage of the fixed full reranking pool.', '',
               'See [the protocol](learned-reranking-protocol.md), [fixed six-model configuration](../config/learned-reranking.json), [all run evidence](../reports/recommendation/causal-learned-reranking-v3), [comparison CSV](../reports/recommendation/causal-learned-reranking-v3/comparison.csv), [selection](../reports/recommendation/causal-learned-reranking-v3/selection.json) and [verification](../reports/recommendation/causal-learned-reranking-v3/verification.json).', '']
     (ROOT / 'docs/learned-reranking-findings.md').write_text('\n'.join(lines))
     print(f'Wrote aggregate comparison, chart and findings for {winner}. No raw data or model loading.')
