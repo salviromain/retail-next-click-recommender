@@ -1,0 +1,111 @@
+{
+  "prepared_at_utc": "2026-12-18T18:02:16.525528+00:00",
+  "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+  "fit_code_sha256": "42f329d1a2739c0b18c7db1e01e5dd8f854925aeb453bc08a31da29a4801c6c3",
+  "fit_launch_commit": "072f110776b31949778cfc1f3f68f2746712d5c3",
+  "reference_report_and_code_hashes": {
+    "config/learned-reranking.json": "3f3d8676d73f33355e8bb8e45ef68143f8d1098ca25b38dfcd6de4af8b39480b",
+    "config/local-baselines.json": "f7983012a13e28748858ba0056a4853968b0541546426a350e6f4e57d10003c7",
+    "config/recommendation-project.json": "2ef15543dd8703242fc6c8faba53bef1414c5ad94fd4f372c8124f37cd04e3ce",
+    "config/retrieval-refresh.json": "72e1befceaa7727941d56f1c2574029b83554be75f1dc2e69a1d1d396634c872",
+    "reports/recommendation/causal-learned-reranking-v3/comparison.csv": "4370a06904ae38e12632ec64d982fcbfcb67e8eeb47c21101b511592e52f2425",
+    "reports/recommendation/causal-learned-reranking-v3/development_stress-features-verified.json": "eb7fe44f99f4139053c91ecd9ce1a8bdff566952f1e3b0907e16f2269017b72b",
+    "reports/recommendation/causal-learned-reranking-v3/development_stress-features.json": "54f6754fbf04468f68289ae20a67f248b9d55990970eb2d0c820cc43995ead99",
+    "reports/recommendation/causal-learned-reranking-v3/development_stress.json": "c5bb953148ed43b264d4a183c69ee7e5e4b98179c22cdb72bc83ad64e6a02291",
+    "reports/recommendation/causal-learned-reranking-v3/environment.json": "2efa69302b4d619b8c42f07dde814b8d71aca78e4ac9dc43a643f98e0e21478c",
+    "reports/recommendation/causal-learned-reranking-v3/feature-importance.csv": "9c385c06e87b51d2961db41da22c77f4a52648f34c09d1368b60b39abf65d9a7",
+    "reports/recommendation/causal-learned-reranking-v3/models.json": "dadc72fdc7efbc9bc96ee4401a1266fea627d0298af67ef6487fe416e410c342",
+    "reports/recommendation/causal-learned-reranking-v3/ranker_train-features-verified.json": "0abb65d8723314f255edce28e0acfd083dc1f8316d14e236ddf7c55ddbf46aa4",
+    "reports/recommendation/causal-learned-reranking-v3/ranker_train-features.json": "2e4c99a27bf46045f846fc8cd7194952bb959544d413ee7058bf1ece8443beb7",
+    "reports/recommendation/causal-learned-reranking-v3/reranking-comparison.png": "090ed3a3433d48d0909afbeb81594cee2d0bcc130ad7082dae61a92774e615ee",
+    "reports/recommendation/causal-learned-reranking-v3/selection.json": "078010a6693af58c920c4e578d8d566b6e126da9c73f8fdd04e2c60c406b7bed",
+    "reports/recommendation/causal-learned-reranking-v3/training-snapshots.json": "6087390ef0f37bb5754c4597d5a992a74235866ac9e505f9097e8545183df571",
+    "reports/recommendation/causal-learned-reranking-v3/validation-features-verified.json": "a4b7dceb28367a81df7a1f3f2b505d64afffd7cb162ff5c70f00b600c02b250f",
+    "reports/recommendation/causal-learned-reranking-v3/validation-features.json": "bbf7e567fd301e26c80ba7021d5dd65c116ee2a63f72e54a3b500cc053f27157",
+    "reports/recommendation/causal-learned-reranking-v3/validation.json": "eb826ad52d93e8c0929d045b5771e9bcde7a1a2d23fda4000a890ea9ca750765",
+    "reports/recommendation/causal-learned-reranking-v3/verification.json": "2ab0489c02622ad28ae651ffc348d73d50574b05512a4e5a5e52027826679447",
+    "reports/recommendation/daily-retrieval-refresh-v2/comparison.csv": "226939554dd2c0977890caf047dc17fe50ed1527772c681b225bc48fb1486a38",
+    "reports/recommendation/daily-retrieval-refresh-v2/development_stress.json": "39f0b9cf58d73ee81e8fa4f88f5bbf64dd5f4618b5b3361273a1c87cd1e68055",
+    "reports/recommendation/daily-retrieval-refresh-v2/fit.json": "e17c82d05bf171a9833f2bc2444e28f4a676637c822d668a72a108ea290cf159",
+    "reports/recommendation/daily-retrieval-refresh-v2/refresh-comparison.png": "859ac8f4905b9f05b0f592a6e194088d5789bbea506feea112848aa7c7a0e4b1",
+    "reports/recommendation/daily-retrieval-refresh-v2/validation.json": "de29f4d0c1ff57fdc4ed27297f7fd4aa46ba20e9dc51b2f9b91c5dbce96aafde",
+    "reports/recommendation/daily-retrieval-refresh-v2/verification.json": "72138fb8afed73f7b8827206556229edb8601a46427bd7ca4887390d9163e05f",
+    "reports/recommendation/temporal-baselines-v1/baseline-comparison.png": "b762c466f987b59bd4664a85f34dd1d54f81e0b9eab30fc275707cd68e199742",
+    "reports/recommendation/temporal-baselines-v1/baseline-selection.json": "2bee9de4c4cbe6c70cc5a59e36c12b4800be1f7c94d828a76cca24c6f5760a2c",
+    "reports/recommendation/temporal-baselines-v1/catalog-diagnostics.json": "54219c3c79f6f96e97f8834371abe4aa65780bc6a19330016ff1ca844247d9d8",
+    "reports/recommendation/temporal-baselines-v1/comparison.csv": "b227e40c819e8ea97c55f564d2b3d8ee590aab2d1c34becf9adf9b9de8c0948b",
+    "reports/recommendation/temporal-baselines-v1/dataset.json": "7b42e3c3a3bb74eb4c397c6a041660175a14d9b6a4948a2dbdab9c016dac787a",
+    "reports/recommendation/temporal-baselines-v1/development_stress.json": "53a1bd39085fc920c760cede8aae2baa8d64d575914820e5f01c5139130acb2b",
+    "reports/recommendation/temporal-baselines-v1/fit.json": "aeaecf1739b1fde81fefdf7ff9c811f73680b23ffacf600c4804a1eee6cbdf0e",
+    "reports/recommendation/temporal-baselines-v1/training-export.json": "163a119e15829f69aa21e83ba742090a87a956edfea2533142cfc688bf972e18",
+    "reports/recommendation/temporal-baselines-v1/validation.json": "e3f36673f147679931d3fe019e75874729cb3788853977625549d313af543bee",
+    "reports/recommendation/temporal-baselines-v1/verification.json": "b82e19965cc3fa209812a316f4c13de3908a26fde4a132361631b9afee7fec5d",
+    "requirements-ranking.txt": "7e8e2239207ada4bc1dcc43a60426c60b1967f3ddea2b88c09601abb083a7e93",
+    "scripts/verify_learned_reranking.py": "907b73f400fcb3f11a9e267a2f60863c2d2af75c290bff22b175c4eb2afff6a7",
+    "src/retail_recommender/baselines.py": "1926ba3819c462d127937424da255f822669695dc27fb8cbc997c84791058eea",
+    "src/retail_recommender/data.py": "96b65deddf99e55feba2ca9a42bb444b305cd2ac94af4bb0f75704cc8c9143bd",
+    "src/retail_recommender/evaluation.py": "685b4f6f5ac99f1e1378e6fffb82f0a5d969514afefcfc1a50bba0becfa78909",
+    "src/retail_recommender/refresh.py": "16ee016e49dedce63b5339ea733a491066a15071cad54406259ff469a87b7c2a",
+    "src/retail_recommender/reranking_data.py": "570f62ba9f138a26bbdffee381badd9d727d0b8d487293bdc6a364ec15c0a08d",
+    "src/retail_recommender/reranking_models.py": "6188fbb90d1261c778b673f02ce1359bf4f4fa6a9a329beac5922e962ec9ecd6",
+    "src/retail_recommender/training.py": "c00fcdf4c1dea3f5ee5e0bb6f13b2019b4f21371d2e372f00726ceecd45b8b55"
+  },
+  "matrices": {
+    "ranker_train": {
+      "matrix_manifest_sha256": "b2ef4c3773a065a14518a5b72ea7c99bec87f8a4df9880095c0b73cf403ac19e",
+      "files": {
+        "labels.npy": "34fbd710b5ebc039b198ca9e4bab6ae6e7f8179219d676933a6f999873164bcc",
+        "queries.parquet": "d83a1466d28203e7f8942908e6e6e330ff7cffedcb152816e64be0f6bf3a91f5",
+        "features.npy": "80991f691090783abc2761e80ebc98bc1e30a6f4333b86057ef20060c8ff1c28",
+        "query_weights.npy": "28bd72194fa59bf530422f3a66d9df108aa55491a49780c24a0c64b6ff61c904"
+      },
+      "queries": 43636,
+      "candidate_rows": 8727200,
+      "sessions": 14945
+    },
+    "validation": {
+      "matrix_manifest_sha256": "7c47f34a86cab10a432623eae398b27ba384515b32124eb4790484f15ed88b39",
+      "files": {
+        "labels.npy": "4d27a2fcf956fda70643e4eb5d69e3ac69c62de50584b3b07da0acfdbe90cb70",
+        "queries.parquet": "5bd2730a1aba8e539b772e44c5cc6e5e409f94a6ba1f6e12cb1f110909e981b5",
+        "features.npy": "df5f6fde6383c23fe01c052724766c1b7826fd3a79db537fb300410ce240e3fe",
+        "query_weights.npy": "dd0e54bca171ef3e33ffe5279bdfb5db9e32ee80b4742f3f0415996c76a0167d"
+      },
+      "queries": 64050,
+      "candidate_rows": 12810000,
+      "sessions": 20000
+    },
+    "development_stress": {
+      "matrix_manifest_sha256": "64dd419c684860a39fac2e8600e393aeb326c366ef1d2358c491e05d0656f7f6",
+      "files": {
+        "labels.npy": "8a0be36d907da330196715d79d8726d0ffed0ed3827cf8de1311f92e5dfd4d1a",
+        "queries.parquet": "bd1c0c830d4ce71bddaa9d2d2f6b5d9892a489cf87c162354c957329d661bc8c",
+        "features.npy": "3b38ccc982aa602fc34389bd64d5b5369892046d521e55808da01f534eb2b6f2",
+        "query_weights.npy": "f0e9222b76550ca9682673dcd775f00eb72a43c8c2549cfaaa76033cefe84701"
+      },
+      "queries": 59551,
+      "candidate_rows": 11910200,
+      "sessions": 20000
+    }
+  },
+  "control_artifact_sha256": "c0eced95f926898a0a250906ad47c03a4371cdde4f8d3aaa1e764261746e1bcc",
+  "control_booster_text_sha256": "bb31c5ee2c76496a82016fa6aad824d19494f504922249665bcb483e122242e3",
+  "preprocessing_statistics_recomputed": true,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "packages": {
+      "duckdb": "2.0.1",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "lightgbm": "4.7.0",
+      "threadpoolctl": "3.8.0"
+    }
+  },
+  "final_event_rows": 0,
+  "final_target_rows": 0,
+  "final_accessed": false,
+  "aws_spend_usd": 0.0
+}
