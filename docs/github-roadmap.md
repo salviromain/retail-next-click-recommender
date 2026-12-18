@@ -18,3 +18,5 @@ The issue #13 experiment is implemented and [verified](retrieval-refresh-finding
 The learned comparison is in [draft PR #15](https://github.com/salviromain/retail-next-click-recommender/pull/15), stacked on the [retrieval refresh draft PR #14](https://github.com/salviromain/retail-next-click-recommender/pull/14). No PR in this stack has been merged by this experiment.
 
 The [v4 feature-family ablation](feature-ablation-findings.md) completes the remaining diagnostic acceptance of #7: ten declared fits, exact reproduction of the selected model, all variants on both development weeks, source/parameter/feature checks, paired simultaneous bands and real-query replay. Transitions provide the clearest conditional contribution; no replacement model is selected. Local checks now include 34 active tests. Final release freeze and serving work remain in #8 and #9.
+
+The ablation is in [draft PR #16](https://github.com/salviromain/retail-next-click-recommender/pull/16), stacked on #15. Issue #7 records all experimental acceptance items as implemented and remains open pending review; no PR was merged.
