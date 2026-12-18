@@ -15,13 +15,13 @@ flowchart LR
     I --> J[Ranked item IDs and model version]
 ```
 
-Audit/download, development-only temporal preparation, behavioral retrieval baselines, candidate-feature export and local explanation are implemented. Learned ranking, the serving API and AWS deployment remain planned. See [current evidence](temporal-baseline-findings.md).
+Audit/download, development-only temporal preparation, behavioral retrieval baselines and candidate-feature export are implemented. The learned-ranking experiment has its own [fixed protocol](learned-reranking-protocol.md), historical feature exports, grouped CPU learners and independent verification. The serving API and AWS deployment remain planned.
 
-The [daily refresh experiment](retrieval-refresh-findings.md) is also implemented: all sources are rebuilt from sessions completed before the visit's start-day cutoff. It preserves v1 and materially increases candidate coverage. Refreshed supervised-ranking features still need to be generated with matching historical availability before training a learned ranker.
+The [daily refresh experiment](retrieval-refresh-findings.md) rebuilds all sources from sessions completed before the visit's start-day cutoff. It preserves v1 and materially increases candidate coverage. The supervised experiment regenerates training features from nine matching historical snapshots and reuses the verified 14 evaluation snapshots.
 
 Keep source bytes and individual events locally. Use compact, versioned outputs: generator tables, item-index mapping, static features, selected ranker/preprocessing, candidate policy and manifest. Each run gets separate ignored data/processed/recommendation/runs/<run-id>/ artifacts and aggregate reports/recommendation/<run-id>/ evidence. No credentials or individual shopping sequences go into Git.
 
-Freeze generators before generating ranker-training examples. Reuse the same candidate construction and feature code in offline evaluation and inference. A model package must state its training cutoffs and data/config/code hashes. Its output scores express ranking preference, not calibrated click probabilities.
+Freeze the generator algorithm and refresh rule before generating ranker-training examples. Freeze each day's fitted snapshot before its assigned visits. Reuse the same candidate construction and feature code in offline evaluation and inference. A model package must state its training cutoffs and data/config/code hashes. Its output scores express ranking preference, not calibrated click probabilities.
 
 ## Inference contract — to implement
 
@@ -43,6 +43,6 @@ A one-off SageMaker CPU job is optional if a pre-priced input size, instance/run
 
 ## Implementation sequence
 
-Original audit scripts remain at their paths to preserve hashes. The implemented modeling package is src/retail_recommender/: data isolation, behavioral models, sampled evaluation and training candidate export. Next address the observed candidate-coverage constraint, then implement learned ranking, packaging and an inference adapter. Finally implement deployment/teardown under [infra/aws](../infra/aws/README.md).
+Original audit and frozen-v1/v2 modeling scripts remain unchanged to preserve hashes. The modeling package is src/retail_recommender/: data isolation, behavioral models, sampled evaluation, causal feature generation and grouped learned ranking. After the selected artifacts and final evaluation are separately frozen, implement packaging and an inference adapter. Finally implement deployment/teardown under [infra/aws](../infra/aws/README.md).
 
 The exact phases, completion criteria and status are in the [project plan](project-plan.md) and [milestone checklist](implementation-roadmap.md).
