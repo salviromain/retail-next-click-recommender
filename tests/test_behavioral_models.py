@@ -5,6 +5,7 @@ import numpy as np
 from scipy import sparse
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from retail_recommender.baselines import BehavioralModels, relation_matrix
+from retail_recommender.training import candidate_features
 
 
 class BehavioralChecks(unittest.TestCase):
@@ -47,6 +48,20 @@ class BehavioralChecks(unittest.TestCase):
         explanation=model.explain([10],20)
         self.assertEqual(explanation['training_sessions'],2)
         self.assertEqual(explanation['sources']['transition']['score'],2)
+
+    def test_training_features_use_only_observed_prefix_and_model_support(self):
+        model=self.model()
+        rankings,native=model.rank_all([10,10])
+        features=candidate_features(model,[10,10],12.0,rankings,native)
+        row=features.loc[features.candidate_item==10].iloc[0]
+        self.assertEqual(row.prefix_occurrences,2)
+        self.assertEqual(row.prefix_distance,0)
+        self.assertEqual(row.observed_prefix_length,2)
+        self.assertNotIn('target_item',features)
+        self.assertNotIn('label',features)
+        self.assertNotIn('session_length',features)
+        with self.assertRaises(TypeError):
+            candidate_features(model,[10],0,rankings,native,target_item=30)
 
 
 if __name__=='__main__':

@@ -5,7 +5,7 @@ from unittest.mock import patch
 import duckdb
 import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from retail_recommender.data import FinalTestAccessError, PROJECT, create_temporal_tables, require_development_split
+from retail_recommender.data import FinalTestAccessError, PROJECT, connect_snapshot, create_temporal_tables, require_development_split
 from retail_recommender.baselines import complete_ranking, top_indices
 from retail_recommender.evaluation import metrics
 import numpy as np
@@ -23,7 +23,7 @@ class TemporalDatasetChecks(unittest.TestCase):
     def test_final_request_rejected_before_io(self):
         with patch('retail_recommender.data.duckdb.connect') as connect:
             with self.assertRaises(FinalTestAccessError):
-                require_development_split('final_test')
+                connect_snapshot('final_test')
             connect.assert_not_called()
 
     def test_ambiguous_endpoints_are_removed_without_bridging(self):
