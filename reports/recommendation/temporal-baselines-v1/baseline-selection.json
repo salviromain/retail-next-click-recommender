@@ -1,0 +1,10 @@
+{
+  "selected_at_utc": "2026-12-18T05:42:14.087913+00:00",
+  "selected_model": "fusion",
+  "criterion": "Choose maximum validation mean-session Hit@10; tie by mean-session MRR@10 then fixed model-list order. Report the same frozen models on development stress without changing parameters.",
+  "validation_result_sha256": "e3f36673f147679931d3fe019e75874729cb3788853977625549d313af543bee",
+  "fit_manifest_sha256": "aeaecf1739b1fde81fefdf7ff9c811f73680b23ffacf600c4804a1eee6cbdf0e",
+  "parameters_changed_after_validation": false,
+  "final_accessed": false,
+  "note": "Development reference selection, not authorization to score final test."
+}

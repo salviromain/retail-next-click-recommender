@@ -8,13 +8,17 @@ Download and checksum-verify clicks; audit IDs, timestamps, session lengths, dup
 
 Deliverables: [audit](../reports/yoochoose/audit.json), verification, findings and reproducible scripts. Acceptance: valid schema, useful ordered examples, same evaluation rows. Passed: 33,003,944 events, 9,249,729 sessions and 52,739 items. The September 17–23 pilot is now development evidence.
 
-## 2. Build the modeling dataset — next
+## 2. Build the modeling dataset — complete
+
+Implemented evidence: [temporal dataset and baseline findings](temporal-baseline-findings.md). The separate snapshot contains only pre-final events; complete development queries, fixed evaluation samples and the whole-session training sample are materialized locally.
 
 Create one example per eligible prefix: past clicks are inputs and the immediate next click is the label. Use the [temporal blocks](evaluation-protocol.md#dates-and-what-can-be-fitted). Keep sessions inside their assigned block. Remove exact duplicates; exclude pairs touching ambiguous timestamp blocks without bridging removed events. Retain repeats and unknown targets.
 
 Save split assignments, source/config hashes, counts and exclusions in a new local run directory. Acceptance: no session intersections, strictly later labels, no target/final-length feature, and no final reader reachable from development commands. Start with a seeded sample of complete training sessions capped at 50,000 prefixes and ten million candidate rows; expand only when measured memory/runtime permit.
 
-## 3. Establish stronger retrieval baselines
+## 3. Establish stronger retrieval baselines — complete, coverage limitation identified
+
+Eight explainable references are fitted/evaluated, and a real candidate-feature export is ready. Fixed fusion wins the current sampled development comparison. Its recall@200 remains below the stretch target; inspect a separately declared rolling catalog/retrieval refresh before extensive ranker tuning. The original frozen run remains unchanged.
 
 Fit candidate generators and static item features using July 19–August 31 only. Recompute popularity, last-item and transitions on the new cohort. Add session-cooccurrence neighbors. Combine transition, neighbor, observed-prefix and popularity candidates into a deterministic union capped at 200. Freeze fusion and truncation before training ranking models.
 

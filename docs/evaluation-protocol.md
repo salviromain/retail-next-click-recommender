@@ -48,6 +48,8 @@ The aspirational strong-result rule requires two absolute mean-session Hit@10 po
 
 Save the source bytes/hash, eligibility/split/config versions, feature definitions, generator/preprocessing/model hashes, code revision, selected configurations and metric definitions in a committed manifest before final access. Final evaluation must refuse changed artifacts, any selected candidate not named in that manifest, and a second unmarked opening. The future implementation must enforce these guards; it does not exist yet.
 
+Development snapshot isolation, split-request guards and the first frozen behavioral-model manifests are now implemented and [verified](temporal-baseline-findings.md). There is no final-test evaluator in the development commands. The final evaluation implementation and its explicit release/freeze procedure remain pending.
+
 Score only selected models once, on the same rows. Provide paired session bootstrap intervals with 2,000 replicates, daily scores and slices for repeats, different items, unknown targets, prefix length and item support. Shared products, temporal trends and only one short final interval limit independence; small bootstrap intervals do not establish general retail performance. A reproduction must use identical hashes and be labeled reproduction.
 
 No live CTR, revenue, causal preference or calibrated click-probability claim is supported. A final result without learned-model improvement is a valid finding.

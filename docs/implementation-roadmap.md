@@ -6,8 +6,8 @@ The goal is a defensible retail recommendation experiment and a bounded AWS serv
 | --- | --- | --- | --- |
 | 0. Data feasibility | Verify enough ordered shopping behavior | Hashes, full audit, temporal pilot, exclusions | Complete |
 | 1. Project structure | Make task, evaluation, budget and work sequence clear | Active docs, fixed configuration, GitHub structure | This restructuring |
-| 2. Modeling dataset | Build leakage-controlled prefix/next-click examples | Split manifest, count checks, protected final reader | Next |
-| 3. Strong retrieval | Retrieve useful candidates and establish references | Recomputed baselines, recall@100/200, cold-item coverage | Planned |
+| 2. Modeling dataset | Build leakage-controlled prefix/next-click examples | Split manifest, count checks, development-only snapshot | Complete |
+| 3. Strong retrieval | Retrieve useful candidates and establish references | Eight references, recall@100/200, cold-item coverage | Complete; freshness/coverage needs follow-up |
 | 4. Learned ranking | Test whether ordering improves using the same pool | Logistic/LightGBM comparisons, feature ablation, runtime | Planned |
 | 5. Final evaluation | Test selected models once on later sessions | Committed freeze, final table, intervals, daily/slice analysis | Reserved |
 | 6. Local serving | Match offline behavior in a callable interface | Contract, deterministic replay, size/memory/latency | Planned |
@@ -15,6 +15,8 @@ The goal is a defensible retail recommendation experiment and a bounded AWS serv
 | 8. Portfolio finish | Explain what worked, what failed and why | Model card, concise report, architecture, recorded demo | Planned |
 
 ## What would be attractive
+
+Current evidence: [temporal baseline findings](temporal-baseline-findings.md). The next decision is whether a time-correct refresh improves candidate coverage before training the planned supervised rankers. No final period or AWS resources were used for the local baseline milestone.
 
 A strong outcome would show an actual held-out reranking gain over both the matched candidate order and the strongest behavioral reference. Our aspirational criterion is at least two absolute mean-session Hit@10 points with limited secondary-metric loss and a positive descriptive paired interval. It is not yet achieved.
 

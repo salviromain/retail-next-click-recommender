@@ -15,7 +15,7 @@ flowchart LR
     I --> J[Ranked item IDs and model version]
 ```
 
-The audit/download/verification steps are implemented. The modeling pipeline, inference interface and AWS deployment are planned. There is no existing ranker, model API or deployed endpoint to try yet.
+Audit/download, development-only temporal preparation, behavioral retrieval baselines, candidate-feature export and local explanation are implemented. Learned ranking, the serving API and AWS deployment remain planned. See [current evidence](temporal-baseline-findings.md).
 
 Keep source bytes and individual events locally. Use compact, versioned outputs: generator tables, item-index mapping, static features, selected ranker/preprocessing, candidate policy and manifest. Each run gets separate ignored data/processed/recommendation/runs/<run-id>/ artifacts and aggregate reports/recommendation/<run-id>/ evidence. No credentials or individual shopping sequences go into Git.
 
@@ -41,6 +41,6 @@ A one-off SageMaker CPU job is optional if a pre-priced input size, instance/run
 
 ## Implementation sequence
 
-Current scripts remain at their original paths to preserve audit hashes. Next add the modeling code in a Python package only when implementing dataset preparation and retrieval. Then add ranking, model packaging and an inference adapter. Finally implement deployment/teardown under [infra/aws](../infra/aws/README.md). Avoid empty placeholder APIs that look functional.
+Original audit scripts remain at their paths to preserve hashes. The implemented modeling package is src/retail_recommender/: data isolation, behavioral models, sampled evaluation and training candidate export. Next address the observed candidate-coverage constraint, then implement learned ranking, packaging and an inference adapter. Finally implement deployment/teardown under [infra/aws](../infra/aws/README.md).
 
 The exact phases, completion criteria and status are in the [project plan](project-plan.md) and [milestone checklist](implementation-roadmap.md).
