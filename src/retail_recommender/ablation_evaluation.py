@@ -30,6 +30,34 @@ def score_model(bundle, x, positions):
     return tuple(np.concatenate(parts) for parts in output)
 
 
+def checkpointed_scores(split, record, x, positions):
+    """Resume only hash-matching development predictions, without rewriting results."""
+    folder = experiment.LOCAL / 'evaluation-checkpoints' / split
+    folder.mkdir(parents=True, exist_ok=True)
+    name = record['variant']['name']
+    path, receipt = folder / (name + '.npz'), folder / (name + '.json')
+    identity = {'config_sha256': sha(experiment.CONFIG_PATH), 'evaluation_code_sha256': sha(__file__),
+                'inputs_sha256': sha(experiment.REPORT / 'inputs.json'),
+                'artifact_sha256': record['artifact_sha256'], 'queries': len(positions)}
+    if receipt.exists():
+        saved = json.loads(receipt.read_text())
+        assert all(saved[key] == value for key, value in identity.items())
+        assert saved['predictions_sha256'] == sha(path)
+        with np.load(path) as arrays:
+            result = tuple(arrays[field] for field in ['rank', 'optimistic', 'pessimistic', 'tied'])
+        print(f'{split}: resume sealed predictions for {name}', flush=True)
+        return result, saved['score_seconds']
+    if path.exists():
+        raise FileExistsError('Unsealed prediction checkpoint exists; do not silently overwrite it')
+    started = time.perf_counter()
+    bundle = experiment.load_model(record)
+    result = score_model(bundle, x, positions)
+    seconds = time.perf_counter() - started
+    np.savez(path, **dict(zip(['rank', 'optimistic', 'pessimistic', 'tied'], result)))
+    write_json(receipt, {**identity, 'predictions_sha256': sha(path), 'score_seconds': seconds})
+    return result, seconds
+
+
 def evaluate(split):
     experiment.require_split(split, evaluation=True)
     path = experiment.REPORT / (split + '.json')
@@ -58,10 +86,9 @@ def evaluate(split):
     tie_diagnostics = {}
     for record in fitted['models']:
         name = record['variant']['name']
-        started = time.perf_counter()
         print(f'{split}: score {name}', flush=True)
-        bundle = experiment.load_model(record)
-        rank, optimistic, pessimistic, tied = score_model(bundle, x, positions)
+        (rank, optimistic, pessimistic, tied), score_seconds = checkpointed_scores(split, record, x, positions)
+        analysis_started = time.perf_counter()
         assert np.array_equal(rank > 0, positions > 0)
         assert np.all(optimistic <= rank) and np.all(rank <= pessimistic)
         if name == 'full_reproduction':
@@ -82,7 +109,7 @@ def evaluate(split):
                                  'pessimistic_mean_session_hit_at_10': worst['mean_session_hit_at_10'],
                                  'optimistic_click_hit_at_10': best['click_hit_at_10'],
                                  'pessimistic_click_hit_at_10': worst['click_hit_at_10']}
-        timings[name] = time.perf_counter() - started
+        timings[name] = score_seconds + time.perf_counter() - analysis_started
         print(json.dumps({'model': name, 'hit10': scores[name]['overall']['mean_session_hit_at_10'],
                           'mrr10': scores[name]['overall']['mean_session_mrr_at_10'], 'seconds': timings[name]}), flush=True)
     removal_names = [v['name'] for v in experiment.CONFIG['variants']

@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from retail_recommender import ablation
 from retail_recommender.data import FinalTestAccessError
 from retail_recommender.ablation_statistics import paired_contrasts, ranks_and_tie_bounds
+from retail_recommender.ablation_evaluation import score_model
 
 
 class AblationGuards(unittest.TestCase):
@@ -60,6 +61,25 @@ class AblationGuards(unittest.TestCase):
         self.assertEqual(result, paired_contrasts(frame, ranks, ['without_a', 'without_b'], replicates=200, seed=13))
         with self.assertRaises(ValueError):
             paired_contrasts(frame, ranks, ['without_a'], replicates=0)
+
+    def test_scoring_uses_retained_columns_and_keeps_full_candidate_groups(self):
+        class Booster:
+            def predict(self, values, num_threads):
+                self_shape = values.shape
+                if self_shape != (400, 1):
+                    raise AssertionError('An excluded input entered scoring or a group was truncated')
+                return values[:, 0]
+        model = type('Model', (), {'booster_': Booster()})()
+        bundle = {'feature_indexes': [2], 'mean': np.array([0], dtype=np.float32),
+                  'scale': np.array([1], dtype=np.float32), 'model': model}
+        x = np.zeros((400, 23), dtype=np.float32)
+        x[:, 2] = np.tile(np.arange(200, 0, -1), 2)
+        first = score_model(bundle, x, np.array([2, 0]))
+        x[:, 0] = np.arange(400) * 10000
+        second = score_model(bundle, x, np.array([2, 0]))
+        np.testing.assert_array_equal(first[0], [2, 0])
+        for left, right in zip(first, second):
+            np.testing.assert_array_equal(left, right)
 
 
 if __name__ == '__main__':
