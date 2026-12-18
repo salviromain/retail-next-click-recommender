@@ -19,22 +19,86 @@
   "seed": 2718,
   "cpu_threads_per_fit": 2,
   "models": [
-    {"name": "logistic_C0.1", "kind": "logistic", "C": 0.1},
-    {"name": "logistic_C1", "kind": "logistic", "C": 1.0},
-    {"name": "lambdarank_leaves7_trees100", "kind": "lambdarank", "num_leaves": 7, "n_estimators": 100},
-    {"name": "lambdarank_leaves7_trees200", "kind": "lambdarank", "num_leaves": 7, "n_estimators": 200},
-    {"name": "lambdarank_leaves15_trees100", "kind": "lambdarank", "num_leaves": 15, "n_estimators": 100},
-    {"name": "lambdarank_leaves15_trees200", "kind": "lambdarank", "num_leaves": 15, "n_estimators": 200}
+    {
+      "name": "logistic_C0.1",
+      "kind": "logistic",
+      "C": 0.1
+    },
+    {
+      "name": "logistic_C1",
+      "kind": "logistic",
+      "C": 1.0
+    },
+    {
+      "name": "lambdarank_leaves7_trees100",
+      "kind": "lambdarank",
+      "num_leaves": 7,
+      "n_estimators": 100
+    },
+    {
+      "name": "lambdarank_leaves7_trees200",
+      "kind": "lambdarank",
+      "num_leaves": 7,
+      "n_estimators": 200
+    },
+    {
+      "name": "lambdarank_leaves15_trees100",
+      "kind": "lambdarank",
+      "num_leaves": 15,
+      "n_estimators": 100
+    },
+    {
+      "name": "lambdarank_leaves15_trees200",
+      "kind": "lambdarank",
+      "num_leaves": 15,
+      "n_estimators": 200
+    }
   ],
-  "logistic": {"solver": "liblinear", "max_iter": 300, "tol": 0.0001, "class_weight": "balanced"},
-  "lightgbm": {"objective": "lambdarank", "learning_rate": 0.05, "min_child_samples": 100, "min_child_weight": 0.1, "reg_lambda": 10, "max_bin": 63, "lambdarank_truncation_level": 13, "lambdarank_norm": true, "label_gain": [0, 1], "feature_fraction": 1, "bagging_fraction": 1, "deterministic": true, "force_col_wise": true, "verbosity": -1},
+  "logistic": {
+    "solver": "liblinear",
+    "max_iter": 300,
+    "tol": 0.0001,
+    "class_weight": "balanced"
+  },
+  "lightgbm": {
+    "objective": "lambdarank",
+    "learning_rate": 0.05,
+    "min_child_samples": 100,
+    "min_child_weight": 0.1,
+    "reg_lambda": 10,
+    "max_bin": 63,
+    "lambdarank_truncation_level": 13,
+    "lambdarank_norm": true,
+    "label_gain": [
+      0,
+      1
+    ],
+    "feature_fraction": 1,
+    "bagging_fraction": 1,
+    "deterministic": true,
+    "force_col_wise": true,
+    "verbosity": -1
+  },
   "selection": "Choose learner by validation mean-session Hit@10, tie by mean-session MRR@10 then config order. Select strongest refreshed behavioral reference by the same validation criteria from v2 full_daily_refresh. Freeze before opening learner stress scores.",
-  "comparisons": ["selected learner vs unchanged fusion ordering of exactly its 200 candidates", "selected learner vs validation-selected strongest refreshed behavioral reference"],
+  "comparisons": [
+    "selected learner vs unchanged fusion ordering of exactly its 200 candidates",
+    "selected learner vs validation-selected strongest refreshed behavioral reference"
+  ],
   "stress_policy": "Evaluate selected learner only, trained on September 1-9 without refitting on validation. Retrieval uses causal v2 daily snapshots; no additional tuning after stress.",
   "primary_metric": "mean_session_hit_at_10",
-  "bootstrap": {"replicates": 2000, "unit": "paired sessions", "seed": 2718},
-  "strong_result_rule": {"absolute_mean_session_hit10_gain": 0.02, "minimum_mean_session_mrr_relative_change": -0.01, "minimum_different_item_click_hit10_change": -0.02, "positive_descriptive_interval": true},
+  "bootstrap": {
+    "replicates": 2000,
+    "unit": "paired sessions",
+    "seed": 2718
+  },
+  "strong_result_rule": {
+    "absolute_mean_session_hit10_gain": 0.02,
+    "minimum_mean_session_mrr_relative_change": -0.01,
+    "minimum_different_item_click_hit10_change": -0.02,
+    "positive_descriptive_interval": true
+  },
   "final_access": false,
   "aws_spend_usd": 0,
-  "calibrated_probability_claim": false
+  "calibrated_probability_claim": false,
+  "score_ties": "Descending learned score, then original fusion rank, then numeric item ID; preserve original ordering when scores tie."
 }
