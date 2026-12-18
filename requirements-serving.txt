@@ -1,0 +1,5 @@
+# Standalone runtime; training libraries, DuckDB and AWS SDKs are unnecessary.
+numpy==2.3.5
+scipy==1.18.1
+pandas==2.2.3
+lightgbm==4.7.0

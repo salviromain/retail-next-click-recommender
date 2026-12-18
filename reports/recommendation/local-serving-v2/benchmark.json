@@ -1,0 +1,237 @@
+{
+  "package_manifest_sha256": "f10dd47f4ffbf336ce173ff0db9962a28075deb88769a94179e18f108aea2bf4",
+  "config_sha256": "c401969b0e99259f582155a734c614c032bc2821c9fcf799884bfba540bcdbb6",
+  "parity_sha256": "eb7dc53bf7a6e292e422a8128a3c0c153e7a284ed7b5ee9aae99cf3b936e270f",
+  "benchmark_sha256": "ca2cac89e5f6ef3b86f1f918d91ff4696c732a8102d51614a5564d991a7afcf7",
+  "worker_sha256": "3641cf6c59a86e46b0201ef0c466302a3627e1f6598b4492f76fd77183bbbe8c",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.16",
+  "cpu_threads": 2,
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "pandas": "2.2.3",
+    "lightgbm": "4.7.0"
+  },
+  "cold_processes": [
+    {
+      "imports_seconds": 0.8122817919938825,
+      "initialization_seconds": 0.3419244160177186,
+      "hash_verification_seconds": 0.031609458004822955,
+      "ready_seconds_from_worker_start": 1.1542062080116011,
+      "first_response_seconds_from_worker_start": 1.15966983299586,
+      "first_request_ms": 3.797833021963015,
+      "startup_peak_rss_mib": 505.96875,
+      "after_inference_peak_rss_mib": 507.875,
+      "repository_modules_imported": [],
+      "parent_process_wall_seconds_including_exit": 1.2501072500017472
+    },
+    {
+      "imports_seconds": 0.8230589169834275,
+      "initialization_seconds": 0.34185479101142846,
+      "hash_verification_seconds": 0.03089154200279154,
+      "ready_seconds_from_worker_start": 1.164913707994856,
+      "first_response_seconds_from_worker_start": 1.1700300000084098,
+      "first_request_ms": 3.5612079955171794,
+      "startup_peak_rss_mib": 506.703125,
+      "after_inference_peak_rss_mib": 508.59375,
+      "repository_modules_imported": [],
+      "parent_process_wall_seconds_including_exit": 1.2425735839933623
+    },
+    {
+      "imports_seconds": 0.790347500005737,
+      "initialization_seconds": 0.3430356250028126,
+      "hash_verification_seconds": 0.03023708300315775,
+      "ready_seconds_from_worker_start": 1.1333831250085495,
+      "first_response_seconds_from_worker_start": 1.138335208001081,
+      "first_request_ms": 3.475415986031294,
+      "startup_peak_rss_mib": 505.578125,
+      "after_inference_peak_rss_mib": 507.5,
+      "repository_modules_imported": [],
+      "parent_process_wall_seconds_including_exit": 1.2104615829885006
+    },
+    {
+      "imports_seconds": 0.807699249999132,
+      "initialization_seconds": 0.3443234160076827,
+      "hash_verification_seconds": 0.030386458995053545,
+      "ready_seconds_from_worker_start": 1.1520226660068147,
+      "first_response_seconds_from_worker_start": 1.1571439580002334,
+      "first_request_ms": 3.601416014134884,
+      "startup_peak_rss_mib": 505.625,
+      "after_inference_peak_rss_mib": 507.609375,
+      "repository_modules_imported": [],
+      "parent_process_wall_seconds_including_exit": 1.2299170829937793
+    },
+    {
+      "imports_seconds": 0.7986507499881554,
+      "initialization_seconds": 0.37530275000608526,
+      "hash_verification_seconds": 0.030293999996501952,
+      "ready_seconds_from_worker_start": 1.1739534999942407,
+      "first_response_seconds_from_worker_start": 1.1830786250066012,
+      "first_request_ms": 6.514207983855158,
+      "startup_peak_rss_mib": 505.828125,
+      "after_inference_peak_rss_mib": 507.734375,
+      "repository_modules_imported": [],
+      "parent_process_wall_seconds_including_exit": 1.2787505830056034
+    }
+  ],
+  "cold_summary": {
+    "imports_seconds": {
+      "count": 5,
+      "min": 0.790347500005737,
+      "p50": 0.807699249999132,
+      "p95": 0.8209034919855185,
+      "p99": 0.8226278319838457,
+      "max": 0.8230589169834275,
+      "mean": 0.8064076417940669
+    },
+    "initialization_seconds": {
+      "count": 5,
+      "min": 0.34185479101142846,
+      "p50": 0.3430356250028126,
+      "p95": 0.3691068832064047,
+      "p99": 0.37406357664614914,
+      "max": 0.37530275000608526,
+      "mean": 0.34928819960914553
+    },
+    "hash_verification_seconds": {
+      "count": 5,
+      "min": 0.03023708300315775,
+      "p50": 0.030386458995053545,
+      "p95": 0.03146587480441667,
+      "p99": 0.0315807413647417,
+      "max": 0.031609458004822955,
+      "mean": 0.030683708400465547
+    },
+    "ready_seconds_from_worker_start": {
+      "count": 5,
+      "min": 1.1333831250085495,
+      "p50": 1.1542062080116011,
+      "p95": 1.1721455415943638,
+      "p99": 1.1735919083142654,
+      "max": 1.1739534999942407,
+      "mean": 1.1556958414032124
+    },
+    "first_response_seconds_from_worker_start": {
+      "count": 5,
+      "min": 1.138335208001081,
+      "p50": 1.15966983299586,
+      "p95": 1.180468900006963,
+      "p99": 1.1825566800066736,
+      "max": 1.1830786250066012,
+      "mean": 1.161651524802437
+    },
+    "first_request_ms": {
+      "count": 5,
+      "min": 3.475415986031294,
+      "p50": 3.601416014134884,
+      "p95": 5.9709329914767295,
+      "p99": 6.405552985379472,
+      "max": 6.514207983855158,
+      "mean": 4.190016200300306
+    },
+    "startup_peak_rss_mib": {
+      "count": 5,
+      "min": 505.578125,
+      "p50": 505.828125,
+      "p95": 506.55625,
+      "p99": 506.67375,
+      "max": 506.703125,
+      "mean": 505.940625
+    },
+    "after_inference_peak_rss_mib": {
+      "count": 5,
+      "min": 507.5,
+      "p50": 507.734375,
+      "p95": 508.45,
+      "p99": 508.565,
+      "max": 508.59375,
+      "mean": 507.8625
+    }
+  },
+  "warm_json_request_ms": {
+    "count": 3000,
+    "min": 1.764249987900257,
+    "p50": 2.5045835063792765,
+    "p95": 3.1259708441211824,
+    "p99": 3.517781164264298,
+    "max": 4.173458000877872,
+    "mean": 2.569604712955576
+  },
+  "warm_inference_ms": {
+    "count": 3000,
+    "min": 1.7328330141026527,
+    "p50": 2.449624997097999,
+    "p95": 3.067321132402866,
+    "p99": 3.4582657669670795,
+    "max": 4.103709012269974,
+    "mean": 2.514868379298908
+  },
+  "warm_by_prefix_length_ms": {
+    "one_item": {
+      "count": 945,
+      "min": 1.7812919977586716,
+      "p50": 2.411583991488442,
+      "p95": 2.5136081967502832,
+      "p99": 2.6340535620693117,
+      "max": 2.9098750092089176,
+      "mean": 2.398140942764089
+    },
+    "two_to_five": {
+      "count": 1215,
+      "min": 1.764249987900257,
+      "p50": 2.5172089808620512,
+      "p95": 2.702057993155904,
+      "p99": 2.7991920110071074,
+      "max": 3.012665983987972,
+      "mean": 2.511457936601606
+    },
+    "six_to_twenty": {
+      "count": 732,
+      "min": 2.3273339902516454,
+      "p50": 2.7902080037165433,
+      "p95": 3.3598124879063107,
+      "p99": 3.676707216072827,
+      "max": 4.173458000877872,
+      "mean": 2.831654051809236
+    },
+    "over_twenty": {
+      "count": 108,
+      "min": 2.3952500196173787,
+      "p50": 2.79614600003697,
+      "p95": 3.6407108535058796,
+      "p99": 3.7474844869575463,
+      "max": 3.7732499768026173,
+      "mean": 2.947951750549557
+    }
+  },
+  "warm_peak_rss_mib": 511.171875,
+  "warm_startup_peak_rss_mib": 505.5625,
+  "response_bytes": {
+    "count": 3000,
+    "min": 2744,
+    "p50": 5144.0,
+    "p95": 5569.0,
+    "p99": 5733.079999999998,
+    "max": 5995,
+    "mean": 5087.4783333333335
+  },
+  "unique_development_requests": 1000,
+  "warmup_requests": 20,
+  "warm_passes": 3,
+  "request_cache_enabled": false,
+  "network_blocked_in_workers": true,
+  "repository_modules_imported_in_workers": [],
+  "limitations": [
+    "Local macOS process, not Linux/Lambda or an isolated minimal-dependency installation",
+    "Five fresh processes; filesystem/OS caches were not flushed; no download, container or network time",
+    "Sequential concurrency=1, no request cache; repeated passes reuse 1000 development inputs",
+    "Peak RSS is process high-water memory, not Python-only allocations or a cloud memory guarantee",
+    "Cold worker timing excludes interpreter startup; parent wall includes startup and process exit"
+  ],
+  "final_accessed": false,
+  "ranker_refitted": false,
+  "aws_spend_usd": 0,
+  "raw_warm_measurements_sha256": "401791551ff69e7c3ddeba80f801feec933396a359a91e3d249f7e65b4e190d5"
+}

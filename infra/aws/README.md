@@ -17,4 +17,6 @@ Measure artifact size and local parity; price the selected region/memory/workloa
 
 Deployment must be manual. CI must not assume cloud credentials or create resources. Retain a recorded demo and local replay after teardown. The optional one-off SageMaker job has a separate $5 envelope and no standing host.
 
-Read the [architecture](../../docs/architecture.md) and [budget](../../docs/cost-estimate.md). Actual infrastructure code and runtime measurements belong to a later milestone.
+The [local model package](../../docs/local-serving-findings.md) is complete: 84 MB, exact development parity, 3.13 ms warm p95 and 511 MiB peak RSS on the measured Apple M4 host. These are local measurements, not Lambda results. Verify minimal Linux/OpenMP compatibility before choosing cloud memory and packaging; 512 MiB leaves essentially no margin based on the local peak. No AWS calls were made for this milestone.
+
+Read the [architecture](../../docs/architecture.md) and [budget](../../docs/cost-estimate.md). Infrastructure code, cloud measurements and teardown remain future work.

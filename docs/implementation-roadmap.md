@@ -10,7 +10,7 @@ The goal is a defensible retail recommendation experiment and a bounded AWS serv
 | 3. Strong retrieval | Retrieve useful candidates and establish references | Eight references plus same-cohort causal refresh comparison | Complete; daily refresh materially improves coverage |
 | 4. Learned ranking | Test whether ordering improves using the same pool | Logistic/LightGBM comparisons, retrained feature-family ablation, runtime | Complete; selected v3 model retained |
 | 5. Final evaluation | Test selected models once on later sessions | Committed freeze, final table, intervals, daily/slice analysis | Complete; +1.61-point gain, below two-point target |
-| 6. Local serving | Match offline behavior in a callable interface | Contract, deterministic replay, size/memory/latency | Planned |
+| 6. Local serving | Match offline behavior in a callable interface | Contract, deterministic replay, size/memory/latency | Complete locally; exact development parity, 3.13 ms warm p95 |
 | 7. AWS demonstration | Exercise reproducible model serving under budget | Private S3 + authenticated Lambda, parity, charges, teardown | Planned |
 | 8. Portfolio finish | Explain what worked, what failed and why | Model card, concise report, architecture, recorded demo | Planned |
 
@@ -23,6 +23,8 @@ The [feature-family ablation](feature-ablation-findings.md) is also complete: te
 The [frozen final test](final-evaluation-findings.md) now shows +1.61 mean-session Hit@10 points over fusion on 50,000 sampled visits, with a descriptive paired 95% interval of +1.48 to +1.74 points, better MRR and better different-item Hit@10. Both required references coincide with fusion. This confirms a modest directional gain while falling short of the aspirational two-point criterion. It is a sampled, sequentially refreshed temporal evaluation; ranker weights were unchanged and earlier completed final visits could enter later retrieval snapshots as predeclared. AWS spending remains $0.
 
 The most useful evidence is a table separating candidate coverage from ranking, a clear later-period test, honest unfamiliar/rare-item failures, feature ablations, and measured serving cost/latency. A recorded AWS inference and teardown demonstrates practical delivery without ongoing hosting expense.
+
+The [local serving milestone](local-serving-findings.md) now adds exact all-candidate parity on 1,000 development requests and an 84 MB portable bundle. On the measured Apple M4, first response is 1.14–1.18 seconds inside a fresh worker, warm p95 is 3.13 ms and peak process memory is 511 MiB. These are local measurements; Linux/cloud delivery and charges remain unmeasured.
 
 Preserve the model selected before final access and explain its measured tradeoffs. Do not substitute another model after final inspection or imply that the offline next-click gain increased retail sales.
 
@@ -40,6 +42,6 @@ After completion: replace placeholders only with measured values — “Built a 
 
 ## Working order
 
-Finish one milestone before expanding scope. Keep each experiment in a new run directory with source/config/code hashes. Final evaluation is complete and guarded against repeats; package the unchanged selected model and verify serving parity on development sessions next. Update GitHub issues with actual evidence. Read the [step-by-step plan](project-plan.md) for concrete acceptance criteria.
+Finish one milestone before expanding scope. Keep each experiment in a new run directory with source/config/code hashes. Final evaluation is complete and guarded against repeats; local packaging/parity/benchmarking are also complete using only pre-test development data. Check minimal Linux compatibility next, then prepare the separately authorized bounded AWS demonstration. Read the [step-by-step plan](project-plan.md) for concrete acceptance criteria.
 
 The [GitHub backlog](github-roadmap.md) links each next deliverable and its acceptance criteria.

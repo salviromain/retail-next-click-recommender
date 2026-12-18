@@ -4,7 +4,7 @@ Recommend the ten products a shopper is most likely to view next, using the clic
 
 The project develops **candidate retrieval → learned reranking → top-ten recommendations**, evaluates on later shopping sessions, and packages the selected model for a small AWS demonstration. The dataset supplies anonymous item IDs, so the demo will show IDs and behavioral ranking signals.
 
-**Status:** the selected model/protocol were frozen and the final temporal test was run once locally and independently verified. The reranking gain holds at **+1.61 mean-session Hit@10 points**, below the two-point stretch target. Local serving and the AWS demonstration remain planned. **Additional AWS spending: $0. Budget: $15 total.**
+**Status:** the selected model/protocol were frozen and the final temporal test was run once locally and independently verified. The reranking gain holds at **+1.61 mean-session Hit@10 points**, below the two-point stretch target. Local serving is packaged and verified: **84 MB bundle, 3.13 ms warm p95, 511 MiB peak memory** on the measured host. AWS deployment remains planned. **Additional AWS spending: $0. Budget: $15 total.**
 
 ## Start here
 
@@ -22,6 +22,13 @@ The project develops **candidate retrieval → learned reranking → top-ten rec
 - [Learned reranking: measured value and limitations](docs/learned-reranking-findings.md)
 - [Which signals drive the gain? Feature-family ablation](docs/feature-ablation-findings.md)
 - [Frozen final evaluation: does the gain hold up?](docs/final-evaluation-findings.md)
+- [Local package: exact parity, startup, memory and inference](docs/local-serving-findings.md)
+
+## Local inference
+
+The unchanged selected model/scaler and a pre-test September 23 retrieval snapshot are exported as a standalone, hash-checked bundle. **All 200 scores match exactly on 1,000 development requests**; no final-period data is used for serving work. On an Apple M4 with 16 GiB RAM and two numerical threads, five fresh processes take 1.14–1.18 seconds to first response inside the worker. Across 3,000 sequential warm calls, latency is 2.50 ms median / 3.13 ms p95, including JSON and behavioral signals; peak process memory is 511 MiB. These are local measurements, excluding downloads and cloud initialization.
+
+Input is observed item IDs plus elapsed visit time. Output includes top-ten IDs, ranking scores, behavioral source signals and model identity. The private bundle and individual replay inputs stay out of Git. [Contract, local command, complete evidence and limitations](docs/local-serving-findings.md). `make check-serving` checks the saved evidence without predictions, final-data access or networking.
 
 ## Final test result
 

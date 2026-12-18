@@ -1,5 +1,19 @@
 PYTHON ?= .venv/bin/python
 
+.PHONY: package-model verify-serving benchmark-serving check-serving
+
+package-model:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/package_local_model.py build
+
+verify-serving:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/package_local_model.py verify
+
+benchmark-serving:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/benchmark_local_serving.py
+
+check-serving:
+	$(PYTHON) scripts/check_serving_evidence.py
+
 .PHONY: check test verify-audit report download temporal-dataset baseline-fit baseline-evaluate training-export verify-baselines baseline-report refresh-fit refresh-evaluate verify-refresh refresh-report rerank-snapshots rerank-features verify-rerank-features rerank-fit rerank-validate rerank-stress verify-rerank rerank-report ablation-prepare ablation-fit ablation-evaluate verify-ablation ablation-report final-preflight final-freeze final-open final-fit final-score verify-final final-report
 
 check:

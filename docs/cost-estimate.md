@@ -14,6 +14,8 @@
 
 Allocations are project limits, not provider quotes or guaranteed bills. The core demo should be much smaller than its envelope under bounded usage, but we will measure the actual artifact and request workload before stating a bill estimate. No cloud infrastructure is created by this plan or its check workflow.
 
+Local packaging is now [measured](local-serving-findings.md): an 84 MB bundle, 511 MiB peak RSS, 1.14–1.18-second fresh-worker first response and 3.13 ms warm p95 on Apple M4. These exclude artifact download, Linux/container/cloud initialization and networking. They support trying a small on-demand function later; they do not determine its billed duration or memory. No AWS deployment or paid request was made.
+
 ## What to price before deployment
 
 Choose one region, record the date/rates, and use measured artifact bytes, requested memory, cold/warm seconds, maximum request count, storage duration, data transfer and log volume. Recheck the estimate against the remaining cumulative allowance including taxes and any existing project charges. Do not rely on free-tier credits.

@@ -52,13 +52,17 @@ The [v5 prospective protocol](final-evaluation-protocol.md) and committed releas
 
 One scoring run evaluated the selected learner and fusion (both named references coincide) on 50,000 predetermined hash-selected complete sessions / 158,902 prefixes from September 24–30. Mean-session Hit@10 rises from 63.19% to 64.80%, **+1.61 points**, with a paired descriptive 95% interval of +1.48 to +1.74 points. MRR improves 4.11% and different-item click Hit@10 improves 1.94 points. The directional gain holds, below the two-point strong-result target. [Full verified findings](final-evaluation-findings.md).
 
-The partial September 30 slice is negative but uncertain (161 visits); complete visits ending before it retain +1.61 points. All misses, daily/prefix/repeat/unseen/support slices and catalog coverage are retained. Independent verification reconstructs every saved rank and checks source histories, prefixes, sampling, metrics/intervals and seven fixed score replays. Completed open/fit/score/resume attempts are rejected, with result/ledger bytes unchanged. The final period is consumed; preserve this release. Local serving latency and AWS delivery remain pending, with spending $0.
+The partial September 30 slice is negative but uncertain (161 visits); complete visits ending before it retain +1.61 points. All misses, daily/prefix/repeat/unseen/support slices and catalog coverage are retained. Independent verification reconstructs every saved rank and checks source histories, prefixes, sampling, metrics/intervals and seven fixed score replays. Completed open/fit/score/resume attempts are rejected, with result/ledger bytes unchanged. The final period is consumed; preserve this release. Local serving is now complete below; AWS delivery remains pending, with spending $0.
 
-## 7. Package local inference
+## 7. Package local inference — complete locally
+
+[Executed evidence](local-serving-findings.md): unchanged model/scaler, an 84 MB portable bundle with the September 23 pre-test snapshot, and exact parity on all 200 scores across 1,000 development queries. Five isolated fresh workers reach first response in 1.14–1.18 seconds; 3,000 warm sequential calls measure 2.50 ms median / 3.13 ms p95 with 511 MiB peak RSS on the named Apple M4 host. The 100 ms warm local engineering target is met. All 49 fixture tests pass. No final-period data or AWS access occurs in packaging/benchmarking.
 
 Implement a callable interface accepting recent item IDs plus observed elapsed visit time (or timestamps from which to derive it), and returning ranked IDs, behavioral signals, model version and elapsed inference time. The frozen full model requires its elapsed-time input. Handle invalid inputs, unknown items and deterministic fallback. Replay development sessions for serving parity without invented product names or images.
 
 Measure warm p50/p95 latency, initialization, memory and artifact size on named hardware. Warm local p95 below 100 ms at 200 candidates is an engineering target, not a promise. Acceptance: versioned deterministic output, no runtime training, matching offline/online features and repeatable demo.
+
+Minimal Linux/native dependency compatibility and actual cloud timing remain future work; the local measurements do not establish Lambda latency or a safe cloud memory limit.
 
 ## 8. Deliver the AWS demonstration
 
