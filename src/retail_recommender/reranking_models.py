@@ -58,6 +58,10 @@ def verify_export(split):
     for part in manifest['parts']:
         assert sha(LOCAL/'features'/split/part['name'])==part['sha256']
     assert sha(LOCAL/(split+'-queries.parquet'))==manifest['query_metadata_sha256']
+    checked=REPORT/(split+'-features-verified.json')
+    if not checked.exists():
+        raise ValueError('Independent feature verification is required before modeling')
+    assert json.loads(checked.read_text())['feature_manifest_sha256']==sha(REPORT/(split+'-features.json'))
     return manifest
 
 
