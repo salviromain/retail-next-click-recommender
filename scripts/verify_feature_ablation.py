@@ -93,6 +93,12 @@ def verify():
         expected_parameters = dict(experiment.source_data.CONFIG['lightgbm'], n_jobs=2,
                                    random_state=experiment.CONFIG['seed'], num_leaves=15, n_estimators=200)
         assert record['parameters'] == expected_parameters
+        actual_parameters = bundle['model'].get_params(deep=False)
+        for parameter, value in expected_parameters.items():
+            assert actual_parameters[parameter] == value, (name, parameter)
+        assert record['fit_code_sha256'] == fitted['fit_code_sha256']
+        assert record['config_sha256'] == sha(experiment.CONFIG_PATH)
+        assert record['inputs_sha256'] == sha(experiment.REPORT / 'inputs.json')
         indices = bundle['feature_indexes']
         np.testing.assert_array_equal(bundle['mean'], original_bundle['mean'][indices])
         np.testing.assert_array_equal(bundle['scale'], original_bundle['scale'][indices])
