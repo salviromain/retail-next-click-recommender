@@ -24,6 +24,7 @@ The project develops **candidate retrieval → learned reranking → top-ten rec
 - [Frozen final evaluation: does the gain hold up?](docs/final-evaluation-findings.md)
 - [Local package: exact parity, startup, memory and inference](docs/local-serving-findings.md)
 - [Local serving, Linux validation and benchmarks](docs/portable-serving-findings.md)
+- [Prepared S3/Lambda demo: steps, cost and teardown](docs/aws-demo-plan.md)
 
 ## Local inference
 
@@ -31,7 +32,9 @@ The [versioned 84 MB serving package](docs/portable-serving-findings.md) uses th
 
 Input is observed item IDs plus elapsed visit time. Output includes ten ranked IDs, scores, behavioral signals and model identity. On local native Linux arm64 with two CPUs and a 1 GiB cap, median startup is **1.93 seconds**, warm median/p95 latency is **5.36 / 6.99 ms**, and peak RSS is **438 MiB**. These are local measurements; AWS deployment is still planned. Private artifacts and individual replay inputs stay out of Git.
 
-All **57 tests** pass. `make linux-acceptance` verifies the saved evidence without predictions, Docker, networking or final-test access. [Run instructions and detailed evidence](docs/portable-serving-findings.md).
+The original **57 tests** pass, with 16 additional offline AWS lifecycle/handler checks. `make linux-acceptance` verifies the saved serving evidence without predictions, Docker, networking or final-test access. [Run instructions and detailed evidence](docs/portable-serving-findings.md).
+
+The S3/Lambda deployment and teardown scripts are now [prepared and locally validated](docs/aws-demo-plan.md). A ZIP avoids ECR; all 1,000 development responses match in the Lambda runtime image. Estimated 100-call demo cost is about **$0.03**, without free credits, within a **$5** envelope. `make aws-check` verifies the evidence; deployment commands default to offline plans. No cloud deployment has occurred.
 
 ## Final test result
 
@@ -144,7 +147,7 @@ The download and audit are already complete. `make download` retrieves/verifies 
 config/       Audit settings and new recommendation protocol
 scripts/      Working audit, verification and project checks
 reports/      Aggregate YOOCHOOSE evidence
-infra/aws/    AWS delivery specification; implementation pending
+infra/aws/    Prepared private S3/Lambda template, handler and ZIP build
 archive/      Prior recall code, results and planning snapshots
 ```
 

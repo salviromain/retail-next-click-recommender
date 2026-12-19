@@ -1,0 +1,122 @@
+{
+  "mode": "offline-plan",
+  "region": "us-east-1",
+  "budget_usd": 5.0,
+  "working_allowance_usd": 0.25,
+  "resources": [
+    "private S3 Standard bucket",
+    "on-demand Arm ZIP Lambda",
+    "least-privilege IAM role",
+    "one-day log group"
+  ],
+  "excluded_resources": [
+    "ECR",
+    "API Gateway",
+    "Function URL",
+    "VPC/NAT",
+    "SageMaker",
+    "provisioned concurrency",
+    "schedules"
+  ],
+  "limits": {
+    "memory_mb": 1024,
+    "timeout_seconds": 30,
+    "reserved_concurrency": 1,
+    "max_invocations": 100,
+    "max_demo_hours": 24
+  },
+  "normal_scenario": {
+    "calls": 100,
+    "assumed_billed_seconds_per_call": 10,
+    "assumed_logs_gb": 0.01,
+    "usd": {
+      "lambda_compute": 0.0133334,
+      "lambda_requests": 1.9999999999999998e-05,
+      "s3_storage": 0.00012206128826666666,
+      "s3_put_list_allowance": 0.0001,
+      "s3_get_with_retry_allowance": 8.4e-05,
+      "log_ingestion": 0.005,
+      "log_storage": 9.999999999999999e-06,
+      "response_transfer_and_misc_allowance": 0.01
+    },
+    "total_usd": 0.028669461288266668,
+    "free_tier_or_credits_assumed": false,
+    "hard_billing_cap": false
+  },
+  "all_100_attempts_billed_60_seconds": {
+    "calls": 100,
+    "assumed_billed_seconds_per_call": 60,
+    "assumed_logs_gb": 0.01,
+    "usd": {
+      "lambda_compute": 0.0800004,
+      "lambda_requests": 1.9999999999999998e-05,
+      "s3_storage": 0.00012206128826666666,
+      "s3_put_list_allowance": 0.0001,
+      "s3_get_with_retry_allowance": 8.4e-05,
+      "log_ingestion": 0.005,
+      "log_storage": 9.999999999999999e-06,
+      "response_transfer_and_misc_allowance": 0.01
+    },
+    "total_usd": 0.09533646128826667,
+    "free_tier_or_credits_assumed": false,
+    "hard_billing_cap": false
+  },
+  "sensitivity_1000_attempts_billed_60_seconds": {
+    "calls": 1000,
+    "assumed_billed_seconds_per_call": 60,
+    "assumed_logs_gb": 0.1,
+    "usd": {
+      "lambda_compute": 0.800004,
+      "lambda_requests": 0.00019999999999999998,
+      "s3_storage": 0.00012206128826666666,
+      "s3_put_list_allowance": 0.0001,
+      "s3_get_with_retry_allowance": 0.0008039999999999999,
+      "log_ingestion": 0.05,
+      "log_storage": 0.0001,
+      "response_transfer_and_misc_allowance": 0.01
+    },
+    "total_usd": 0.8613300612882667,
+    "free_tier_or_credits_assumed": false,
+    "hard_billing_cap": false
+  },
+  "pricing_checked_at_utc": "2026-12-19",
+  "pricing_sources": {
+    "lambda": "https://aws.amazon.com/lambda/pricing/",
+    "s3": "https://aws.amazon.com/s3/pricing/",
+    "cloudwatch": "https://aws.amazon.com/cloudwatch/pricing/",
+    "cloudformation": "https://aws.amazon.com/cloudformation/pricing/"
+  },
+  "account_api_calls": 0,
+  "cloud_deployed": false,
+  "aws_spend_usd": 0,
+  "template_sha256": "e24a750aa431555905a7791dc0eebedd1044e38ab88f58d3edeb19a0cce4529c",
+  "dockerfile_sha256": "015120c72cb9a466f300a1a019a113ba909977bbb39fd05dff2838d2f16f9ab5",
+  "cli_sha256": "59fc10de27eddc5611d057a19ac7c2458edf8eefa6b5799218c7093792c907cb",
+  "release_sha256": "4c4436cdabfd4436ab1bbb298ef4d5e1b7d79a4199947f0fea9aa612a8af2cbe",
+  "local_validation_sha256": "7c499a78d43b657b347ec5c2e2919b1d57e8c8fdcf46c4b06755e8bf807c06cf",
+  "estimator_sha256": "6eba17bbe3271a5ac8f7985d30bbf8533253df68ffbd59732f28ea93cdaff4f8",
+  "checker_sha256": "642adffaa14e9ab4dbfc5440ce030d787141797b74be343cd394c4f912df8d1d",
+  "fixture_tests_sha256": "5f185e6404935cd0f0f15c60dc9a86bb6e7ce19430d10bac316fe3a370e83572",
+  "assumptions": {
+    "storage_hours": 24,
+    "month_hours": 720,
+    "s3_storage_unit_bytes": 1000000000,
+    "notes": [
+      "Storage uses decimal GB, conservatively larger than binary GB.",
+      "Normal scenario bills all 100 calls for 10 seconds, including cold-start allowance.",
+      "60-second sensitivity is a billed-duration allowance, not the 30-second handler timeout.",
+      "Every request is assumed cold for S3 GET estimates; two attempts plus ten control GETs.",
+      "Twenty charged S3 write/list operations include setup and cleanup allowance.",
+      "Logs assume 0.01 GB for 100 calls; sensitivity assumes 0.1 GB for 1000 calls.",
+      "An extra $0.01 covers small response transfer and miscellaneous usage.",
+      "Standard AWS CloudFormation resources have no separate orchestration fee."
+    ],
+    "exclusions": [
+      "Taxes",
+      "Other account resources or existing charges",
+      "Out-of-band manual invocations and changed resource limits",
+      "Optional SageMaker work",
+      "Changed public prices"
+    ]
+  }
+}

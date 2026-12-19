@@ -51,6 +51,6 @@ A one-off SageMaker CPU job is optional if a pre-priced input size, instance/run
 
 ## Implementation sequence
 
-Original audit and v1–v4 modeling scripts/reports remain unchanged to preserve hashes. The package in src/retail_recommender/ implements data isolation, behavioral retrieval, causal features, learned ranking, ablations and the separate completed final gate/evaluator. Local packaging, callable inference, resource benchmarks and strict Linux parity are complete for portable-serving-v3. Cloud runtime checks and deployment/teardown under [infra/aws](../infra/aws/README.md) remain separate work. Production latency and cloud cost have not yet been measured or authorized here.
+Original audit and v1–v4 modeling scripts/reports remain unchanged to preserve hashes. The package in src/retail_recommender/ implements data isolation, behavioral retrieval, causal features, learned ranking, ablations and the separate completed final gate/evaluator. Local packaging, callable inference, resource benchmarks and strict Linux parity are complete for portable-serving-v3. [S3/Lambda preparation](aws-demo-plan.md) now includes the ZIP, two-phase CloudFormation deployment, scoped teardown and cost quote. The ZIP passes 1,000 development replays locally in the Lambda runtime image. Actual cloud deployment, latency, charges and deletion evidence remain pending.
 
 The exact phases, completion criteria and status are in the [project plan](project-plan.md) and [milestone checklist](implementation-roadmap.md).

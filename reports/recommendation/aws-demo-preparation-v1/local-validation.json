@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "queries": 1000,
+  "single_stubbed_s3_download": true,
+  "exact_canonical_response_sha256": "cecaf465b80789db509a1e65d97a6c3f2f965659306ebc0d6cbb2108afeb8484",
+  "model_manifest_sha256": "0b978b3fe3d366ebdbe5350966a0422eda9fa5ffb93dd71035be3537c8a977df",
+  "cold_first_response_seconds": 2.988311459999977,
+  "warm_request_ms_p50": 2.7053340000406934,
+  "warm_request_ms_p95": 3.7759999999593674,
+  "peak_rss_mib": 508.3359375,
+  "packages": {
+    "boto3": "1.45.5",
+    "botocore": "1.45.5",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "pandas": "2.2.3",
+    "lightgbm": "4.7.0"
+  },
+  "expiry_and_invalid_request_checks_passed": true,
+  "all_network_blocked": true,
+  "actual_aws_api_calls": 0,
+  "cloud_deployed": false,
+  "final_accessed": false,
+  "aws_spend_usd": 0,
+  "release_sha256": "4c4436cdabfd4436ab1bbb298ef4d5e1b7d79a4199947f0fea9aa612a8af2cbe",
+  "test_runner_sha256": "d6f1f9f9380663156149bef70e329e1f938ee4cd6907bf4337ef4cf16136a58f",
+  "worker_sha256": "38688afee90e2585af05e003f099f88111701936e6c99d410b20239e1bd50da8",
+  "handler_sha256": "0790df053eb46655264b10ef9729092251941e79a855affb3fa55a9270586221",
+  "runtime_zip_sha256": "5fa57472f905b0455637c0190b5ef9058b9974905fbd8cc3c4cbf2c213e6ced0"
+}

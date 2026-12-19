@@ -1,0 +1,9 @@
+# Local ZIP builder only; this image is never deployed or pushed.
+FROM public.ecr.aws/lambda/python:3.12-arm64@sha256:eb186e5747b0f56be7c1d39f2bc394221fc82c3084cc7821ae3ae5e1bef942c7
+RUN dnf install -y libgomp libstdc++ && dnf clean all
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONDONTWRITEBYTECODE=1
+COPY requirements.lock /build/requirements.lock
+RUN python -m pip install --only-binary=:all: --require-hashes \
+    --target /opt/python -r /build/requirements.lock
+COPY pack_runtime.py /build/pack_runtime.py
+ENTRYPOINT ["python", "/build/pack_runtime.py"]
