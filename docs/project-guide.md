@@ -16,9 +16,11 @@ We are building a retail recommendation system. If a shopper has viewed products
 
 We verified 33 million clicks across 9.25 million sessions. A simple transition method put the next item in its top ten on 55.58% of pilot examples and among 100 candidates on 75.62%. This provides real behavior and a strong reference to beat.
 
-A learned reranker, final evaluation and AWS deployment have not been completed. The pilot establishes feasibility; it does not establish a reranking gain.
+The pilot establishes feasibility. The later experiments below measure retrieval freshness and learned ordering separately. Final evaluation and AWS deployment remain pending.
 
-The subsequent [time-correct daily refresh test](retrieval-refresh-findings.md) now finds the next item among 200 candidates on roughly 88% of the same development examples, up from about 55–57% with stale history. Refreshing the behavioral relationships helps much more than updating popularity alone. This gives a future ranker better candidates, but does not establish that supervised reranking will improve their order.
+The subsequent [time-correct daily refresh test](retrieval-refresh-findings.md) finds the next item among 200 candidates on roughly 88% of the same development examples, up from about 55–57% with stale history. Refreshing the behavioral relationships helps much more than updating popularity alone.
+
+The [learned-reranking experiment](learned-reranking-findings.md) then sorts exactly those same candidates. On the later development week, the actual next product appears in the top ten for **65.33% versus 63.69%** of queries when visits receive equal weight. The improvement is **1.63 percentage points**, with better placement near the top and more hits on different products. This is useful but modest: it falls short of our two-point strong-result target. The reserved final week is still untouched.
 
 ## What success looks like
 

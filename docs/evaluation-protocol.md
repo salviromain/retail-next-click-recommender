@@ -1,8 +1,8 @@
 # Recommendation evaluation protocol
 
-The fixed machine-readable choices are in [recommendation-project.json](../config/recommendation-project.json). This protocol precedes learned reranker training. The feasibility pilot is already development evidence; its original frozen settings remain in [yoochoose-audit.json](../config/yoochoose-audit.json).
+The original machine-readable choices are in [recommendation-project.json](../config/recommendation-project.json), preserved as the v1 control. The current supervised experiment is separately declared in [learned-reranking.json](../config/learned-reranking.json). The feasibility pilot is already development evidence; its original frozen settings remain in [yoochoose-audit.json](../config/yoochoose-audit.json).
 
-The static-retrieval design below remains the v1 control. The separately declared [daily refresh protocol](retrieval-refresh-protocol.md) tests causal updates on the same development rows and [improves coverage](retrieval-refresh-findings.md). It does not open the final period or silently change v1. A future supervised-ranking protocol must declare its refreshed training features and final update/freeze policy before running those stages.
+The static-retrieval design below remains the v1 control. The separately declared [daily refresh protocol](retrieval-refresh-protocol.md) tests causal updates on the same development rows and [improves coverage](retrieval-refresh-findings.md). The [v3 supervised protocol](learned-reranking-protocol.md) regenerates all training features with the matching historical availability rule. Neither experiment opens the final period or changes v1. A final update/refit/freeze policy must still be declared before final access.
 
 ## Dates and what can be fitted
 
@@ -11,12 +11,12 @@ Use UTC timestamps and exclusive interval ends. Keep each session fully containe
 | Stage | Start | End, exclusive | Permitted use |
 | --- | --- | --- | --- |
 | Retrieval fit | July 19, 2014 | September 1 | Fit generators and static item statistics |
-| Ranker training | September 1 | September 10 | Fit reranker/preprocessing on candidates from frozen generators |
+| Ranker training | September 1 | September 10 | Fit reranker/preprocessing; v1 frozen retrieval, v3 daily historical snapshots |
 | Validation | September 10 | September 17 | Choose models, pool rules and declared configurations |
 | Development stress | September 17 | September 24 | Previously scored pilot; diagnosis and development only |
 | Final test | September 24 | October 1 | Unscored; access after final selection/artifacts are committed |
 
-All generators/static statistics remain frozen at the end of retrieval fitting, including during ranker refit. This makes ranking examples out of time relative to retrieval and avoids in-sample retrieval scores that already know their labels. Once choices are fixed, refit ranker weights/transforms using September 1–23, then evaluate the selected models on the reserved interval. Do not refresh retrieval with final clicks.
+In the preserved v1 control, all generators/static statistics stay frozen before September 1. In v3, each query uses the snapshot fitted only on sessions completed strictly before midnight UTC on its visit's start date, fixed for the whole visit. Earlier completed development visits may enter later snapshots, while ranker weights/transforms are fitted only on September 1–9. This avoids in-sample retrieval scores that know the evaluated visit's labels. The current commands have no final reader. Any later final-period refresh/refit policy needs a new committed freeze before final access.
 
 The dataset ends September 30 around 03:00 UTC. The reservation is seven calendar dates, not seven complete observed days. Report each date, the partial date separately, and a complete-day sensitivity with the same frozen predictions. Do not choose models based on whichever final slice looks best.
 
@@ -30,7 +30,7 @@ The stricter timestamp policy differs from the original audit. Recompute all met
 
 ## Candidate generation and training labels
 
-Freeze deterministic generators, source scores and candidate-fusion order before ranker fitting. Use up to 200 unique candidates per query, and report recall@100/200. Candidate selection cannot use label membership. An unclicked candidate is an unobserved next-click outcome, not a verified dislike.
+Freeze deterministic generator algorithms, the snapshot rule, source-feature definitions and candidate-fusion policy before ranker fitting. Source scores for a query come from its permitted historical snapshot. Use up to 200 unique candidates per query, and report recall@100/200. Candidate selection cannot use label membership. An unclicked candidate is an unobserved next-click outcome, not a verified dislike.
 
 Use one ranking group per prefix. The observed next item receives relevance 1 when present; other candidates receive 0 for this prediction target. All-zero retrieval-miss groups can be omitted from ranker optimization, but stay in every end-to-end evaluation denominator. Report how many groups were omitted. Query IDs, labels, dates, row ordering and group sizes must be saved locally and validated.
 

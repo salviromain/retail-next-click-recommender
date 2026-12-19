@@ -1,0 +1,20 @@
+{
+  "python": "3.12.16",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "packages": {
+    "duckdb": "2.0.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "lightgbm": "4.7.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "cpu_threads_per_fit": 2,
+  "seed": 2718,
+  "fit_launch_commit": "b0699cce721d842d55cd56a00821265ff4ca3221",
+  "model_code_sha256": "6188fbb90d1261c778b673f02ce1359bf4f4fa6a9a329beac5922e962ec9ecd6",
+  "final_accessed": false,
+  "aws_spend_usd": 0.0
+}

@@ -1,0 +1,13 @@
+{
+  "selected_at_utc": "2026-12-18T17:45:46.968636+00:00",
+  "selected_learner": "lambdarank_leaves15_trees200",
+  "selected_reference": "fusion",
+  "selected_artifact_sha256": "c0eced95f926898a0a250906ad47c03a4371cdde4f8d3aaa1e764261746e1bcc",
+  "validation_sha256": "eb826ad52d93e8c0929d045b5771e9bcde7a1a2d23fda4000a890ea9ca750765",
+  "models_manifest_sha256": "dadc72fdc7efbc9bc96ee4401a1266fea627d0298af67ef6487fe416e410c342",
+  "config_sha256": "3f3d8676d73f33355e8bb8e45ef68143f8d1098ca25b38dfcd6de4af8b39480b",
+  "model_code_sha256": "6188fbb90d1261c778b673f02ce1359bf4f4fa6a9a329beac5922e962ec9ecd6",
+  "stress_scores_opened": false,
+  "final_accessed": false,
+  "aws_spend_usd": 0.0
+}

@@ -1,6 +1,6 @@
 # Step-by-step project plan
 
-Build top-ten next-click recommendations, test learned reranking, and deliver a small AWS inference demonstration within $15 total additional spending. Fixed choices live in [recommendation-project.json](../config/recommendation-project.json). Dates are UTC and interval ends are exclusive.
+Build top-ten next-click recommendations, test learned reranking, and deliver a small AWS inference demonstration within $15 total additional spending. The original choices remain in the hash-frozen [v1 configuration](../config/recommendation-project.json); the current learner run is declared in [learned-reranking.json](../config/learned-reranking.json). Dates are UTC and interval ends are exclusive.
 
 ## 1. Verify data and starting references — complete
 
@@ -16,25 +16,27 @@ Create one example per eligible prefix: past clicks are inputs and the immediate
 
 Save split assignments, source/config hashes, counts and exclusions in a new local run directory. Acceptance: no session intersections, strictly later labels, no target/final-length feature, and no final reader reachable from development commands. Start with a seeded sample of complete training sessions capped at 50,000 prefixes and ten million candidate rows; expand only when measured memory/runtime permit.
 
-## 3. Establish stronger retrieval baselines — complete, coverage limitation identified
+## 3. Establish stronger retrieval baselines — complete, daily refresh improves coverage
 
-Eight explainable references are fitted/evaluated, and a real candidate-feature export is ready. Fixed fusion wins the current sampled development comparison. Its recall@200 remains below the stretch target; inspect a separately declared rolling catalog/retrieval refresh before extensive ranker tuning. The original frozen run remains unchanged.
+Eight explainable references are fitted/evaluated, and a real candidate-feature export is ready. Fixed fusion wins the frozen-v1 sampled development comparison. Its recall@200 falls below the original stretch target, motivating the separately declared rolling catalog/retrieval refresh. The original frozen run remains unchanged.
 
-Follow-up complete: [daily time-correct refresh](retrieval-refresh-findings.md) raises the same fusion's recall@200 to 87.56% / 87.91%, above the stretch target on these development samples. Keep the frozen run as a control. The next implementation step is to regenerate ranker-training features using the historical snapshot rule before fitting supervised ranking models.
+Follow-up complete: [daily time-correct refresh](retrieval-refresh-findings.md) raises the same fusion's recall@200 to 87.56% / 87.91%, above the stretch target on these development samples. Keep the frozen run as a control. The supervised experiment uses newly regenerated historical-snapshot features, preserving the original training queries.
 
 Fit candidate generators and static item features using July 19–August 31 only. Recompute popularity, last-item and transitions on the new cohort. Add session-cooccurrence neighbors. Combine transition, neighbor, observed-prefix and popularity candidates into a deterministic union capped at 200. Freeze fusion and truncation before training ranking models.
 
-Measure candidate recall at 100/200, unfamiliar and rare-item coverage, repeats, latency and artifact size. Acceptance: unique candidates, deterministic ties, cold targets retained, no label injection. If coverage is weak, improve retrieval on development data first. A validation recall@200 of at least 80% is a stretch target, not a measured result.
+Measure candidate recall at 100/200, unfamiliar and rare-item coverage, repeats, latency and artifact size. Acceptance: unique candidates, deterministic ties, cold targets retained, no label injection. The original validation recall@200 stretch target of 80% is exceeded by the daily refresh experiment; the frozen-v1 control remains below it.
 
-## 4. Train a local reranker
+## 4. Train a local reranker — initial six-model comparison complete
 
-Generate September 1–9 candidates with the earlier frozen generators. One prefix and its candidates is one ranking group. The next item is relevant only if actually retrieved. Record retrieval misses; omit all-zero groups from optimization while including them in end-to-end evaluation denominators.
+Generate September 1–9 candidates with daily historical snapshots, each fitted only on sessions completed strictly before midnight UTC on the visit's start date. Keep the snapshot fixed for the whole visit. Reuse the verified daily snapshots for validation/stress. One prefix and its candidates is one ranking group. The next item is relevant only if actually retrieved. Record retrieval misses; omit all-zero groups from optimization while including them in end-to-end evaluation denominators.
 
-Fit a regularized pointwise logistic reference, then a small CPU LightGBM LambdaRank model. Limit the first experiment to six declared configurations total, two CPU threads and a fixed seed. Candidate features include frozen source scores/ranks, pre-September support, similarity to earlier prefix items, repeat/last-item flags, prefix recency and elapsed visit time. Fit preprocessing on training only. Weight sessions so long visits do not dominate.
+Fit a regularized pointwise logistic reference, then a small CPU LightGBM LambdaRank model. Limit the first experiment to six declared configurations total, two CPU threads and a fixed seed. Candidate features include historical source scores/ranks and support, similarity to earlier prefix items, repeat/last-item flags, prefix recency and elapsed visit time. Fit preprocessing on training only. Weight sessions so long visits do not dominate.
 
-Deliverables: training manifest, feature definitions, fitted local artifacts and validation table. Acceptance: correct group boundaries, no future feature access, no forced positives, recorded memory/runtime. Commit the exact six configurations and feature list before fitting. LightGBM remains a planned dependency; this restructuring does not install it or train models.
+Deliverables: training manifest, feature definitions, fitted local artifacts and validation table. Acceptance: correct group boundaries, no future feature access, no forced positives, recorded runtime and bounded local memory. The exact six configurations and feature list were committed before fitting in [the v3 protocol](learned-reranking-protocol.md). Ranking dependencies are pinned separately in requirements-ranking.txt. Feature-family removal ablations require a separately recorded follow-up rather than expanding this six-model run after inspection.
 
-## 5. Select and diagnose on development data
+## 5. Select and diagnose on development data — initial comparison complete
+
+[Measured evidence](learned-reranking-findings.md): validation selected the 15-leaf, 200-tree LambdaRank model; the committed unchanged artifact improves later development mean-session Hit@10 from 63.69% to 65.33%, with positive MRR/different-item changes. This +1.63-point gain is below the two-point strong-result target. Only the selected learner was scored on stress. Feature-family removal ablation and production latency measurement remain separate follow-ups.
 
 Select the strongest behavioral reference and learned model on September 10–16, primarily by mean-session Hit@10, then mean-session MRR@10, then simplicity. Compare learned ranking with the original ordering of exactly the same pool and with the strongest behavioral reference.
 
@@ -44,7 +46,7 @@ Acceptance: a scorecard distinguishes retrieval from ranking gains, includes mis
 
 ## 6. Freeze and evaluate the final period
 
-Fix model choices, features, candidates, limits, decision rules and evaluation code. Refit ranker weights on September 1–23; retain the same pre-September generators/static features. Fit transforms only on refit data. Commit source/config/code/artifact hashes before final scoring.
+Fix model choices, features, candidates, limits, decision rules and evaluation code. Declare whether ranker weights stay fixed or are refitted on September 1–23 before final access. If refitting, regenerate all features with historical daily snapshots and fit transforms only on refit data. Declare the final-period daily refresh schedule using only sessions completed before each visit's start-day cutoff; any use of earlier completed final-period visits must be explicit. Commit source/config/code/artifact hashes before final scoring. The current development experiment creates no final reader or final snapshots.
 
 Score the selected ranker, selected strongest reference and matched pool order once on September 24–30. September 30 ends near 03:00 UTC; report that partial day separately. Include session/click-weighted metrics, candidate recall, slices, paired intervals, daily checks and inference times. Retrieval misses remain failures.
 

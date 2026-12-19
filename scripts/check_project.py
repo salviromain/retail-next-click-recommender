@@ -113,6 +113,40 @@ def main():
                 assert sha(ROOT / relative) == digest
             for split, digest in checked['result_sha256'].items():
                 assert sha(report / (split + '.json')) == digest
+    ranking_path = ROOT / 'config/learned-reranking.json'
+    if ranking_path.exists():
+        ranking = json.loads(ranking_path.read_text())
+        report = ROOT / 'reports/recommendation' / ranking['run_id']
+        if (report / 'verification.json').exists():
+            fitted = json.loads((report / 'models.json').read_text())
+            selected = json.loads((report / 'selection.json').read_text())
+            checked = json.loads((report / 'verification.json').read_text())
+            assert fitted['config_sha256'] == selected['config_sha256'] == sha(ranking_path)
+            assert fitted['model_code_sha256'] == selected['model_code_sha256'] == sha(ROOT / 'src/retail_recommender/reranking_models.py')
+            assert checked['models_manifest_sha256'] == selected['models_manifest_sha256'] == sha(report / 'models.json')
+            assert checked['selection_sha256'] == sha(report / 'selection.json')
+            assert checked['validation_sha256'] == selected['validation_sha256'] == sha(report / 'validation.json')
+            assert checked['stress_sha256'] == sha(report / 'development_stress.json')
+            assert checked['verifier_code_sha256'] == sha(ROOT / 'scripts/verify_learned_reranking.py')
+            assert checked['feature_importance_sha256'] == sha(report / 'feature-importance.csv')
+            assert len(fitted['models']) == len(ranking['models']) == 6
+            assert selected['selected_learner'] in [r['spec']['name'] for r in fitted['models']]
+            assert not checked['final_accessed'] and checked['final_event_rows'] == checked['final_target_rows'] == 0
+            assert checked['independent_sql_metrics_recomputed'] and checked['additive_explanation_verified']
+            assert not selected['stress_scores_opened']
+            stress = json.loads((report / 'development_stress.json').read_text())
+            assert stress['selection_sha256'] == sha(report / 'selection.json')
+            assert not stress['refitted_after_validation'] and stress['coverage_unchanged']
+            for split in ('ranker_train', 'validation', 'development_stress'):
+                feature = json.loads((report / (split + '-features.json')).read_text())
+                verified = json.loads((report / (split + '-features-verified.json')).read_text())
+                assert feature['config_sha256'] == sha(ranking_path)
+                assert feature['data_code_sha256'] == sha(ROOT / 'src/retail_recommender/reranking_data.py')
+                assert verified['feature_manifest_sha256'] == sha(report / (split + '-features.json'))
+                assert verified['candidate_rows_verified'] == feature['queries'] * 200
+                assert verified['no_positive_injection'] and not verified['final_accessed']
+            for relative, digest in fitted['reference_report_hashes'].items():
+                assert sha(ROOT / relative) == digest
     count = local_links(ROOT)
     print(f'Protocol, original audit hashes, reserved-test status and {count} documentation files checked. No raw data, network or AWS access.')
 
