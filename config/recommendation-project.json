@@ -1,0 +1,81 @@
+{
+  "project": "retail-next-click-recommender",
+  "version": "1.0",
+  "status": "plan_frozen_before_learned_reranker_training",
+  "objective": "Given the observed shopping-session prefix, retrieve up to 200 candidates and rank the ten most likely next-click items.",
+  "data": {
+    "source": "YOOCHOOSE training clicks; Zenodo 7412233 mirror",
+    "sha256": "0b7fe252a8fb9327d7063a43f0e993bcdaf130a81c52a188ccd19e99f9c9d839",
+    "audit": "reports/yoochoose/audit.json",
+    "historical_pilot_is_development_evidence": true
+  },
+  "splits": {
+    "retrieval_fit": {"start": "2014-07-19", "end_exclusive": "2014-09-01"},
+    "ranker_train": {"start": "2014-09-01", "end_exclusive": "2014-09-10"},
+    "validation": {"start": "2014-09-10", "end_exclusive": "2014-09-17"},
+    "development_stress": {"start": "2014-09-17", "end_exclusive": "2014-09-24", "previously_scored": true},
+    "final_test": {"start": "2014-09-24", "end_exclusive": "2014-10-01", "scored": false, "partial_last_day": true}
+  },
+  "eligibility": {
+    "session_boundary": "Include only sessions whose observed start and end are fully contained in the assigned interval.",
+    "duplicates": "Drop exact session/timestamp/item/category duplicates.",
+    "time_ties": "For the new model comparison, exclude an adjacent pair if either endpoint belongs to a multi-event timestamp block in that session. Do not bridge over excluded events.",
+    "repeats": "Keep same-item clicks with distinct unambiguous timestamps and report different-item performance separately.",
+    "cold_items": "Retain unseen targets in evaluation denominators. Prefix items observed at inference may be candidates even when unseen in retrieval fitting.",
+    "future_filters": "No future frequency, final session length or target identity in input features, filtering or candidate injection. Observed split containment and timestamp ambiguity checks are offline eligibility diagnostics, not features."
+  },
+  "retrieval": {
+    "candidate_limit": 200,
+    "generators": ["first_order_transition", "session_cooccurrence_neighbors", "observed_prefix_items", "training_popularity"],
+    "fit_policy": "Fit once on retrieval_fit only; freeze all generators and static item features throughout ranker_train, validation, development_stress and final_test.",
+    "pool_policy": "Deduplicate by item ID; fix deterministic fusion and truncation before ranker training. Save source scores and ranks. Never add an item because it is the label.",
+    "coverage_checkpoints": [100, 200]
+  },
+  "baselines": [
+    "training_click_popularity",
+    "last_item_then_popularity",
+    "first_order_transition_then_popularity",
+    "session_cooccurrence_neighbors",
+    "fixed_candidate_fusion_order"
+  ],
+  "rerankers": {
+    "planned": ["pointwise_logistic_reference", "lightgbm_lambdarank"],
+    "trained": false,
+    "maximum_initial_configurations": 6,
+    "initial_query_sample_limit": 50000,
+    "maximum_initial_candidate_rows": 10000000,
+    "query_group": "One session prefix and its retrieved candidates; use one next-item label.",
+    "training_misses": "Record retrieval misses; omit all-zero relevance groups from ranker optimization, but include every eligible query in end-to-end evaluation.",
+    "weights": "Weight each training query by inverse eligible-prefix count of its session, and distribute that query weight across its candidate rows for pointwise fitting.",
+    "sampling": "Use a fixed seeded sample of training sessions with all eligible prefixes; do not sample prefixes using next-item identity or future popularity. If limits are exceeded, reduce session count before fitting and record the sampling manifest.",
+    "selection": "Choose the learned model and strongest non-text behavioral reference on validation by mean-session Hit@10, then mean-session MRR@10, then simpler model.",
+    "refit": "After choices are fixed, refit ranker weights only on ranker_train plus validation plus development_stress; keep retrieval generators/static features unchanged. Save hashes before final scoring."
+  },
+  "evaluation": {
+    "primary": "mean_session_hit_at_10",
+    "secondary": ["mean_session_mrr_at_10", "click_weighted_hit_at_10", "click_weighted_mrr_at_10", "ndcg_at_10", "candidate_recall_at_100", "candidate_recall_at_200", "catalog_coverage", "latency_p50_p95"],
+    "comparisons": ["reranked_pool_vs_same_pool_fusion_order", "selected_reranker_vs_validation_selected_strongest_behavioral_reference"],
+    "slices": ["different_next_item", "repeated_next_item", "unseen_target", "prefix_length", "item_training_frequency", "day"],
+    "final_policy": "Score only frozen selected models once. Report all eligible queries, including retrieval misses. Reproduction must use identical source/config/artifact hashes. No post-test selection.",
+    "uncertainty": "Paired session bootstrap with 2000 replicates and daily stability checks; disclose shared-item and temporal dependence.",
+    "strong_result_target": {
+      "absolute_mean_session_hit10_gain": 0.02,
+      "minimum_mrr_relative_change": -0.01,
+      "minimum_different_item_hit10_change": -0.02,
+      "positive_descriptive_paired_interval": true,
+      "note": "Aspirational success criteria, not achieved results. Apply against both matched-pool ordering and the selected strongest baseline; do not promise a gain."
+    }
+  },
+  "aws": {
+    "role": "Core final demonstration after local modeling: versioned artifact in private S3, authenticated Lambda inference and bounded CloudWatch logs, teardown included.",
+    "additional_total_budget_usd": 15,
+    "core_demo_allocation_usd": 5,
+    "optional_one_off_sagemaker_allocation_usd": 5,
+    "unallocated_reserve_usd": 5,
+    "spent_usd": 0,
+    "deployment_status": "not_started",
+    "automatic_cloud_deployment": false,
+    "standing_model_endpoint": false,
+    "pricing_rule": "These are spending envelopes, not quotes. Confirm region-specific rates, artifact size and bounded usage before any deployment; assume no free-tier credits."
+  }
+}

@@ -1,5 +1,7 @@
 # Data feasibility, checked December 16, 2026
 
+**December 17 update:** the [local prediction screen](recall-signal-findings.md) finds advance complaint information but weak/uncertain incremental value for first-component recalls. A separate [exploratory next-campaign follow-up](next-campaign-findings.md) has more promising point estimates, still with substantial uncertainty and limited campaign coverage. Continue local text/target validation before AWS construction. The access/schema findings below remain the original download audit.
+
 **Recommendation: proceed with an NHTSA vehicle pilot.** The data is accessible and contains the essential inputs. Complete the label audit before paying for extraction or building AWS infrastructure. CPSC is a possible second project, with a separate matching problem.
 
 ## What was actually verified

@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Offline project/evidence checks; never load raw events or score the final test."""
+import datetime as dt
+import hashlib
+import json
+from pathlib import Path
+import re
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[1]
+STAGES = ('retrieval_fit', 'ranker_train', 'validation', 'development_stress', 'final_test')
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def validate_protocol(config):
+    blocks = config['splits']
+    previous_end = None
+    for stage in STAGES:
+        lower = dt.date.fromisoformat(blocks[stage]['start'])
+        upper = dt.date.fromisoformat(blocks[stage]['end_exclusive'])
+        if lower >= upper or (previous_end and lower != previous_end):
+            raise ValueError(f'Overlapping, gapped or empty temporal block: {stage}')
+        previous_end = upper
+    if blocks['final_test']['start'] != '2014-09-24' or blocks['final_test']['end_exclusive'] != '2014-10-01':
+        raise ValueError('The reserved final period changed')
+    if blocks['final_test']['scored'] or not blocks['development_stress']['previously_scored']:
+        raise ValueError('Final and inspected development status must be explicit')
+    if config['retrieval']['candidate_limit'] < max(config['retrieval']['coverage_checkpoints']):
+        raise ValueError('Candidate coverage checkpoint exceeds retrieval limit')
+    aws = config['aws']
+    if sum(aws[k] for k in ('core_demo_allocation_usd', 'optional_one_off_sagemaker_allocation_usd', 'unallocated_reserve_usd')) > aws['additional_total_budget_usd']:
+        raise ValueError('Allocations exceed total allowance')
+    if aws['additional_total_budget_usd'] != 15 or aws['automatic_cloud_deployment'] or aws['standing_model_endpoint']:
+        raise ValueError('Project budget/deployment constraints changed')
+
+
+def local_links(root):
+    errors = []
+    files = [root / 'README.md'] + sorted((root / 'docs').glob('*.md')) + [root / 'infra/aws/README.md']
+    for path in files:
+        # Code fences contain paths/examples, not rendered links.
+        body = re.sub(r'```.*?```', '', path.read_text(), flags=re.S)
+        for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)', body):
+            if target.startswith(('https://', 'http://', 'mailto:', '#')):
+                continue
+            destination = unquote(target.split('#', 1)[0]).strip('<>')
+            if destination and not (path.parent / destination).resolve().exists():
+                errors.append(f'{path.relative_to(root)} -> {target}')
+    if errors:
+        raise ValueError('Broken local links: ' + '; '.join(errors))
+    return len(files)
+
+
+def main():
+    config = json.loads((ROOT / 'config/recommendation-project.json').read_text())
+    validate_protocol(config)
+    audit = json.loads((ROOT / 'reports/yoochoose/audit.json').read_text())
+    verification = json.loads((ROOT / 'reports/yoochoose/verification.json').read_text())
+    assert config['data']['sha256'] == audit['source']['sha256']
+    assert audit['config_sha256'] == sha(ROOT / 'config/yoochoose-audit.json')
+    assert audit['script_sha256'] == sha(ROOT / 'scripts/audit_yoochoose.py')
+    assert verification['audit_sha256'] == sha(ROOT / 'reports/yoochoose/audit.json')
+    assert not audit['reserved_final_week_scored']
+    assert not verification['reserved_final_week_scored']
+    assert not any(verification['session_overlap_counts'].values())
+    count = local_links(ROOT)
+    print(f'Protocol, original audit hashes, reserved-test status and {count} documentation files checked. No raw data, network or AWS access.')
+
+
+if __name__ == '__main__':
+    main()

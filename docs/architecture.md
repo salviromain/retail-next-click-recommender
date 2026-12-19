@@ -1,0 +1,46 @@
+# Architecture and delivery boundaries
+
+## Data and modeling
+
+```mermaid
+flowchart LR
+    A[YOOCHOOSE archive and hash] --> B[Local session and timestamp checks]
+    B --> C[Earlier-session candidate generators]
+    C --> D[Out-of-time candidate and feature tables]
+    D --> E[Local reranker training and validation]
+    E --> F[Frozen artifacts and final evaluation]
+    F --> G[Versioned model package]
+    G --> H[Private S3]
+    H --> I[Authenticated Lambda inference]
+    I --> J[Ranked item IDs and model version]
+```
+
+The audit/download/verification steps are implemented. The modeling pipeline, inference interface and AWS deployment are planned. There is no existing ranker, model API or deployed endpoint to try yet.
+
+Keep source bytes and individual events locally. Use compact, versioned outputs: generator tables, item-index mapping, static features, selected ranker/preprocessing, candidate policy and manifest. Each run gets separate ignored data/processed/recommendation/runs/<run-id>/ artifacts and aggregate reports/recommendation/<run-id>/ evidence. No credentials or individual shopping sequences go into Git.
+
+Freeze generators before generating ranker-training examples. Reuse the same candidate construction and feature code in offline evaluation and inference. A model package must state its training cutoffs and data/config/code hashes. Its output scores express ranking preference, not calibrated click probabilities.
+
+## Inference contract — to implement
+
+Input: a bounded ordered list of observed item IDs, optionally per-click timestamps. Validate item-ID types, maximum prefix length and chronological order. If timestamps are absent, disable time-dependent features consistently in training and serving or use the recorded ordering-only model; do not fabricate timing inputs.
+
+Output: up to ten unique item IDs, rank, score, deterministic source signals, model version and elapsed inference time. Unknown products use explicit fallback. Explain signals such as prior transition support or observed-prefix membership; do not invent product identities or reasons grounded in missing content.
+
+Measure artifact size, resident memory, warm p50/p95, cold initialization and parity with offline scoring before selecting a cloud memory/package configuration.
+
+## AWS demonstration
+
+AWS is an intended final deliverable, after local validation. The core is private S3 storage of a compact artifact/manifest plus authenticated Lambda inference. Use IAM-authenticated SDK invocation initially, so a public gateway and unattended public traffic are unnecessary. Add an HTTP interface only if separately priced and useful.
+
+Cache the artifact after cold initialization. Pin the model version per deployment; verify the downloaded artifact hash. Restrict the execution role to reading the model prefix and writing its bounded log group. Record request status/timing/model version while avoiding raw sessions in logs. A short replay demonstration compares cloud output with local output.
+
+Deploy only for the agreed bounded demo, record evidence and tear down function, roles created for this demo, logs and uploaded project artifacts. Verify deletion and record charges. Keep a local demo and recording for recruiter access.
+
+A one-off SageMaker CPU job is optional if a pre-priced input size, instance/runtime and storage budget fit its $5 envelope. Use a maximum runtime and clean up job-associated storage; do not host a standing SageMaker endpoint. If it does not fit, document local training accurately while still delivering S3/Lambda serving.
+
+## Implementation sequence
+
+Current scripts remain at their original paths to preserve audit hashes. Next add the modeling code in a Python package only when implementing dataset preparation and retrieval. Then add ranking, model packaging and an inference adapter. Finally implement deployment/teardown under [infra/aws](../infra/aws/README.md). Avoid empty placeholder APIs that look functional.
+
+The exact phases, completion criteria and status are in the [project plan](project-plan.md) and [milestone checklist](implementation-roadmap.md).

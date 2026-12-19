@@ -10,3 +10,5 @@ __pycache__/
 *.key
 .venv/
 docs/rendered/
+data/processed/
+.mplconfig/

@@ -1,0 +1,42 @@
+{
+  "study_version": "1.0",
+  "purpose": "Exploratory no-cloud signal feasibility; not the final portfolio benchmark",
+  "vehicle_models": {
+    "FORD": ["ESCAPE", "EXPLORER", "FOCUS", "FUSION", "F-150"],
+    "CHEVROLET": ["EQUINOX", "MALIBU", "CRUZE", "SILVERADO 1500"],
+    "TOYOTA": ["CAMRY", "COROLLA", "RAV4", "HIGHLANDER", "PRIUS"],
+    "HONDA": ["ACCORD", "CIVIC", "CR-V", "PILOT", "ODYSSEY"],
+    "NISSAN": ["ALTIMA", "SENTRA", "ROGUE", "PATHFINDER"],
+    "HYUNDAI": ["SONATA", "ELANTRA", "SANTA FE"],
+    "KIA": ["OPTIMA", "SORENTO", "SOUL", "SPORTAGE"],
+    "JEEP": ["CHEROKEE", "GRAND CHEROKEE", "WRANGLER"],
+    "SUBARU": ["OUTBACK", "FORESTER", "IMPREZA"]
+  },
+  "components": ["AIR BAGS", "ELECTRICAL SYSTEM", "STEERING", "POWER TRAIN", "SUSPENSION", "SEAT BELTS", "STRUCTURE", "EXTERIOR LIGHTING"],
+  "component_rule": "Exact uppercase text before the first colon; no semantic or fuzzy mapping",
+  "minimum_model_year": 2000,
+  "maximum_model_year": 2024,
+  "maximum_vehicle_age_years": 15,
+  "horizon_days": 365,
+  "lookback_days": 365,
+  "train_years": [2016, 2017, 2018],
+  "validation_years": [2020],
+  "test_years": [2022, 2023],
+  "outcome_cutoff": "2024-12-31",
+  "alerts_per_month": 20,
+  "seed": 2718,
+  "scenarios": [
+    {"name": "received_added_proxy", "exclude_recall_mentions": false, "availability_lag_days": 0},
+    {"name": "exclude_recall_mentions", "exclude_recall_mentions": true, "availability_lag_days": 0},
+    {"name": "exclude_mentions_and_lag90", "exclude_recall_mentions": true, "availability_lag_days": 90}
+  ],
+  "models": ["complaint_count", "complaint_growth", "demographics_logistic", "structured_logistic", "structured_boosting"],
+  "selection_rule": "Select structured logistic versus boosting by validation average precision in the primary scenario; keep the selected model family fixed for sensitivity scenarios.",
+  "cautions": [
+    "Vehicle roster chosen by familiar model names, not future recall membership; exact matching can miss aliases.",
+    "Only eight stable-name broad systems are tested; engines, brakes and fuel systems require a separate crosswalk study.",
+    "Current snapshots can contain historical revisions and expanded recall scope.",
+    "This study opens the originally proposed test years; reserve a different final holdout for later development.",
+    "No claim of complaint causation or actual vehicle failure probabilities."
+  ]
+}

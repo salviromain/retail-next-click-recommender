@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "purpose": "Locked local TF-IDF comparison on a previously unscored 2025 holdout",
+  "scope_from": "config/feasibility.json",
+  "target": "Next newly reported vehicle/component campaign within 365 days",
+  "snapshot_as_of": "2026-12-16",
+  "outcome_delay_buffer_days": 90,
+  "train_start": "2016-01-31",
+  "train_end": "2021-09-30",
+  "validation_start": "2023-01-31",
+  "validation_end": "2023-09-30",
+  "refit_start": "2016-01-31",
+  "refit_end": "2023-09-30",
+  "holdout_start": "2025-01-31",
+  "holdout_end": "2025-08-31",
+  "scenario": {"name": "no_recall_mentions_lag90", "exclude_recall_mentions": true, "availability_lag_days": 90},
+  "text": {
+    "method": "TF-IDF word unigrams/bigrams; L2-normalized sum of unique complaint vectors in the same trailing 365-day window as structured counts",
+    "max_features": 6000,
+    "min_df": 10,
+    "max_df": 0.95,
+    "ngram_range": [1, 2],
+    "sublinear_tf": true,
+    "regularization_C": [0.1, 1.0, 10.0],
+    "text_weights": [1.0, 3.0],
+    "masking": "Mask predefined make/model names, campaign codes, URLs, long identifiers and standalone numbers. Do not fit a tokenizer or vocabulary on holdout text."
+  },
+  "baselines": ["complaint_count", "complaint_growth", "structured_logistic_C0.1", "structured_logistic_C1", "structured_logistic_C10", "structured_boosting"],
+  "selection": "Within each model class choose maximum distinct campaigns caught at 20 group alerts/month on validation; break ties using average precision then alert precision. No 2025 scoring until selection and refit artifacts are frozen.",
+  "alerts_per_month": 20,
+  "seed": 2718,
+  "decision_rule": {
+    "promising_candidate": "At least 2 extra campaigns over the validation-selected best non-text baseline, at least 10% relative AP gain, and no more than 2 percentage points loss in alert precision.",
+    "stronger_evidence": "Promising candidate plus descriptive paired campaign-recall interval above zero, with adequate campaign support and explicit dependence caveats.",
+    "otherwise": "Mixed or negative evidence; do not substitute another text candidate after inspecting the holdout. No AWS spending based on a post-hoc winner."
+  },
+  "limitations": [
+    "Fresh performance period, not prospective historical snapshots; original records and recall scope can be revised.",
+    "Only 8 held-out forecast months and the same narrow vehicle/component roster.",
+    "Related campaigns and repeated vehicle families violate simple independence assumptions.",
+    "No LLM, pretrained embeddings, Bedrock calls, or other paid service."
+  ]
+}

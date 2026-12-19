@@ -1,0 +1,16 @@
+{
+  "purpose": "Local feasibility only; no project switch and no AWS",
+  "source_record": "https://zenodo.org/records/7412233",
+  "training_days": 60,
+  "pilot_days": 7,
+  "reserved_final_days": 7,
+  "split": "End is midnight UTC after the latest event day. Reserve the final 7 days unscored; pilot is the preceding 7 days; train is the preceding 60 days. Include only sessions fully contained in their split.",
+  "cleaning": "Sort by session, timestamp, original row index; drop exact session/timestamp/item/category duplicates; exclude immediate next-event pairs whose timestamps tie. Retain repeat-item clicks with increasing timestamps.",
+  "models": ["training_click_popularity", "last_item_then_popularity", "first_order_transition_then_popularity"],
+  "transition_training": "Count strictly time-increasing adjacent clicks within cleaned training sessions. Break count ties by numeric item ID. No pilot fitting or tuning.",
+  "metrics": ["Hit@10", "MRR@10", "Hit@20", "candidate_recall@100"],
+  "primary": "Mean per-session Hit@10 across pilot sessions with at least one strictly time-increasing adjacent pair",
+  "slices": ["all eligible pairs", "next item differs from current item", "next item unseen in training"],
+  "bootstrap": "2000 paired session-level replicates of macro Hit@10 difference between transitions and popularity; seed 2718",
+  "limitations": ["Logged clicks are not randomized exposure or causal uplift", "No user identity across sessions assumed", "Final week is audited structurally but never scored by pilot models", "No minimum-interaction filtering based on future data"]
+}
