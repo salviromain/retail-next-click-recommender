@@ -1,0 +1,85 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Bounded private retail inference demo. ZIP Lambda plus S3; no public endpoint or standing compute.",
+  "Parameters": {
+    "ArtifactBucketName": {"Type": "String", "AllowedPattern": "retail-click-demo-[a-z0-9-]+"},
+    "DeploymentId": {"Type": "String", "AllowedPattern": "[a-f0-9]{16}"},
+    "EnableRuntime": {"Type": "String", "Default": "false", "AllowedValues": ["false", "true"]},
+    "RuntimeKey": {"Type": "String", "Default": "not-ready"},
+    "ModelKey": {"Type": "String", "Default": "not-ready"},
+    "ModelArchiveSha256": {"Type": "String", "Default": "0000000000000000000000000000000000000000000000000000000000000000", "AllowedPattern": "[a-f0-9]{64}"},
+    "ModelManifestSha256": {"Type": "String", "Default": "0000000000000000000000000000000000000000000000000000000000000000", "AllowedPattern": "[a-f0-9]{64}"},
+    "ModelArchiveBytes": {"Type": "Number", "Default": 1, "MinValue": 1, "MaxValue": 104857600},
+    "ExpiresAt": {"Type": "String", "Default": "0", "AllowedPattern": "[0-9]+"}
+  },
+  "Conditions": {"CreateRuntime": {"Fn::Equals": [{"Ref": "EnableRuntime"}, "true"]}},
+  "Resources": {
+    "ArtifactBucket": {
+      "Type": "AWS::S3::Bucket",
+      "DeletionPolicy": "Delete",
+      "Properties": {
+        "BucketName": {"Ref": "ArtifactBucketName"},
+        "OwnershipControls": {"Rules": [{"ObjectOwnership": "BucketOwnerEnforced"}]},
+        "PublicAccessBlockConfiguration": {"BlockPublicAcls": true, "BlockPublicPolicy": true, "IgnorePublicAcls": true, "RestrictPublicBuckets": true},
+        "BucketEncryption": {"ServerSideEncryptionConfiguration": [{"ServerSideEncryptionByDefault": {"SSEAlgorithm": "AES256"}}]},
+        "LifecycleConfiguration": {"Rules": [{"Id": "ExpireDemoArtifacts", "Status": "Enabled", "ExpirationInDays": 1, "AbortIncompleteMultipartUpload": {"DaysAfterInitiation": 1}}]},
+        "Tags": [{"Key": "Project", "Value": "retail-next-click"}, {"Key": "DeploymentId", "Value": {"Ref": "DeploymentId"}}]
+      }
+    },
+    "BucketTlsPolicy": {
+      "Type": "AWS::S3::BucketPolicy",
+      "Properties": {
+        "Bucket": {"Ref": "ArtifactBucket"},
+        "PolicyDocument": {"Version": "2012-10-17", "Statement": [{"Effect": "Deny", "Principal": "*", "Action": "s3:*", "Resource": [{"Fn::GetAtt": ["ArtifactBucket", "Arn"]}, {"Fn::Sub": "${ArtifactBucket.Arn}/*"}], "Condition": {"Bool": {"aws:SecureTransport": "false"}}}]}
+      }
+    },
+    "DemoLogs": {
+      "Type": "AWS::Logs::LogGroup",
+      "Condition": "CreateRuntime",
+      "DeletionPolicy": "Delete",
+      "Properties": {"LogGroupName": {"Fn::Sub": "/aws/lambda/${AWS::StackName}"}, "RetentionInDays": 1,
+        "Tags": [{"Key": "Project", "Value": "retail-next-click"}, {"Key": "DeploymentId", "Value": {"Ref": "DeploymentId"}}]}
+    },
+    "ExecutionRole": {
+      "Type": "AWS::IAM::Role",
+      "Condition": "CreateRuntime",
+      "Properties": {
+        "AssumeRolePolicyDocument": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"Service": "lambda.amazonaws.com"}, "Action": "sts:AssumeRole"}]},
+        "Tags": [{"Key": "Project", "Value": "retail-next-click"}, {"Key": "DeploymentId", "Value": {"Ref": "DeploymentId"}}],
+        "Policies": [{"PolicyName": "ReadPinnedModelAndWriteOwnLogs", "PolicyDocument": {"Version": "2012-10-17", "Statement": [
+          {"Effect": "Allow", "Action": ["s3:GetObject"], "Resource": {"Fn::Sub": "${ArtifactBucket.Arn}/${ModelKey}"}},
+          {"Effect": "Allow", "Action": ["logs:CreateLogStream", "logs:PutLogEvents"], "Resource": {"Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/${AWS::StackName}:log-stream:*"}}
+        ]}}]
+      }
+    },
+    "Inference": {
+      "Type": "AWS::Lambda::Function",
+      "Condition": "CreateRuntime",
+      "DependsOn": ["DemoLogs"],
+      "Properties": {
+        "FunctionName": {"Ref": "AWS::StackName"},
+        "Description": "Private bounded next-click demo; explicit expiry and immutable model identity.",
+        "PackageType": "Zip", "Runtime": "python3.12", "Architectures": ["arm64"],
+        "Handler": "lambda_function.handler",
+        "Code": {"S3Bucket": {"Ref": "ArtifactBucket"}, "S3Key": {"Ref": "RuntimeKey"}},
+        "Role": {"Fn::GetAtt": ["ExecutionRole", "Arn"]},
+        "MemorySize": 1024, "Timeout": 30, "ReservedConcurrentExecutions": 1,
+        "EphemeralStorage": {"Size": 512},
+        "Environment": {"Variables": {
+          "MODEL_BUCKET": {"Ref": "ArtifactBucket"}, "MODEL_BUCKET_OWNER": {"Ref": "AWS::AccountId"},
+          "MODEL_KEY": {"Ref": "ModelKey"}, "MODEL_ARCHIVE_SHA256": {"Ref": "ModelArchiveSha256"},
+          "MODEL_MANIFEST_SHA256": {"Ref": "ModelManifestSha256"}, "MODEL_ARCHIVE_BYTES": {"Ref": "ModelArchiveBytes"},
+          "DEMO_EXPIRES_AT": {"Ref": "ExpiresAt"}, "OPENBLAS_NUM_THREADS": "2", "OMP_NUM_THREADS": "2",
+          "MKL_NUM_THREADS": "2", "VECLIB_MAXIMUM_THREADS": "2", "NUMEXPR_NUM_THREADS": "2", "PYTHONDONTWRITEBYTECODE": "1"
+        }},
+        "Tags": [{"Key": "Project", "Value": "retail-next-click"}, {"Key": "DeploymentId", "Value": {"Ref": "DeploymentId"}}]
+      }
+    }
+  },
+  "Outputs": {
+    "BucketName": {"Value": {"Ref": "ArtifactBucket"}},
+    "FunctionName": {"Condition": "CreateRuntime", "Value": {"Ref": "Inference"}},
+    "FunctionArn": {"Condition": "CreateRuntime", "Value": {"Fn::GetAtt": ["Inference", "Arn"]}},
+    "ExecutionRoleArn": {"Condition": "CreateRuntime", "Value": {"Fn::GetAtt": ["ExecutionRole", "Arn"]}}
+  }
+}

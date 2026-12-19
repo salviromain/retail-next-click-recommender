@@ -11,7 +11,7 @@ The goal is a defensible retail recommendation experiment and a bounded AWS serv
 | 4. Learned ranking | Test whether ordering improves using the same pool | Logistic/LightGBM comparisons, retrained feature-family ablation, runtime | Complete; selected v3 model retained |
 | 5. Final evaluation | Test selected models once on later sessions | Committed freeze, final table, intervals, daily/slice analysis | Complete; +1.61-point gain, below two-point target |
 | 6. Local serving | Match offline behavior in a callable interface | Contract, deterministic replay, size/memory/latency | Complete; Linux parity verified, 6.99 ms warm p95 |
-| 7. AWS demonstration | Exercise reproducible model serving under budget | Private S3 + authenticated Lambda, parity, charges, teardown | Pending; local strict Linux gate now passes, no cloud deployment |
+| 7. AWS demonstration | Exercise reproducible model serving under budget | Private S3 + authenticated Lambda, parity, charges, teardown | Scripts, cost quote and local Lambda ZIP validation complete; deployment pending |
 | 8. Portfolio finish | Explain what worked, what failed and why | Model card, concise report, architecture, recorded demo | Planned |
 
 ## What would be attractive
@@ -43,5 +43,7 @@ After completion: replace placeholders only with measured values — “Built a 
 ## Working order
 
 Finish one milestone before expanding scope. Keep each experiment in a new run directory with source/config/code hashes. Final evaluation is complete and guarded against repeats; local packaging/parity/benchmarking and minimal Linux tests use only pre-test development data. Local Linux validation is complete. Any bounded AWS demonstration still requires its own concrete cost/runtime/deployment work and authorization. Read the [step-by-step plan](project-plan.md) for concrete acceptance criteria.
+
+The [AWS deployment plan](aws-demo-plan.md) now provides offline-by-default deployment/replay/teardown, a private ZIP-based Lambda, a 100-attempt journal and a measured-artifact cost estimate of about $0.03. All 1,000 development responses match in the target runtime image. Actual AWS deployment, timing, charges and deletion evidence remain pending.
 
 The [GitHub backlog](github-roadmap.md) links each next deliverable and its acceptance criteria.

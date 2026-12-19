@@ -18,4 +18,5 @@ jobs:
       - run: python scripts/check_serving_evidence.py
       - run: python scripts/check_linux_evidence.py
       - run: python scripts/check_portable_evidence.py
+      - run: python scripts/check_aws_preparation.py
       - run: python -m unittest discover -s tests -v

@@ -1,5 +1,19 @@
 PYTHON ?= .venv/bin/python
 
+.PHONY: aws-plan aws-prepare aws-test-zip aws-check
+
+aws-plan:
+	$(PYTHON) scripts/aws_demo.py plan
+
+aws-prepare:
+	$(PYTHON) scripts/prepare_aws_demo.py
+
+aws-test-zip:
+	$(PYTHON) scripts/test_aws_demo_zip.py
+
+aws-check:
+	$(PYTHON) scripts/check_aws_preparation.py
+
 .PHONY: package-model verify-serving benchmark-serving check-serving
 
 package-model:

@@ -1,22 +1,22 @@
-# AWS demonstration specification
+# Prepared S3/Lambda demo
 
-Status: planned; no infrastructure templates, deployment or endpoint exist yet. This directory defines the delivery contract for the later implementation.
+**Prepared and tested locally; not deployed. AWS spent: $0.**
 
-## Intended resources
+Read the [plain-English deployment and cleanup plan](../../docs/aws-demo-plan.md). The lowest-cost prepared route is private S3 and an on-demand **Python 3.12 Arm ZIP Lambda**. Direct IAM invocation avoids a gateway; the ZIP fits Lambda's size limit and avoids ECR.
 
-- Private S3 artifact/manifest prefix with versioned model identity.
-- Lambda inference function, initially invoked through an IAM-authenticated SDK call.
-- A narrowly scoped execution role and bounded CloudWatch log group.
-- Explicit deployment parameters, request/runtime limits and teardown command.
+- [Template](template.json): private encrypted bucket, narrow execution role, one-day logs and 1 GiB Lambda.
+- [Handler](lambda_function.py): bounded inputs, verified model download, warm cache and 24-hour expiry.
+- [Lifecycle CLI](../../scripts/aws_demo.py): deploy, development replay and teardown; offline unless `--execute` is explicitly supplied later.
+- [Locked dependencies](requirements.lock) and [local builder](Dockerfile.build): pinned wheels, bundled SDK/native libraries and original runtime.
+- [Release, validation and cost evidence](../../reports/recommendation/aws-demo-preparation-v1).
 
-The selected model may be a simple behavioral reference if it wins the comparison. Export only compact inference artifacts. Keep raw click logs and evaluation rows local.
+```bash
+make aws-check
+make aws-plan
+python scripts/aws_demo.py deploy       # Plan only; zero cloud calls
+python scripts/aws_demo.py teardown     # Plan only; zero cloud calls
+```
 
-## Required before launch
+Private artifacts are required for `aws-plan` and future deployment. `aws-check` also works on a clean clone without private models. Local build/replay commands refuse to replace completed evidence. CI is manual and deploys nothing.
 
-Measure artifact size and local parity; price the selected region/memory/workload; record available cumulative allowance; prepare a maximum 1,000-request, 24-hour demonstration and cleanup. The first demo's envelope is $5 within $15 total. Budget alerts supplement direct workload/resource limits and do not guarantee an immediate billing cutoff.
-
-Deployment must be manual. CI must not assume cloud credentials or create resources. Retain a recorded demo and local replay after teardown. The optional one-off SageMaker job has a separate $5 envelope and no standing host.
-
-The [local serving package](../../docs/portable-serving-findings.md) is verified: 84 MB, Linux/macOS parity on 1,000 development requests and 57 passing tests. Local Linux measurements are 1.93-second median startup, 6.99 ms warm p95 and 438 MiB peak RSS under a 1 GiB limit. Use these as inputs to cloud sizing and cost estimates; actual Lambda performance remains unmeasured. Model weights and final-study evidence are preserved. No AWS resource or paid request has been created.
-
-Read the [architecture](../../docs/architecture.md) and [budget](../../docs/cost-estimate.md). Infrastructure code, cloud measurements and teardown remain future work.
+The quote is approximately **$0.03 for 100 calls over 24 hours**, with a $0.25 working allowance inside the $5 demo budget, without free credits. Actual AWS duration, quotas, permissions and charges remain unmeasured.
