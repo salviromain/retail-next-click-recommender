@@ -15,9 +15,9 @@ flowchart LR
     I --> J[Ranked item IDs and model version]
 ```
 
-Audit/download, development-only temporal preparation, behavioral retrieval baselines and candidate-feature export are implemented. The learned-ranking experiment has its own [fixed protocol](learned-reranking-protocol.md), historical feature exports, grouped CPU learners and independent verification. The serving API and AWS deployment remain planned.
+Audit/download, development-only temporal preparation, behavioral retrieval baselines and candidate-feature export are implemented. The learned-ranking experiment has its own [fixed protocol](learned-reranking-protocol.md), historical feature exports, grouped CPU learners and independent verification. A standalone [local serving runtime](local-serving-findings.md) is implemented; HTTP/API and AWS deployment remain planned.
 
-The [learned comparison](learned-reranking-findings.md) measures +1.63 mean-session Hit@10 points on later development sessions, below the two-point strong-result target. Its selected model and training-only scaler stay unchanged after validation. Additive score contributions are verified locally; serving parity and latency are still future work.
+The [learned comparison](learned-reranking-findings.md) measures +1.63 mean-session Hit@10 points on later development sessions, below the two-point strong-result target. Its selected model and training-only scaler stay unchanged after validation. Additive score contributions are verified locally; serving now reproduces all 200 scores exactly across 1,000 development requests.
 
 The [retrained feature-family ablation](feature-ablation-findings.md) reuses the sealed v3 matrices and all candidate pools. It verifies exact full-model reproduction and compares seven removals plus fusion-only/joint controls, without replacing the selected model. This tests conditional ranking-input value; it does not remove retrieval sources or establish that serving artifacts can omit those generators.
 
@@ -29,13 +29,15 @@ Keep source bytes and individual events locally. Use compact, versioned outputs:
 
 Freeze the generator algorithm and refresh rule before generating ranker-training examples. Freeze each day's fitted snapshot before its assigned visits. Reuse the same candidate construction and feature code in offline evaluation and inference. A model package must state its training cutoffs and data/config/code hashes. Its output scores express ranking preference, not calibrated click probabilities.
 
-## Inference contract — to implement
+## Local inference contract — implemented
 
 Input: a bounded ordered list of observed item IDs plus elapsed time from the first observed click to the latest, or per-click timestamps from which to derive that value. The selected frozen full model includes elapsed_seconds, so its input must remain available for parity; the ablated context-free variant was not promoted. Validate ID types, length, nonnegative elapsed time and chronological order. The demo can replay recorded development prefixes with their actual timing values.
 
 Output: up to ten unique item IDs, rank, score, deterministic source signals, model version and elapsed inference time. Unknown products use explicit fallback. Explain signals such as prior transition support or observed-prefix membership; do not invent product identities or reasons grounded in missing content.
 
-Measure artifact size, resident memory, warm p50/p95, cold initialization and parity with offline scoring before selecting a cloud memory/package configuration.
+The [current versioned bundle](portable-serving-findings.md) is 84 MB and uses a pre-test September 23 retrieval snapshot. It passes Linux/macOS checks on 1,000 development requests, including candidate order, all 200 learned scores and recommendation explanations. Model/scaler/retrieval payloads and final-study evidence are preserved.
+
+Local native Linux arm64 measurements under a two-CPU, 1 GiB limit are 1.93-second median startup, 6.99 ms warm p95 and 438 MiB peak RSS. These measurements exclude downloads and cloud initialization. Full protocol, historical evidence and runtime limitations are in the linked technical report.
 
 ## AWS demonstration
 
@@ -49,6 +51,6 @@ A one-off SageMaker CPU job is optional if a pre-priced input size, instance/run
 
 ## Implementation sequence
 
-Original audit and v1–v4 modeling scripts/reports remain unchanged to preserve hashes. The package in src/retail_recommender/ implements data isolation, behavioral retrieval, causal features, learned ranking, ablations and the separate completed final gate/evaluator. Next implement packaging and an inference adapter with development replay parity, then deployment/teardown under [infra/aws](../infra/aws/README.md). Production latency and cloud cost have not yet been measured.
+Original audit and v1–v4 modeling scripts/reports remain unchanged to preserve hashes. The package in src/retail_recommender/ implements data isolation, behavioral retrieval, causal features, learned ranking, ablations and the separate completed final gate/evaluator. Local packaging, callable inference, resource benchmarks and strict Linux parity are complete for portable-serving-v3. Cloud runtime checks and deployment/teardown under [infra/aws](../infra/aws/README.md) remain separate work. Production latency and cloud cost have not yet been measured or authorized here.
 
 The exact phases, completion criteria and status are in the [project plan](project-plan.md) and [milestone checklist](implementation-roadmap.md).

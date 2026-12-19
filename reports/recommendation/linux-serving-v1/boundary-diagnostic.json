@@ -1,0 +1,49 @@
+[
+  {
+    "query_index": 604,
+    "prefix_length": 6,
+    "common_candidates": 200,
+    "differing_sources": {
+      "session_knn": {
+        "host_length": 60,
+        "linux_length": 60,
+        "intersection": 60,
+        "different_positions": 2,
+        "host_tail_scores": [
+          0.3930140412262179,
+          0.3930140412262179,
+          0.3930140412262179,
+          0.3930140412262179
+        ],
+        "linux_tail_scores": [
+          0.3930140731185954,
+          0.3930140731185954,
+          0.3930140731185954,
+          0.3930140731185954
+        ]
+      },
+      "fusion": {
+        "host_length": 200,
+        "linux_length": 200,
+        "intersection": 200,
+        "different_positions": 2,
+        "host_tail_scores": [
+          0.010101010101010102,
+          0.009900990099009901,
+          0.009523809523809525,
+          0.009433962264150943
+        ],
+        "linux_tail_scores": [
+          0.010101010101010102,
+          0.009900990099009901,
+          0.009523809523809525,
+          0.009433962264150943
+        ]
+      }
+    },
+    "neighbors_identical": true,
+    "max_neighbor_similarity_difference": 7.942205126898472e-08,
+    "host_query_norm": 1.4690321683883667,
+    "linux_query_norm": 1.4690320491790771
+  }
+]

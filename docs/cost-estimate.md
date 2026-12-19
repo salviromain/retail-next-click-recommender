@@ -14,6 +14,8 @@
 
 Allocations are project limits, not provider quotes or guaranteed bills. The core demo should be much smaller than its envelope under bounded usage, but we will measure the actual artifact and request workload before stating a bill estimate. No cloud infrastructure is created by this plan or its check workflow.
 
+The [measured local package](portable-serving-findings.md) is 84 MB, with a 613 MiB cached dependency image, 438 MiB peak process memory, 1.93-second median startup and 6.99 ms warm p95 on local Linux. It passes the serving checks without changing model weights. These measurements exclude cloud initialization/downloads and do not determine billed AWS duration or memory. No AWS service or image upload was used; the $15 allowance remains unspent.
+
 ## What to price before deployment
 
 Choose one region, record the date/rates, and use measured artifact bytes, requested memory, cold/warm seconds, maximum request count, storage duration, data transfer and log volume. Recheck the estimate against the remaining cumulative allowance including taxes and any existing project charges. Do not rely on free-tier credits.

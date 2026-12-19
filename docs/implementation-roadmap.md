@@ -5,13 +5,13 @@ The goal is a defensible retail recommendation experiment and a bounded AWS serv
 | Milestone | Objective | Completion evidence | Status |
 | --- | --- | --- | --- |
 | 0. Data feasibility | Verify enough ordered shopping behavior | Hashes, full audit, temporal pilot, exclusions | Complete |
-| 1. Project structure | Make task, evaluation, budget and work sequence clear | Active docs, fixed configuration, GitHub structure | Implemented; draft PR stack under review |
+| 1. Project structure | Make task, evaluation, budget and work sequence clear | Active docs, fixed configuration, GitHub structure | Complete; reviewed PR stack merged into main |
 | 2. Modeling dataset | Build leakage-controlled prefix/next-click examples | Split manifest, count checks, development-only snapshot | Complete |
 | 3. Strong retrieval | Retrieve useful candidates and establish references | Eight references plus same-cohort causal refresh comparison | Complete; daily refresh materially improves coverage |
 | 4. Learned ranking | Test whether ordering improves using the same pool | Logistic/LightGBM comparisons, retrained feature-family ablation, runtime | Complete; selected v3 model retained |
 | 5. Final evaluation | Test selected models once on later sessions | Committed freeze, final table, intervals, daily/slice analysis | Complete; +1.61-point gain, below two-point target |
-| 6. Local serving | Match offline behavior in a callable interface | Contract, deterministic replay, size/memory/latency | Planned |
-| 7. AWS demonstration | Exercise reproducible model serving under budget | Private S3 + authenticated Lambda, parity, charges, teardown | Planned |
+| 6. Local serving | Match offline behavior in a callable interface | Contract, deterministic replay, size/memory/latency | Complete; Linux parity verified, 6.99 ms warm p95 |
+| 7. AWS demonstration | Exercise reproducible model serving under budget | Private S3 + authenticated Lambda, parity, charges, teardown | Pending; local strict Linux gate now passes, no cloud deployment |
 | 8. Portfolio finish | Explain what worked, what failed and why | Model card, concise report, architecture, recorded demo | Planned |
 
 ## What would be attractive
@@ -23,6 +23,8 @@ The [feature-family ablation](feature-ablation-findings.md) is also complete: te
 The [frozen final test](final-evaluation-findings.md) now shows +1.61 mean-session Hit@10 points over fusion on 50,000 sampled visits, with a descriptive paired 95% interval of +1.48 to +1.74 points, better MRR and better different-item Hit@10. Both required references coincide with fusion. This confirms a modest directional gain while falling short of the aspirational two-point criterion. It is a sampled, sequentially refreshed temporal evaluation; ranker weights were unchanged and earlier completed final visits could enter later retrieval snapshots as predeclared. AWS spending remains $0.
 
 The most useful evidence is a table separating candidate coverage from ranking, a clear later-period test, honest unfamiliar/rare-item failures, feature ablations, and measured serving cost/latency. A recorded AWS inference and teardown demonstrates practical delivery without ongoing hosting expense.
+
+The [local serving package](portable-serving-findings.md) is complete: 84 MB, verified Linux/macOS parity on 1,000 development requests, 1.93-second median startup, 6.99 ms warm p95 and 438 MiB peak RSS. All 57 tests pass. Model weights and final-study evidence are preserved; cloud delivery remains pending.
 
 Preserve the model selected before final access and explain its measured tradeoffs. Do not substitute another model after final inspection or imply that the offline next-click gain increased retail sales.
 
@@ -40,6 +42,6 @@ After completion: replace placeholders only with measured values — “Built a 
 
 ## Working order
 
-Finish one milestone before expanding scope. Keep each experiment in a new run directory with source/config/code hashes. Final evaluation is complete and guarded against repeats; package the unchanged selected model and verify serving parity on development sessions next. Update GitHub issues with actual evidence. Read the [step-by-step plan](project-plan.md) for concrete acceptance criteria.
+Finish one milestone before expanding scope. Keep each experiment in a new run directory with source/config/code hashes. Final evaluation is complete and guarded against repeats; local packaging/parity/benchmarking and minimal Linux tests use only pre-test development data. Local Linux validation is complete. Any bounded AWS demonstration still requires its own concrete cost/runtime/deployment work and authorization. Read the [step-by-step plan](project-plan.md) for concrete acceptance criteria.
 
 The [GitHub backlog](github-roadmap.md) links each next deliverable and its acceptance criteria.

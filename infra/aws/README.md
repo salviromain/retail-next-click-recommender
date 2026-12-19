@@ -17,4 +17,6 @@ Measure artifact size and local parity; price the selected region/memory/workloa
 
 Deployment must be manual. CI must not assume cloud credentials or create resources. Retain a recorded demo and local replay after teardown. The optional one-off SageMaker job has a separate $5 envelope and no standing host.
 
-Read the [architecture](../../docs/architecture.md) and [budget](../../docs/cost-estimate.md). Actual infrastructure code and runtime measurements belong to a later milestone.
+The [local serving package](../../docs/portable-serving-findings.md) is verified: 84 MB, Linux/macOS parity on 1,000 development requests and 57 passing tests. Local Linux measurements are 1.93-second median startup, 6.99 ms warm p95 and 438 MiB peak RSS under a 1 GiB limit. Use these as inputs to cloud sizing and cost estimates; actual Lambda performance remains unmeasured. Model weights and final-study evidence are preserved. No AWS resource or paid request has been created.
+
+Read the [architecture](../../docs/architecture.md) and [budget](../../docs/cost-estimate.md). Infrastructure code, cloud measurements and teardown remain future work.

@@ -1,0 +1,28 @@
+{
+  "package_manifest_sha256": "f10dd47f4ffbf336ce173ff0db9962a28075deb88769a94179e18f108aea2bf4",
+  "config_sha256": "3619dbcc8425f1c64930bc4b4f4fd5f76195d982114fa391852ef81b98a95bcc",
+  "host_generator_sha256": "0ba801c55acab7d0fbc6ac8bf16d87f285188815812c08e80e1450f95a8fedff",
+  "source_parity_sha256": "eb7dc53bf7a6e292e422a8128a3c0c153e7a284ed7b5ee9aae99cf3b936e270f",
+  "queries": 1000,
+  "candidate_rows": 200000,
+  "development_only": true,
+  "labels_used": false,
+  "snapshot_cutoff_exclusive": "2014-09-23",
+  "files": {
+    "expected.npz": {
+      "sha256": "659216a0f7317fa932ffcf03891384786c480e7d9a6d6ff6084f80af42b21170",
+      "bytes": 12560740
+    },
+    "requests.json": {
+      "sha256": "af13e68e666c35bbeae064b17dbf88fa6f98b7105045f38bb9006bfe15d1f3ab",
+      "bytes": 146112
+    },
+    "responses.json": {
+      "sha256": "b29dce66dfdcdee8342cb0558af216c35403f7ea1a5f0df86998ab9c4fac5647",
+      "bytes": 5053956
+    }
+  },
+  "source_runtime_and_model_unchanged": true,
+  "final_accessed": false,
+  "aws_spend_usd": 0
+}

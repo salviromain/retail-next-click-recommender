@@ -1,0 +1,15 @@
+{
+  "queries": 1000,
+  "queries_with_changed_explanation_values": 41,
+  "changed_top10_signal_values_by_source": {
+    "session_knn": 331
+  },
+  "max_absolute_explanation_change_by_source": {
+    "session_knn": 9.59774574482708e-06
+  },
+  "model_scores_changed": false,
+  "reference": "Preserved original macOS v2 outputs versus portable v3 macOS outputs",
+  "precision_reduced_for_display": false,
+  "final_accessed": false,
+  "aws_spend_usd": 0
+}

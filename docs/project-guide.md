@@ -16,7 +16,7 @@ We are building a retail recommendation system. If a shopper has viewed products
 
 We verified 33 million clicks across 9.25 million sessions. A simple transition method put the next item in its top ten on 55.58% of pilot examples and among 100 candidates on 75.62%. This provides real behavior and a strong reference to beat.
 
-The pilot establishes feasibility. The later experiments measure retrieval freshness and learned ordering separately. Final evaluation is now complete; local serving and AWS deployment remain pending.
+The pilot establishes feasibility. The later experiments measure retrieval freshness and learned ordering separately. Final evaluation and local serving are now complete; AWS deployment remains pending.
 
 The subsequent [time-correct daily refresh test](retrieval-refresh-findings.md) finds the next item among 200 candidates on roughly 88% of the same development examples, up from about 55–57% with stale history. Refreshing the behavioral relationships helps much more than updating popularity alone.
 
@@ -25,6 +25,8 @@ The [learned-reranking experiment](learned-reranking-findings.md) then sorts exa
 We also [retrained models with groups of inputs removed](feature-ablation-findings.md). Knowing which products tend to follow the current product gives the clearest extra value: removing those signals lowers the later score by about one point. Training on the combined retrieval position alone gives no improvement over the original fusion order. Other inputs overlap, so a small removal effect does not mean we can safely delete their retrieval source. The original selected model stays in place.
 
 We then froze that exact model, its preprocessing and the evaluation rules before opening the [final test](final-evaluation-findings.md). On 50,000 sampled complete visits, it reaches **64.80% versus 63.19%**, a **1.61-point gain**. The gain holds at about the development magnitude, with better ranking position and different-product predictions; it remains below our two-point stretch target. Excluding the partial last date leaves the overall gain essentially unchanged. The final week has now been used once, and AWS spending remains $0.
+
+The [local serving package](portable-serving-findings.md) is complete. It gives the same recommendations and explanations on macOS and Linux across 1,000 development examples. The 84 MB package uses the unchanged selected model and a pre-test snapshot. On local Linux, startup takes about 1.93 seconds, warm p95 is about 7 ms and peak memory is 438 MiB. All 57 tests pass. AWS deployment is the next delivery milestone; spending remains $0.
 
 ## What success looks like
 

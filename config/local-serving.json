@@ -1,0 +1,18 @@
+{
+  "run_id": "local-serving-v2",
+  "package_id": "frozen-lambdarank-v3-sep23-serving-v2",
+  "snapshot_cutoff_exclusive": "2014-09-23",
+  "selected_run": "causal-learned-reranking-v3",
+  "retrieval_run": "daily-retrieval-refresh-v2",
+  "replay_split": "development_stress",
+  "replay_queries": 1000,
+  "replay_selection": "Earliest MD5(query_id + ':serving-v1') values among sampled development visits assigned Sep23, with prefix length <=256; no label-based selection.",
+  "cold_processes": 5,
+  "warmup_requests": 20,
+  "warm_passes": 3,
+  "cpu_threads": 2,
+  "request_cache": false,
+  "final_access_allowed": false,
+  "aws_deployment_allowed": false,
+  "aws_spend_usd": 0
+}

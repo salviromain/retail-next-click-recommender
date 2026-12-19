@@ -1,0 +1,47 @@
+{
+  "package_id": "frozen-lambdarank-v3-sep23-portable-v3",
+  "manifest_sha256": "0b978b3fe3d366ebdbe5350966a0422eda9fa5ffb93dd71035be3537c8a977df",
+  "parent_manifest_sha256": "f10dd47f4ffbf336ce173ff0db9962a28075deb88769a94179e18f108aea2bf4",
+  "files": {
+    "core.py": {
+      "sha256": "1012dd901d35e82d7d01704e8fcfe2aa98c6c09ff8c76512cd8b0a0942e9a3c7",
+      "bytes": 12886
+    },
+    "model.txt": {
+      "sha256": "bb31c5ee2c76496a82016fa6aad824d19494f504922249665bcb483e122242e3",
+      "bytes": 370816
+    },
+    "requirements.txt": {
+      "sha256": "24f019e6d81e7620d6528b77654094dd6a0573f239ab05aa1f370d0b45280388",
+      "bytes": 136
+    },
+    "retrieval.npz": {
+      "sha256": "9dafc414df1fd8c1bbc0a71e80f5ff2e347c3fd869795ea30c4aef4941364c3e",
+      "bytes": 83779804
+    },
+    "runtime.py": {
+      "sha256": "afd9341da3e9ad1cb254ce37514a95cfa0d304888baca3ee56066bedd0b4108d",
+      "bytes": 8738
+    },
+    "scaler.npz": {
+      "sha256": "e1797153e00dee794ad6ef13f1aa7ad76c86a3433892c877660927a73bb9fba2",
+      "bytes": 688
+    }
+  },
+  "bundle_bytes": 84176821,
+  "unchanged_payloads": [
+    "model.txt",
+    "scaler.npz",
+    "retrieval.npz",
+    "runtime.py",
+    "requirements.txt"
+  ],
+  "only_core_call_changed": true,
+  "original_ranker_sha256": "c0eced95f926898a0a250906ad47c03a4371cdde4f8d3aaa1e764261746e1bcc",
+  "config_sha256": "b6b48923aee11d7d46f74f68d06f770d50e2e3915fb6e6d0cf205ac360729eb1",
+  "builder_sha256": "2b5b54dd53cebe81fd0022f3a247639afaedd55d88fa2bdd357243bdf7baa171",
+  "numerics_sha256": "afc4d90c4e4540e21c80eb956b152b0297d30ae25b14eb983856f3bfa4c4539a",
+  "ranker_refitted": false,
+  "final_accessed": false,
+  "aws_spend_usd": 0
+}
