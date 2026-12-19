@@ -8,7 +8,7 @@ The goal is a defensible retail recommendation experiment and a bounded AWS serv
 | 1. Project structure | Make task, evaluation, budget and work sequence clear | Active docs, fixed configuration, GitHub structure | Implemented; draft PR stack under review |
 | 2. Modeling dataset | Build leakage-controlled prefix/next-click examples | Split manifest, count checks, development-only snapshot | Complete |
 | 3. Strong retrieval | Retrieve useful candidates and establish references | Eight references plus same-cohort causal refresh comparison | Complete; daily refresh materially improves coverage |
-| 4. Learned ranking | Test whether ordering improves using the same pool | Logistic/LightGBM comparisons, diagnostics, runtime | Primary comparison complete; feature-family removal ablation remains follow-up |
+| 4. Learned ranking | Test whether ordering improves using the same pool | Logistic/LightGBM comparisons, retrained feature-family ablation, runtime | Development comparisons complete; final selection/release freeze remains separate |
 | 5. Final evaluation | Test selected models once on later sessions | Committed freeze, final table, intervals, daily/slice analysis | Reserved |
 | 6. Local serving | Match offline behavior in a callable interface | Contract, deterministic replay, size/memory/latency | Planned |
 | 7. AWS demonstration | Exercise reproducible model serving under budget | Private S3 + authenticated Lambda, parity, charges, teardown | Planned |
@@ -17,6 +17,8 @@ The goal is a defensible retail recommendation experiment and a bounded AWS serv
 ## What would be attractive
 
 Current evidence: [frozen baselines](temporal-baseline-findings.md), [daily refresh comparison](retrieval-refresh-findings.md) and [causal learned reranking](learned-reranking-findings.md). Refresh improves coverage substantially; supervised ordering adds +1.63 mean-session Hit@10 points on development stress, with better MRR and different-item Hit@10. Training features were regenerated from nine historical snapshots. No final period or AWS resources were used.
+
+The [feature-family ablation](feature-ablation-findings.md) is also complete: ten predeclared fits, exact full-model reproduction, all variants on both development weeks, paired/simultaneous intervals and independent replay. Transitions give the clearest conditional contribution; smaller changes in other families do not establish a replacement model. Retrieval and the selected v3 model remain unchanged.
 
 A strong outcome would show an actual final-period reranking gain over both the matched candidate order and the strongest behavioral reference. Our aspirational criterion is at least two absolute mean-session Hit@10 points with limited secondary-metric loss and a positive descriptive paired interval. The current development gain is positive but below that threshold; no final result is established.
 

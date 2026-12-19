@@ -22,6 +22,8 @@ The subsequent [time-correct daily refresh test](retrieval-refresh-findings.md) 
 
 The [learned-reranking experiment](learned-reranking-findings.md) then sorts exactly those same candidates. On the later development week, the actual next product appears in the top ten for **65.33% versus 63.69%** of queries when visits receive equal weight. The improvement is **1.63 percentage points**, with better placement near the top and more hits on different products. This is useful but modest: it falls short of our two-point strong-result target. The reserved final week is still untouched.
 
+We also [retrained models with groups of inputs removed](feature-ablation-findings.md). Knowing which products tend to follow the current product gives the clearest extra value: removing those signals lowers the later score by about one point. Training on the combined retrieval position alone gives no improvement over the original fusion order. Other inputs overlap, so a small removal effect does not mean we can safely delete their retrieval source. The original selected model stays in place.
+
 ## What success looks like
 
 A reproducible comparison shows whether learned ranking beats strong behavioral references on later visits. A bounded AWS demonstration shows that the selected system can serve requests. If a simpler method wins, we select it and explain the result.

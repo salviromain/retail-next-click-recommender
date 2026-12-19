@@ -34,9 +34,11 @@ Fit a regularized pointwise logistic reference, then a small CPU LightGBM Lambda
 
 Deliverables: training manifest, feature definitions, fitted local artifacts and validation table. Acceptance: correct group boundaries, no future feature access, no forced positives, recorded runtime and bounded local memory. The exact six configurations and feature list were committed before fitting in [the v3 protocol](learned-reranking-protocol.md). Ranking dependencies are pinned separately in requirements-ranking.txt. Feature-family removal ablations require a separately recorded follow-up rather than expanding this six-model run after inspection.
 
+That separately declared follow-up is now [complete](feature-ablation-findings.md): ten fixed fits include full reproduction, seven family removals, fusion-only and joint fusion/transition removal. Data, weights, hyperparameters and retrieval are fixed. Direct transitions show the clearest conditional loss on both weeks; no new model is selected from the diagnostics.
+
 ## 5. Select and diagnose on development data — initial comparison complete
 
-[Measured evidence](learned-reranking-findings.md): validation selected the 15-leaf, 200-tree LambdaRank model; the committed unchanged artifact improves later development mean-session Hit@10 from 63.69% to 65.33%, with positive MRR/different-item changes. This +1.63-point gain is below the two-point strong-result target. Only the selected learner was scored on stress. Feature-family removal ablation and production latency measurement remain separate follow-ups.
+[Measured evidence](learned-reranking-findings.md): validation selected the 15-leaf, 200-tree LambdaRank model; the committed unchanged artifact improves later development mean-session Hit@10 from 63.69% to 65.33%, with positive MRR/different-item changes. This +1.63-point gain is below the two-point strong-result target. Only the selected v3 learner was scored on stress in that experiment. The separate v4 feature-family ablation reports every predeclared diagnostic model on both already-inspected weeks. Production latency measurement remains pending.
 
 Select the strongest behavioral reference and learned model on September 10–16, primarily by mean-session Hit@10, then mean-session MRR@10, then simplicity. Compare learned ranking with the original ordering of exactly the same pool and with the strongest behavioral reference.
 

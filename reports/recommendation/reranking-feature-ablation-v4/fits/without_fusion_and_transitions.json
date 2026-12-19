@@ -1,0 +1,71 @@
+{
+  "variant": {
+    "name": "without_fusion_and_transitions",
+    "kind": "joint_removal",
+    "drop_families": [
+      "fusion_order",
+      "transitions"
+    ]
+  },
+  "features": [
+    "training_clicks",
+    "training_session_support",
+    "candidate_in_prefix",
+    "candidate_is_last",
+    "prefix_occurrences",
+    "prefix_distance",
+    "observed_prefix_length",
+    "elapsed_seconds",
+    "cooccurrence_cosine_rank",
+    "cooccurrence_cosine_score",
+    "cooccurrence_shrunk_rank",
+    "cooccurrence_shrunk_score",
+    "session_knn_rank",
+    "session_knn_score",
+    "prefix_rank",
+    "prefix_score",
+    "popularity_rank",
+    "popularity_score"
+  ],
+  "removed_features": [
+    "fusion_rank",
+    "transition_rank",
+    "transition_score",
+    "time_decay_transition_rank",
+    "time_decay_transition_score"
+  ],
+  "artifact_sha256": "dfba17096bbb21d6010bd5804cbb32493cf0ef501622a7d1e4eef7107a00f362",
+  "artifact_bytes": 372276,
+  "booster_text_sha256": "04b02b824e83227bbe4a8ba9c486478cd0d9d66bdfed6f1236c708c59fcfeb13",
+  "parameters": {
+    "objective": "lambdarank",
+    "learning_rate": 0.05,
+    "min_child_samples": 100,
+    "min_child_weight": 0.1,
+    "reg_lambda": 10,
+    "max_bin": 63,
+    "lambdarank_truncation_level": 13,
+    "lambdarank_norm": true,
+    "label_gain": [
+      0,
+      1
+    ],
+    "feature_fraction": 1,
+    "bagging_fraction": 1,
+    "deterministic": true,
+    "force_col_wise": true,
+    "verbosity": -1,
+    "n_jobs": 2,
+    "random_state": 2718,
+    "num_leaves": 15,
+    "n_estimators": 200
+  },
+  "iterations": 200,
+  "fit_seconds": 114.6818909580179,
+  "preparation_and_fit_seconds": 115.49351254099747,
+  "config_sha256": "bcdcf1f41759f1593ae45eaea8f1dcc700ebb555ed7e7f6c7c2a7133a1ae378e",
+  "fit_code_sha256": "42f329d1a2739c0b18c7db1e01e5dd8f854925aeb453bc08a31da29a4801c6c3",
+  "inputs_sha256": "25578f1b18000f7e637e031a7f04e900322f9ec523f64da181e54d9606a8b590",
+  "final_accessed": false,
+  "aws_spend_usd": 0.0
+}

@@ -6,6 +6,8 @@ The six-model [causal reranking experiment](learned-reranking-findings.md) is co
 
 Fusion remains the strongest validation-selected behavioral reference and is also the original order of exactly the learner's pool. Recall@200 is unchanged at 87.56% / 87.91%. This is a modest measured ordering gain, below the predeclared two-point target. Final evaluation remains reserved.
 
+The subsequent [feature-family ablation](feature-ablation-findings.md) reproduces the selected model exactly and reports all ten fixed fits. Direct transition features provide the clearest conditional contribution: removing them loses 0.83 / 0.97 Hit@10 points on validation/later development; removing both fusion and transitions loses 1.95 / 1.88 points. Fusion-only reproduces the fixed fusion metrics. Other single-family effects are small or mixed; source information can remain through correlated features and fixed retrieval. The v3 selected model is unchanged.
+
 ## Time-correct refresh comparison
 
 The unchanged fusion algorithm with daily historical snapshots reaches recall@200 of 87.56% / 87.91%, versus frozen-v1 56.67% / 55.28%, on the exact same development queries. Its mean-session Hit@10 is 62.33% / 63.69%. Popularity/catalog-only refresh reaches recall@200 of 59.40% / 57.89%; refreshing the behavioral sources provides most of the improvement. [Full evidence](retrieval-refresh-findings.md).

@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: check test verify-audit report download temporal-dataset baseline-fit baseline-evaluate training-export verify-baselines baseline-report refresh-fit refresh-evaluate verify-refresh refresh-report rerank-snapshots rerank-features verify-rerank-features rerank-fit rerank-validate rerank-stress verify-rerank rerank-report
+.PHONY: check test verify-audit report download temporal-dataset baseline-fit baseline-evaluate training-export verify-baselines baseline-report refresh-fit refresh-evaluate verify-refresh refresh-report rerank-snapshots rerank-features verify-rerank-features rerank-fit rerank-validate rerank-stress verify-rerank rerank-report ablation-prepare ablation-fit ablation-evaluate verify-ablation ablation-report
 
 check:
 	$(PYTHON) scripts/check_project.py
@@ -70,3 +70,18 @@ verify-rerank:
 
 rerank-report:
 	MPLCONFIGDIR=.mplconfig $(PYTHON) scripts/report_learned_reranking.py
+
+ablation-prepare:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/run_feature_ablation.py prepare
+
+ablation-fit:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/run_feature_ablation.py fit
+
+ablation-evaluate:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/run_feature_ablation.py evaluate --split $(SPLIT)
+
+verify-ablation:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 $(PYTHON) scripts/verify_feature_ablation.py
+
+ablation-report:
+	MPLCONFIGDIR=.mplconfig $(PYTHON) scripts/report_feature_ablation.py

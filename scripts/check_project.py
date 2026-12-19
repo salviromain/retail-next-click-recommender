@@ -147,6 +147,52 @@ def main():
                 assert verified['no_positive_injection'] and not verified['final_accessed']
             for relative, digest in fitted['reference_report_hashes'].items():
                 assert sha(ROOT / relative) == digest
+    ablation_path = ROOT / 'config/feature-ablation.json'
+    if ablation_path.exists():
+        ablation = json.loads(ablation_path.read_text())
+        report = ROOT / 'reports/recommendation' / ablation['run_id']
+        if (report / 'verification.json').exists():
+            inputs = json.loads((report / 'inputs.json').read_text())
+            fitted = json.loads((report / 'models.json').read_text())
+            checked = json.loads((report / 'verification.json').read_text())
+            assert inputs['config_sha256'] == fitted['config_sha256'] == checked['config_sha256'] == sha(ablation_path)
+            assert checked['models_sha256'] == sha(report / 'models.json')
+            assert fitted['inputs_sha256'] == checked['inputs_sha256'] == sha(report / 'inputs.json')
+            assert inputs['fit_code_sha256'] == fitted['fit_code_sha256'] == sha(ROOT / 'src/retail_recommender/ablation.py')
+            assert checked['verifier_code_sha256'] == sha(ROOT / 'scripts/verify_feature_ablation.py')
+            assert checked['importance_sha256'] == sha(report / 'substitution-importances.csv')
+            assert len(fitted['models']) == checked['models_verified'] == len(ablation['variants']) == 10
+            assert [r['variant'] for r in fitted['models']] == ablation['variants']
+            assert fitted['models'][0]['booster_text_sha256'] == inputs['control_booster_text_sha256']
+            all_features = [field for family in ablation['families'].values() for field in family]
+            assert len(all_features) == len(set(all_features)) == 23
+            feature_order = fitted['models'][0]['features']
+            assert set(feature_order) == set(all_features) and len(feature_order) == 23
+            for record in fitted['models']:
+                name = record['variant']['name']
+                assert json.loads((report / 'fits' / (name + '.json')).read_text()) == record
+                variant = record['variant']
+                if 'keep_families' in variant:
+                    keep = {field for family in variant['keep_families'] for field in ablation['families'][family]}
+                else:
+                    removed = {field for family in variant['drop_families'] for field in ablation['families'][family]}
+                    keep = set(all_features) - removed
+                assert record['features'] == [field for field in feature_order if field in keep]
+                assert record['removed_features'] == [field for field in feature_order if field not in keep]
+            for relative, digest in inputs['reference_report_and_code_hashes'].items():
+                assert sha(ROOT / relative) == digest
+            for split, digest in checked['result_hashes'].items():
+                scores = json.loads((report / (split + '.json')).read_text())
+                assert sha(report / (split + '.json')) == digest
+                assert scores['evaluation_code_sha256'] == sha(ROOT / 'src/retail_recommender/ablation_evaluation.py')
+                assert scores['statistics_code_sha256'] == sha(ROOT / 'src/retail_recommender/ablation_statistics.py')
+                assert scores['full_control_ranks_match_every_v3_query'] and scores['all_variants_reported_without_selection']
+                assert scores['candidate_coverage_unchanged'] and not scores['final_accessed']
+                assert list(scores['variants']) == [v['name'] for v in ablation['variants']]
+            assert checked['removed_columns_absent_from_every_fitted_model']
+            assert checked['sql_metrics_and_independent_bootstrap_bands_passed']
+            assert checked['final_event_rows'] == checked['final_target_rows'] == 0
+            assert not checked['final_accessed'] and checked['aws_spend_usd'] == 0
     count = local_links(ROOT)
     print(f'Protocol, original audit hashes, reserved-test status and {count} documentation files checked. No raw data, network or AWS access.')
 

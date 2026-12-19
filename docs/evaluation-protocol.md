@@ -4,6 +4,8 @@ The original machine-readable choices are in [recommendation-project.json](../co
 
 The static-retrieval design below remains the v1 control. The separately declared [daily refresh protocol](retrieval-refresh-protocol.md) tests causal updates on the same development rows and [improves coverage](retrieval-refresh-findings.md). The [v3 supervised protocol](learned-reranking-protocol.md) regenerates all training features with the matching historical availability rule. Neither experiment opens the final period or changes v1. A final update/refit/freeze policy must still be declared before final access.
 
+The [v4 feature-family ablation](feature-ablation-protocol.md) separately freezes ten diagnostic fits with the selected v3 recipe. It removes input columns and retrains on identical training rows, preserves every evaluation query/pool and reports all variants on both inspected development periods. Its paired removal losses and simultaneous bootstrap bands are conditional diagnostics; no new model is selected and no final-test access is authorized by that experiment.
+
 ## Dates and what can be fitted
 
 Use UTC timestamps and exclusive interval ends. Keep each session fully contained in one block; exclude boundary-spanning sessions. There must be no shared session IDs across blocks.

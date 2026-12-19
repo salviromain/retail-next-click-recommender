@@ -4,7 +4,7 @@ Recommend the ten products a shopper is most likely to view next, using the clic
 
 The project develops **candidate retrieval → learned reranking → top-ten recommendations**, evaluates on later shopping sessions, and packages the selected model for a small AWS demonstration. The dataset supplies anonymous item IDs, so the demo will show IDs and behavioral ranking signals.
 
-**Status:** temporal data, eight explainable references, time-correct retrieval refresh and the six-model learned-reranking comparison are complete. The selected learner adds a modest development gain; final evaluation and AWS deployment remain planned. **Additional AWS spending: $0. Budget: $15 total.**
+**Status:** temporal data, eight explainable references, time-correct retrieval refresh, learned reranking and retrained feature-family ablation are complete. The selected learner adds a modest development gain; final evaluation and AWS deployment remain planned. **Additional AWS spending: $0. Budget: $15 total.**
 
 ## Start here
 
@@ -20,6 +20,13 @@ The project develops **candidate retrieval → learned reranking → top-ten rec
 - [Latest temporal baseline findings](docs/temporal-baseline-findings.md)
 - [Daily retrieval refresh: coverage comparison](docs/retrieval-refresh-findings.md)
 - [Learned reranking: measured value and limitations](docs/learned-reranking-findings.md)
+- [Which signals drive the gain? Feature-family ablation](docs/feature-ablation-findings.md)
+
+## Which signals drive the ranking gain?
+
+Ten predeclared fits reproduce the selected model and retrain after removing feature families, with the same candidates, data, weights and hyperparameters. **Transitions provide the clearest unique input contribution under this recipe:** removing ordinary/time-decayed next-product ranks and scores loses **0.97 Hit@10 points** on the later development week, with a simultaneous descriptive 95% band of **0.70–1.23 points**.
+
+Fusion-only matches the fixed fusion baseline, while removing fusion plus transitions loses **1.88 points**. Removing fusion rank alone changes Hit@10 very little, consistent with overlap between the summary and its source features. Other single-family effects are small or mixed; prefix/repeat helps validation but is inconclusive on the later week. This is conditional feature evidence: retrieval sources and pools stay fixed. No ablation variant replaces the selected model. [All variants, bands and tie checks](docs/feature-ablation-findings.md).
 
 ## Learned reranking results
 
@@ -100,6 +107,8 @@ The new modeling dataset and references have also been run locally. `make verify
 The daily comparison has separate `refresh-fit`, `refresh-evaluate`, `verify-refresh` and `refresh-report` targets. The completed run refuses silent refitting/rescoring. `verify-refresh` needs the retained local snapshots; report regeneration uses aggregate development evidence. [Refresh protocol](docs/retrieval-refresh-protocol.md).
 
 Learned ranking has separate historical-snapshot, feature verification, fit, validation, selected-model stress and reporting targets. `make verify-rerank` checks retained local artifacts; `make rerank-report` regenerates aggregate findings/chart with requirements-reporting.txt installed. [Stage order and reproduction limits](docs/learned-reranking-findings.md#evidence-and-reproduction). The operative ranking settings are config/learned-reranking.json; recommendation-project.json remains the hash-frozen v1 control.
+
+Feature ablation has separate `ablation-prepare`, `ablation-fit`, `ablation-evaluate`, `verify-ablation` and `ablation-report` targets. [Reproduction and retained-artifact requirements](docs/feature-ablation-findings.md#reproduction). The v4 input manifest seals all prior evidence; verify it with `make verify-ablation` without rewriting earlier run reports.
 
 The download and audit are already complete. `make download` retrieves/verifies the 343 MB archive into ignored data/raw/yoochoose/. `make verify-audit` recomputes saved pilot metrics when the original local CSV/database/predictions exist. A clean clone contains aggregates, not those local files. The audit refuses to overwrite its scored report; see [reproduction notes](docs/yoochoose-feasibility.md#reproduction-and-files). Audit commands do not train a reranker or open the final test.
 
