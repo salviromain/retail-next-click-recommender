@@ -26,3 +26,5 @@ Issue #8 now has a [completed, independently verified v5 final test](final-evalu
 The final release is in [draft PR #17](https://github.com/salviromain/retail-next-click-recommender/pull/17), stacked on #16. Issue #8 records verified completion and remains open pending review. The prospective freeze is preserved in commit `854fe44`; no PR was merged and no AWS resource was created.
 
 The local portion of issue #9 is complete: [versioned model package, Linux validation and benchmarks](portable-serving-findings.md). The 84 MB package passes Linux/macOS parity on 1,000 development requests, with 57 passing tests, 1.93-second median startup, 6.99 ms warm p95 and 438 MiB peak RSS. Selected model weights and final-study evidence are preserved. AWS delivery remains pending, so issue #9 stays open; spending remains $0.
+
+The serving work is pushed to GitHub in [draft PR #18](https://github.com/salviromain/retail-next-click-recommender/pull/18), stacked on #17. The package, Linux validation and current serving branches are published; no PR has been merged into main.
