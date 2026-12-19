@@ -21,4 +21,6 @@ The [local model package](../../docs/local-serving-findings.md) is complete: 84 
 
 The [minimal Linux follow-up](../../docs/linux-serving-findings.md) now verifies installation and exact learned item ranks/scores on 1,000 development inputs. It measures 6.90 ms warm p95 and 438 MiB peak RSS under a local 1 GiB cap. The stronger internal-order/explanation precision check still fails, so deployment remains blocked by that gate. These are Debian Docker results, not Lambda measurements. The frozen bundle and final study remain unchanged; no image was pushed and no AWS request was made.
 
+The subsequent [portable-serving-v3 fix](../../docs/portable-serving-findings.md) passes the same strict local gate without changing thresholds or model weights. Full recommendation/explanation JSON excluding timing is exact across macOS/Linux; warm p95 is 6.99 ms and peak RSS 438 MiB. The original package/final evidence remain unchanged. This resolves the local numerical block only; no AWS runtime, deployment, upload or paid request was exercised or authorized.
+
 Read the [architecture](../../docs/architecture.md) and [budget](../../docs/cost-estimate.md). Infrastructure code, cloud measurements and teardown remain future work.

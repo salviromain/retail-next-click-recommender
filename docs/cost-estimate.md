@@ -18,6 +18,8 @@ Local packaging is now [measured](local-serving-findings.md): an 84 MB bundle, 5
 
 The subsequent [minimal Linux test](linux-serving-findings.md) measures 438 MiB peak RSS, 1.94-second median fresh-worker first response and 6.90 ms warm p95 under a local 1 GiB container limit. All learned per-item scores/ranks match on the replay, but strict intermediate/explanation precision remains open. The 613 MiB local dependency image was never pushed. These are further local measurements; AWS spending remains $0 and no cloud price/memory setting is inferred as guaranteed.
 
+The [portable numerical revision](portable-serving-findings.md) now passes strict local Linux parity with unchanged thresholds/weights: 438 MiB peak RSS, 1.93-second median fresh-worker first response and 6.99 ms warm p95. It reuses the same cached image and dependencies. No AWS service, image upload or paid request was involved; the $15 allowance remains unspent and actual cloud charges remain unmeasured.
+
 ## What to price before deployment
 
 Choose one region, record the date/rates, and use measured artifact bytes, requested memory, cold/warm seconds, maximum request count, storage duration, data transfer and log volume. Recheck the estimate against the remaining cumulative allowance including taxes and any existing project charges. Do not rely on free-tier credits.

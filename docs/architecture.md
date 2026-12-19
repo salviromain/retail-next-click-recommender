@@ -39,6 +39,8 @@ The versioned numerical/text bundle is 84 MB with a pre-test September 23 snapsh
 
 The subsequent [minimal Debian arm64 check](linux-serving-findings.md) confirms all 200 learned per-item scores/ranks on 1,000 development requests without training/AWS packages. Linux measures 6.90 ms warm p95, 438 MiB peak RSS and 1.94-second median first response inside fresh workers. One fusion array swaps positions 71/72 and 42 explanation responses exceed the strict float tolerance; the strict deployment gate remains failed. No frozen code/model/package was changed to force parity. These local results do not establish Lambda compatibility or performance.
 
+The current [portable-serving-v3 revision](portable-serving-findings.md) resolves the numerical failure in a new bundle. Only the query norm calls a defined reduction; all other core logic and model/scaler/retrieval/runtime/dependency payloads are preserved. The unchanged Linux verifier now passes all original thresholds, and an extra test confirms byte-identical response JSON without the timing field. Raw features and model scores are exact; transformed features stay within the original 1e-6 tolerance. Warm p95 is 6.99 ms and peak RSS 438 MiB. The original failed bundle and final study remain intact.
+
 ## AWS demonstration
 
 AWS is an intended final deliverable, after local validation. The core is private S3 storage of a compact artifact/manifest plus authenticated Lambda inference. Use IAM-authenticated SDK invocation initially, so a public gateway and unattended public traffic are unnecessary. Add an HTTP interface only if separately priced and useful.
@@ -51,6 +53,6 @@ A one-off SageMaker CPU job is optional if a pre-priced input size, instance/run
 
 ## Implementation sequence
 
-Original audit and v1–v4 modeling scripts/reports remain unchanged to preserve hashes. The package in src/retail_recommender/ implements data isolation, behavioral retrieval, causal features, learned ranking, ablations and the separate completed final gate/evaluator. Local packaging, callable inference, development parity and resource benchmarks are complete. Minimal Linux installation/prediction checks are complete, with strict intermediate/explanation parity still open. Resolve that in separately versioned engineering work before preparing deployment/teardown under [infra/aws](../infra/aws/README.md). Production latency and cloud cost have not yet been measured.
+Original audit and v1–v4 modeling scripts/reports remain unchanged to preserve hashes. The package in src/retail_recommender/ implements data isolation, behavioral retrieval, causal features, learned ranking, ablations and the separate completed final gate/evaluator. Local packaging, callable inference, resource benchmarks and strict Linux parity are complete for portable-serving-v3. Cloud runtime checks and deployment/teardown under [infra/aws](../infra/aws/README.md) remain separate work. Production latency and cloud cost have not yet been measured or authorized here.
 
 The exact phases, completion criteria and status are in the [project plan](project-plan.md) and [milestone checklist](implementation-roadmap.md).

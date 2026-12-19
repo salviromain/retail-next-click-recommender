@@ -14,21 +14,32 @@ benchmark-serving:
 check-serving:
 	$(PYTHON) scripts/check_serving_evidence.py
 
-.PHONY: linux-replay linux-build linux-test check-linux linux-acceptance
+.PHONY: linux-replay linux-build linux-test check-linux linux-acceptance portable-package check-portable check-linux-legacy linux-acceptance-legacy
 
-linux-replay:
-	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 $(PYTHON) scripts/prepare_linux_replay.py
+portable-package:
+	OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 $(PYTHON) scripts/build_portable_serving.py
+
+linux-replay: portable-package
 
 linux-build:
 	$(PYTHON) scripts/run_linux_serving.py build
 
 linux-test:
-	$(PYTHON) scripts/run_linux_serving.py test
+	$(PYTHON) scripts/test_portable_linux.py
 
 check-linux:
+	$(PYTHON) scripts/check_portable_evidence.py
+
+check-linux-legacy:
 	$(PYTHON) scripts/check_linux_evidence.py
 
 linux-acceptance:
+	$(PYTHON) scripts/check_portable_evidence.py
+
+check-portable:
+	$(PYTHON) scripts/check_portable_evidence.py
+
+linux-acceptance-legacy:
 	$(PYTHON) scripts/check_linux_evidence.py --require-pass
 
 .PHONY: check test verify-audit report download temporal-dataset baseline-fit baseline-evaluate training-export verify-baselines baseline-report refresh-fit refresh-evaluate verify-refresh refresh-report rerank-snapshots rerank-features verify-rerank-features rerank-fit rerank-validate rerank-stress verify-rerank rerank-report ablation-prepare ablation-fit ablation-evaluate verify-ablation ablation-report final-preflight final-freeze final-open final-fit final-score verify-final final-report

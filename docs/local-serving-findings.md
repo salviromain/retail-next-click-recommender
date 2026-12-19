@@ -1,5 +1,7 @@
 # Local model package and inference benchmarks
 
+This records the original local-serving-v2 package. The active [portable-serving-v3 fix](portable-serving-findings.md) preserves its model/scaler/retrieval bytes and passes strict Linux reproduction, including explanation JSON. Original artifacts and measurements below remain historical evidence.
+
 The exact selected model is now callable without the training database. On the local Apple M4 host, warm requests take **2.50 ms median / 3.13 ms p95**, with **511 MiB peak process memory**. All 200 scores and the complete candidate ordering match the original development pipeline exactly on 1,000 requests. No model was retrained, no final-period data was opened or scored, and AWS spending remains **$0**.
 
 ## What is packaged

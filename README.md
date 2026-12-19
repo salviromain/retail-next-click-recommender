@@ -4,7 +4,7 @@ Recommend the ten products a shopper is most likely to view next, using the clic
 
 The project develops **candidate retrieval → learned reranking → top-ten recommendations**, evaluates on later shopping sessions, and packages the selected model for a small AWS demonstration. The dataset supplies anonymous item IDs, so the demo will show IDs and behavioral ranking signals.
 
-**Status:** the selected model/protocol were frozen and the final temporal test was run once locally and independently verified. The reranking gain holds at **+1.61 mean-session Hit@10 points**, below the two-point stretch target. The 84 MB package runs in minimal Linux: **6.90 ms warm p95, 438 MiB peak memory**, with all learned item ranks/scores matching on 1,000 development inputs. Strict intermediate/explanation parity remains open; AWS is not deployed. **Additional AWS spending: $0. Budget: $15 total.**
+**Status:** the selected model/protocol were frozen and the final temporal test was run once locally and independently verified. The reranking gain holds at **+1.61 mean-session Hit@10 points**, below the two-point stretch target. The numerical fix now passes strict minimal-Linux parity at unchanged thresholds: **6.99 ms warm p95, 438 MiB peak memory**, with byte-identical recommendation/explanation JSON on 1,000 development inputs. Weights and final evidence are unchanged; AWS is not deployed. **Additional AWS spending: $0. Budget: $15 total.**
 
 ## Start here
 
@@ -23,15 +23,16 @@ The project develops **candidate retrieval → learned reranking → top-ten rec
 - [Which signals drive the gain? Feature-family ablation](docs/feature-ablation-findings.md)
 - [Frozen final evaluation: does the gain hold up?](docs/final-evaluation-findings.md)
 - [Local package: exact parity, startup, memory and inference](docs/local-serving-findings.md)
-- [Minimal Linux: predictions match, strict internal precision check remains open](docs/linux-serving-findings.md)
+- [Initial Linux check and its recorded numerical mismatch](docs/linux-serving-findings.md)
+- [Numerical fix: current strict Linux acceptance passes](docs/portable-serving-findings.md)
 
 ## Local inference
 
-The unchanged selected model/scaler and a pre-test September 23 retrieval snapshot are exported as a standalone, hash-checked bundle. **All 200 scores match exactly on 1,000 development requests**; no final-period data is used for serving work. On an Apple M4 with 16 GiB RAM and two numerical threads, five fresh processes take 1.14–1.18 seconds to first response inside the worker. Across 3,000 sequential warm calls, latency is 2.50 ms median / 3.13 ms p95, including JSON and behavioral signals; peak process memory is 511 MiB. These are local measurements, excluding downloads and cloud initialization.
+The current [portable-serving-v3 bundle](docs/portable-serving-findings.md) uses the unchanged selected model/scaler and pre-test September 23 retrieval state. A defined float32 norm reduction resolves the [original Linux mismatch](docs/linux-serving-findings.md), with one core call changed. All 1,000 development inputs now pass the same Linux verifier and thresholds: candidate order and 200 model scores/ranks agree, and recommendation JSON including explanation values is byte-identical across platforms except timing. Original macOS prediction outputs remain unchanged on the replay; small changes to original explanation values are reported separately. No final-period data is used.
 
-Input is observed item IDs plus elapsed visit time. Output includes top-ten IDs, ranking scores, behavioral source signals and model identity. The private bundle and individual replay inputs stay out of Git. [Contract, local command, complete evidence and limitations](docs/local-serving-findings.md). `make check-serving` checks the saved evidence without predictions, final-data access or networking.
+On local native Linux arm64 with two CPUs and a 1 GiB cap, five fresh workers reach first response in 1.93 seconds median. Across 3,000 sequential warm calls, median/p95 latency is **5.36 / 6.99 ms** and peak RSS is **438 MiB**. These measurements exclude downloads and cloud initialization. The image contains only serving dependencies/OpenMP; the private 84 MB bundle and replay stay out of Git.
 
-The fresh [Linux arm64 check](docs/linux-serving-findings.md) installs only serving dependencies and OpenMP, with no training or AWS SDK packages. All 200 final learned ranking positions and per-item scores match exactly across the same 1,000 inputs. Two internal fusion positions swap in one query and tiny session-neighbor explanation floats differ in 42 responses, so the predeclared strict acceptance gate still fails. Five fresh Linux workers reach first response in 1.94 seconds median; warm p95 is 6.90 ms and peak RSS is 438 MiB under a local 1 GiB limit. These are local Docker measurements, not Lambda results. `make check-linux` validates saved evidence; `make linux-acceptance` returns nonzero while the strict gate is open. All 53 fixture tests pass. The package/model/final evidence remain unchanged.
+Input is observed item IDs plus elapsed visit time. Output includes top-ten IDs, ranking scores, behavioral signals and model identity. [Current contract, command, evidence and limitations](docs/portable-serving-findings.md). All **57 fixture tests** pass; `make linux-acceptance` now succeeds without predictions, final-data access, Docker or networking. Historical failed acceptance remains available as `make linux-acceptance-legacy`. AWS deployment is still separate work.
 
 ## Final test result
 

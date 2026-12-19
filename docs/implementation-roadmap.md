@@ -11,7 +11,7 @@ The goal is a defensible retail recommendation experiment and a bounded AWS serv
 | 4. Learned ranking | Test whether ordering improves using the same pool | Logistic/LightGBM comparisons, retrained feature-family ablation, runtime | Complete; selected v3 model retained |
 | 5. Final evaluation | Test selected models once on later sessions | Committed freeze, final table, intervals, daily/slice analysis | Complete; +1.61-point gain, below two-point target |
 | 6. Local serving | Match offline behavior in a callable interface | Contract, deterministic replay, size/memory/latency | Complete locally; exact development parity, 3.13 ms warm p95 |
-| 7. AWS demonstration | Exercise reproducible model serving under budget | Private S3 + authenticated Lambda, parity, charges, teardown | Pending; strict Linux internals/explanation parity check open |
+| 7. AWS demonstration | Exercise reproducible model serving under budget | Private S3 + authenticated Lambda, parity, charges, teardown | Pending; local strict Linux gate now passes, no cloud deployment |
 | 8. Portfolio finish | Explain what worked, what failed and why | Model card, concise report, architecture, recorded demo | Planned |
 
 ## What would be attractive
@@ -27,6 +27,8 @@ The most useful evidence is a table separating candidate coverage from ranking, 
 The [local serving milestone](local-serving-findings.md) now adds exact all-candidate parity on 1,000 development requests and an 84 MB portable bundle. On the measured Apple M4, first response is 1.14–1.18 seconds inside a fresh worker, warm p95 is 3.13 ms and peak process memory is 511 MiB. These are local measurements; Linux/cloud delivery and charges remain unmeasured.
 
 The [minimal Linux follow-up](linux-serving-findings.md) confirms exact learned item ranks/scores and 200-candidate membership on the same replay. Linux warm p95 is 6.90 ms, peak RSS 438 MiB and median fresh-worker first response 1.94 seconds under a local 1 GiB limit. Two fusion positions swap in one query and explanation floats differ slightly in 42 responses, leaving the predeclared strict acceptance gate failed. The model/package remain unchanged; no cloud delivery or charges exist.
+
+The [portable numerical fix](portable-serving-findings.md) now passes that same gate with the same thresholds and Linux image. Candidate order, per-item scores/ranks and full response JSON excluding timing match on all 1,000 development inputs. Model/scaler/retrieval bytes are unchanged; differences in explanation values versus the old arithmetic are disclosed. All 57 fixture tests pass. Current Linux warm p95 is 6.99 ms with 438 MiB peak RSS. Final data and AWS remain untouched.
 
 Preserve the model selected before final access and explain its measured tradeoffs. Do not substitute another model after final inspection or imply that the offline next-click gain increased retail sales.
 
@@ -44,6 +46,6 @@ After completion: replace placeholders only with measured values — “Built a 
 
 ## Working order
 
-Finish one milestone before expanding scope. Keep each experiment in a new run directory with source/config/code hashes. Final evaluation is complete and guarded against repeats; local packaging/parity/benchmarking and minimal Linux tests use only pre-test development data. Resolve the recorded strict numerical-portability gate in a separate engineering version before preparing the separately authorized bounded AWS demonstration. Read the [step-by-step plan](project-plan.md) for concrete acceptance criteria.
+Finish one milestone before expanding scope. Keep each experiment in a new run directory with source/config/code hashes. Final evaluation is complete and guarded against repeats; local packaging/parity/benchmarking and minimal Linux tests use only pre-test development data. The numerical-portability gate now passes in a separate engineering version. Any bounded AWS demonstration still requires its own concrete cost/runtime/deployment work and authorization. Read the [step-by-step plan](project-plan.md) for concrete acceptance criteria.
 
 The [GitHub backlog](github-roadmap.md) links each next deliverable and its acceptance criteria.

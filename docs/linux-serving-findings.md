@@ -1,5 +1,7 @@
 # Minimal Linux compatibility and prediction parity
 
+**Historical test of the original package.** The subsequent [portable numerical fix](portable-serving-findings.md) passes the same verifier/thresholds and preserves the original model weights. The original results below remain historical evidence; current make linux-acceptance checks the new version. The old acceptance is available as make linux-acceptance-legacy.
+
 The frozen package loads and serves in a fresh, minimal **Linux arm64** environment. Across 1,000 development requests, **all 200 learned per-item scores and final ranking positions match the macOS references exactly**, including the public top ten. Linux warm p95 is **6.90 ms**, with **438 MiB peak process memory** under a local 1 GiB container limit.
 
 **The stronger exact-internals/response check does not pass.** One request has two positions swapped in its retrieval array; 42 responses have small session-neighbor explanation-score differences. The selected model, scaler, package, thresholds and historical results remain unchanged. This is a completed compatibility test with a visible strict acceptance failure, not deployment approval. Final-period data was never opened, no final score was rerun, and AWS spending remains **$0**.

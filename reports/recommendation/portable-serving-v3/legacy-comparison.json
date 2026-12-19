@@ -1,0 +1,34 @@
+{
+  "queries": 1000,
+  "different_queries_by_field": {
+    "candidate_membership": 0,
+    "fusion_order": 0,
+    "complete_ranking": 0,
+    "top10_ids": 0,
+    "top10_scores": 0,
+    "aligned_scores": 0
+  },
+  "max_aligned_model_score_difference": 0.0,
+  "legacy_reference_files": {
+    "expected.npz": {
+      "sha256": "659216a0f7317fa932ffcf03891384786c480e7d9a6d6ff6084f80af42b21170",
+      "bytes": 12560740
+    },
+    "requests.json": {
+      "sha256": "af13e68e666c35bbeae064b17dbf88fa6f98b7105045f38bb9006bfe15d1f3ab",
+      "bytes": 146112
+    },
+    "responses.json": {
+      "sha256": "b29dce66dfdcdee8342cb0558af216c35403f7ea1a5f0df86998ab9c4fac5647",
+      "bytes": 5053956
+    }
+  },
+  "legacy_references_preserved": true,
+  "targets_or_labels_used": false,
+  "norm_oracle": "Independent 80-digit Decimal sum-of-squares and square root",
+  "norm_oracle_queries": 1000,
+  "max_norm_oracle_error": 0.0,
+  "meaning": "Numerical serving revision; original final-quality metrics remain attached to the original implementation.",
+  "final_accessed": false,
+  "aws_spend_usd": 0
+}

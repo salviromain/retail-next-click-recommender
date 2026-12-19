@@ -64,6 +64,8 @@ Measure warm p50/p95 latency, initialization, memory and artifact size on named 
 
 The [minimal Linux/native-dependency check](linux-serving-findings.md) is now complete: all 200 learned item scores/ranks match on 1,000 development requests, with 6.90 ms warm p95, 438 MiB peak RSS and 1.94-second median fresh-worker first response. Strict fusion-array order/explanation precision still fails; no threshold or frozen model/package was changed. Resolve that gate in separately versioned serving work before deployment. Actual cloud timing remains unmeasured; local results do not establish Lambda latency or a safe cloud memory limit.
 
+That separately versioned [numerical fix is complete](portable-serving-findings.md): only the norm reduction changes, with model/scaler/retrieval bytes preserved and no threshold relaxation. All 1,000 requests pass the original Linux verifier and an exact response-JSON probe. The original macOS candidate order and learned predictions also remain unchanged on the replay. Fifty-seven fixture tests pass. Linux warm p95 is 6.99 ms, median fresh-worker first response 1.93 seconds and peak serving RSS 438 MiB. Current make linux-acceptance succeeds. Cloud work remains unperformed and separately scoped.
+
 ## 8. Deliver the AWS demonstration
 
 Store a compact versioned artifact/manifest in private S3. Serve through authenticated Lambda invocation, narrowly scoped permissions, bounded logs and request limits. Reuse artifacts across warm calls. Check local/cloud output parity, cold/warm latency and actual charges. Record a demo and execute teardown.

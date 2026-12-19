@@ -30,6 +30,8 @@ We have also [packaged the unchanged model for local requests](local-serving-fin
 
 The [fresh Linux test](linux-serving-findings.md) now gives identical final item rankings and per-product model scores for all those examples. Linux takes about 1.94 seconds for a fresh-worker first response and 6.90 ms at warm p95, with 438 MiB peak memory. A small internal ordering/rounding difference still fails our stronger exact-details check, so deployment stays pending. The model and original results are unchanged, and no AWS resources were used.
 
+We then [fixed the numerical calculation in a separate serving version](portable-serving-findings.md). The same strict Linux checks now pass without changing thresholds or model weights. Recommendations and explanation numbers match exactly between macOS and Linux; the original macOS predictions are also preserved on the 1,000-request replay. Current warm p95 is about 7 ms. The original failed test and final-study evidence remain intact. This completes local portability work; no AWS deployment has happened.
+
 ## What success looks like
 
 A reproducible comparison shows whether learned ranking beats strong behavioral references on later visits. A bounded AWS demonstration shows that the selected system can serve requests. If a simpler method wins, we select it and explain the result.
