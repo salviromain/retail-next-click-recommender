@@ -35,11 +35,9 @@ Input: a bounded ordered list of observed item IDs plus elapsed time from the fi
 
 Output: up to ten unique item IDs, rank, score, deterministic source signals, model version and elapsed inference time. Unknown products use explicit fallback. Explain signals such as prior transition support or observed-prefix membership; do not invent product identities or reasons grounded in missing content.
 
-The versioned numerical/text bundle is 84 MB with a pre-test September 23 snapshot. The measured Apple M4 host reaches first response in 1.14–1.18 seconds from inside a fresh process; warm JSON requests take 2.50 ms median / 3.13 ms p95, with 511 MiB peak process RSS. See [protocol, evidence, actual response fields and limitations](local-serving-findings.md). These original macOS measurements precede the Linux follow-up below; actual cloud resources remain unmeasured.
+The [current versioned bundle](portable-serving-findings.md) is 84 MB and uses a pre-test September 23 retrieval snapshot. It passes Linux/macOS checks on 1,000 development requests, including candidate order, all 200 learned scores and recommendation explanations. Model/scaler/retrieval payloads and final-study evidence are preserved.
 
-The subsequent [minimal Debian arm64 check](linux-serving-findings.md) confirms all 200 learned per-item scores/ranks on 1,000 development requests without training/AWS packages. Linux measures 6.90 ms warm p95, 438 MiB peak RSS and 1.94-second median first response inside fresh workers. One fusion array swaps positions 71/72 and 42 explanation responses exceed the strict float tolerance; the strict deployment gate remains failed. No frozen code/model/package was changed to force parity. These local results do not establish Lambda compatibility or performance.
-
-The current [portable-serving-v3 revision](portable-serving-findings.md) resolves the numerical failure in a new bundle. Only the query norm calls a defined reduction; all other core logic and model/scaler/retrieval/runtime/dependency payloads are preserved. The unchanged Linux verifier now passes all original thresholds, and an extra test confirms byte-identical response JSON without the timing field. Raw features and model scores are exact; transformed features stay within the original 1e-6 tolerance. Warm p95 is 6.99 ms and peak RSS 438 MiB. The original failed bundle and final study remain intact.
+Local native Linux arm64 measurements under a two-CPU, 1 GiB limit are 1.93-second median startup, 6.99 ms warm p95 and 438 MiB peak RSS. These measurements exclude downloads and cloud initialization. Full protocol, historical evidence and runtime limitations are in the linked technical report.
 
 ## AWS demonstration
 

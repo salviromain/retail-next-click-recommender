@@ -116,6 +116,6 @@ These commands validate frozen scientific evidence, fixture tests and serving ev
 
 The executed creation sequence was make package-model, make verify-serving, then make benchmark-serving. Those creation commands refuse to overwrite completed output. Building a new engineering version requires a separate run/version and a new development replay; preserve all original model, experiment and final-study bytes. Earlier modeling/final scoring commands must not be rerun for serving work.
 
-## What remains
+## Current status
 
-Local packaging, deterministic inference, development parity and resource/latency benchmarks are complete. At this milestone no Docker image, cloud handler, S3 upload, Lambda function, public endpoint or AWS request had been created. The subsequent [minimal Linux check](linux-serving-findings.md) now verifies dependency installation and exact learned item ranks/scores on the same replay, with 6.90 ms warm p95 and 438 MiB peak RSS. Strict internal fusion-order/explanation-float parity still fails and blocks deployment under that protocol; the original bundle is unchanged. Cloud initialization, networking, concurrency and actual charges remain unmeasured. Keep the $15 total budget and the separate deployment authorization boundary.
+The active [serving package and Linux validation](portable-serving-findings.md) are complete, with 57 passing tests. The original package and measurements above remain historical evidence. Cloud runtime, networking, concurrency and actual charges remain unmeasured. Keep the $15 total budget and separate deployment scope.

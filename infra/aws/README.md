@@ -17,10 +17,6 @@ Measure artifact size and local parity; price the selected region/memory/workloa
 
 Deployment must be manual. CI must not assume cloud credentials or create resources. Retain a recorded demo and local replay after teardown. The optional one-off SageMaker job has a separate $5 envelope and no standing host.
 
-The [local model package](../../docs/local-serving-findings.md) is complete: 84 MB, exact development parity, 3.13 ms warm p95 and 511 MiB peak RSS on the measured Apple M4 host. These are local measurements, not Lambda results. Verify minimal Linux/OpenMP compatibility before choosing cloud memory and packaging; 512 MiB leaves essentially no margin based on the local peak. No AWS calls were made for this milestone.
-
-The [minimal Linux follow-up](../../docs/linux-serving-findings.md) now verifies installation and exact learned item ranks/scores on 1,000 development inputs. It measures 6.90 ms warm p95 and 438 MiB peak RSS under a local 1 GiB cap. The stronger internal-order/explanation precision check still fails, so deployment remains blocked by that gate. These are Debian Docker results, not Lambda measurements. The frozen bundle and final study remain unchanged; no image was pushed and no AWS request was made.
-
-The subsequent [portable-serving-v3 fix](../../docs/portable-serving-findings.md) passes the same strict local gate without changing thresholds or model weights. Full recommendation/explanation JSON excluding timing is exact across macOS/Linux; warm p95 is 6.99 ms and peak RSS 438 MiB. The original package/final evidence remain unchanged. This resolves the local numerical block only; no AWS runtime, deployment, upload or paid request was exercised or authorized.
+The [local serving package](../../docs/portable-serving-findings.md) is verified: 84 MB, Linux/macOS parity on 1,000 development requests and 57 passing tests. Local Linux measurements are 1.93-second median startup, 6.99 ms warm p95 and 438 MiB peak RSS under a 1 GiB limit. Use these as inputs to cloud sizing and cost estimates; actual Lambda performance remains unmeasured. Model weights and final-study evidence are preserved. No AWS resource or paid request has been created.
 
 Read the [architecture](../../docs/architecture.md) and [budget](../../docs/cost-estimate.md). Infrastructure code, cloud measurements and teardown remain future work.

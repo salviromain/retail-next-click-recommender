@@ -54,17 +54,13 @@ One scoring run evaluated the selected learner and fusion (both named references
 
 The partial September 30 slice is negative but uncertain (161 visits); complete visits ending before it retain +1.61 points. All misses, daily/prefix/repeat/unseen/support slices and catalog coverage are retained. Independent verification reconstructs every saved rank and checks source histories, prefixes, sampling, metrics/intervals and seven fixed score replays. Completed open/fit/score/resume attempts are rejected, with result/ledger bytes unchanged. The final period is consumed; preserve this release. Local serving is now complete below; AWS delivery remains pending, with spending $0.
 
-## 7. Package local inference — complete locally
+## 7. Package local inference — complete
 
-[Executed evidence](local-serving-findings.md): unchanged model/scaler, an 84 MB portable bundle with the September 23 pre-test snapshot, and exact parity on all 200 scores across 1,000 development queries. Five isolated fresh workers reach first response in 1.14–1.18 seconds; 3,000 warm sequential calls measure 2.50 ms median / 3.13 ms p95 with 511 MiB peak RSS on the named Apple M4 host. The 100 ms warm local engineering target is met. All 49 fixture tests pass. No final-period data or AWS access occurs in packaging/benchmarking.
+The [versioned serving package and Linux validation](portable-serving-findings.md) are complete. The package accepts observed item IDs and elapsed visit time, validates inputs, handles unknown items, and returns ten ranked IDs with behavioral signals and model identity. It uses the unchanged selected weights/scaler and a pre-test retrieval snapshot.
 
-Implement a callable interface accepting recent item IDs plus observed elapsed visit time (or timestamps from which to derive it), and returning ranked IDs, behavioral signals, model version and elapsed inference time. The frozen full model requires its elapsed-time input. Handle invalid inputs, unknown items and deterministic fallback. Replay development sessions for serving parity without invented product names or images.
+All 1,000 development requests pass Linux/macOS parity checks, including all 200 candidate scores and the recommendation response. All 57 tests pass. The 84 MB package measures 1.93-second median startup, 6.99 ms warm p95 and 438 MiB peak RSS on local native Linux arm64 under a two-CPU, 1 GiB limit. The 100 ms warm local target is met. The final test remains untouched by serving work.
 
-Measure warm p50/p95 latency, initialization, memory and artifact size on named hardware. Warm local p95 below 100 ms at 200 candidates is an engineering target, not a promise. Acceptance: versioned deterministic output, no runtime training, matching offline/online features and repeatable demo.
-
-The [minimal Linux/native-dependency check](linux-serving-findings.md) is now complete: all 200 learned item scores/ranks match on 1,000 development requests, with 6.90 ms warm p95, 438 MiB peak RSS and 1.94-second median fresh-worker first response. Strict fusion-array order/explanation precision still fails; no threshold or frozen model/package was changed. Resolve that gate in separately versioned serving work before deployment. Actual cloud timing remains unmeasured; local results do not establish Lambda latency or a safe cloud memory limit.
-
-That separately versioned [numerical fix is complete](portable-serving-findings.md): only the norm reduction changes, with model/scaler/retrieval bytes preserved and no threshold relaxation. All 1,000 requests pass the original Linux verifier and an exact response-JSON probe. The original macOS candidate order and learned predictions also remain unchanged on the replay. Fifty-seven fixture tests pass. Linux warm p95 is 6.99 ms, median fresh-worker first response 1.93 seconds and peak serving RSS 438 MiB. Current make linux-acceptance succeeds. Cloud work remains unperformed and separately scoped.
+Acceptance evidence is available through make linux-acceptance. Actual AWS runtime, latency and charges remain to be measured during the separate cloud milestone.
 
 ## 8. Deliver the AWS demonstration
 

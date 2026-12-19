@@ -14,11 +14,7 @@
 
 Allocations are project limits, not provider quotes or guaranteed bills. The core demo should be much smaller than its envelope under bounded usage, but we will measure the actual artifact and request workload before stating a bill estimate. No cloud infrastructure is created by this plan or its check workflow.
 
-Local packaging is now [measured](local-serving-findings.md): an 84 MB bundle, 511 MiB peak RSS, 1.14–1.18-second fresh-worker first response and 3.13 ms warm p95 on Apple M4. These exclude artifact download, Linux/container/cloud initialization and networking. They support trying a small on-demand function later; they do not determine its billed duration or memory. No AWS deployment or paid request was made.
-
-The subsequent [minimal Linux test](linux-serving-findings.md) measures 438 MiB peak RSS, 1.94-second median fresh-worker first response and 6.90 ms warm p95 under a local 1 GiB container limit. All learned per-item scores/ranks match on the replay, but strict intermediate/explanation precision remains open. The 613 MiB local dependency image was never pushed. These are further local measurements; AWS spending remains $0 and no cloud price/memory setting is inferred as guaranteed.
-
-The [portable numerical revision](portable-serving-findings.md) now passes strict local Linux parity with unchanged thresholds/weights: 438 MiB peak RSS, 1.93-second median fresh-worker first response and 6.99 ms warm p95. It reuses the same cached image and dependencies. No AWS service, image upload or paid request was involved; the $15 allowance remains unspent and actual cloud charges remain unmeasured.
+The [measured local package](portable-serving-findings.md) is 84 MB, with a 613 MiB cached dependency image, 438 MiB peak process memory, 1.93-second median startup and 6.99 ms warm p95 on local Linux. It passes the serving checks without changing model weights. These measurements exclude cloud initialization/downloads and do not determine billed AWS duration or memory. No AWS service or image upload was used; the $15 allowance remains unspent.
 
 ## What to price before deployment
 

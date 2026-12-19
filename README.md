@@ -4,7 +4,7 @@ Recommend the ten products a shopper is most likely to view next, using the clic
 
 The project develops **candidate retrieval → learned reranking → top-ten recommendations**, evaluates on later shopping sessions, and packages the selected model for a small AWS demonstration. The dataset supplies anonymous item IDs, so the demo will show IDs and behavioral ranking signals.
 
-**Status:** the selected model/protocol were frozen and the final temporal test was run once locally and independently verified. The reranking gain holds at **+1.61 mean-session Hit@10 points**, below the two-point stretch target. The numerical fix now passes strict minimal-Linux parity at unchanged thresholds: **6.99 ms warm p95, 438 MiB peak memory**, with byte-identical recommendation/explanation JSON on 1,000 development inputs. Weights and final evidence are unchanged; AWS is not deployed. **Additional AWS spending: $0. Budget: $15 total.**
+**Status:** the selected model/protocol were frozen and the final temporal test was run once locally and independently verified. The reranking gain holds at **+1.61 mean-session Hit@10 points**, below the two-point stretch target. Local serving is verified on Linux: **6.99 ms warm p95, 438 MiB peak memory**, with byte-identical recommendation/explanation JSON on 1,000 development inputs. Weights and final evidence are unchanged; AWS is not deployed. **Additional AWS spending: $0. Budget: $15 total.**
 
 ## Start here
 
@@ -23,16 +23,15 @@ The project develops **candidate retrieval → learned reranking → top-ten rec
 - [Which signals drive the gain? Feature-family ablation](docs/feature-ablation-findings.md)
 - [Frozen final evaluation: does the gain hold up?](docs/final-evaluation-findings.md)
 - [Local package: exact parity, startup, memory and inference](docs/local-serving-findings.md)
-- [Initial Linux check and its recorded numerical mismatch](docs/linux-serving-findings.md)
-- [Numerical fix: current strict Linux acceptance passes](docs/portable-serving-findings.md)
+- [Local serving, Linux validation and benchmarks](docs/portable-serving-findings.md)
 
 ## Local inference
 
-The current [portable-serving-v3 bundle](docs/portable-serving-findings.md) uses the unchanged selected model/scaler and pre-test September 23 retrieval state. A defined float32 norm reduction resolves the [original Linux mismatch](docs/linux-serving-findings.md), with one core call changed. All 1,000 development inputs now pass the same Linux verifier and thresholds: candidate order and 200 model scores/ranks agree, and recommendation JSON including explanation values is byte-identical across platforms except timing. Original macOS prediction outputs remain unchanged on the replay; small changes to original explanation values are reported separately. No final-period data is used.
+The [versioned 84 MB serving package](docs/portable-serving-findings.md) uses the selected model, training-only scaler and a pre-test September 23 retrieval snapshot. All 1,000 development requests pass Linux/macOS parity checks, including candidate order, all 200 model scores and recommendation explanations. Model weights and final-study evidence remain unchanged.
 
-On local native Linux arm64 with two CPUs and a 1 GiB cap, five fresh workers reach first response in 1.93 seconds median. Across 3,000 sequential warm calls, median/p95 latency is **5.36 / 6.99 ms** and peak RSS is **438 MiB**. These measurements exclude downloads and cloud initialization. The image contains only serving dependencies/OpenMP; the private 84 MB bundle and replay stay out of Git.
+Input is observed item IDs plus elapsed visit time. Output includes ten ranked IDs, scores, behavioral signals and model identity. On local native Linux arm64 with two CPUs and a 1 GiB cap, median startup is **1.93 seconds**, warm median/p95 latency is **5.36 / 6.99 ms**, and peak RSS is **438 MiB**. These are local measurements; AWS deployment is still planned. Private artifacts and individual replay inputs stay out of Git.
 
-Input is observed item IDs plus elapsed visit time. Output includes top-ten IDs, ranking scores, behavioral signals and model identity. [Current contract, command, evidence and limitations](docs/portable-serving-findings.md). All **57 fixture tests** pass; `make linux-acceptance` now succeeds without predictions, final-data access, Docker or networking. Historical failed acceptance remains available as `make linux-acceptance-legacy`. AWS deployment is still separate work.
+All **57 tests** pass. `make linux-acceptance` verifies the saved evidence without predictions, Docker, networking or final-test access. [Run instructions and detailed evidence](docs/portable-serving-findings.md).
 
 ## Final test result
 
