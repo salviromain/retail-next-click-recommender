@@ -21,6 +21,8 @@ The [learned comparison](learned-reranking-findings.md) measures +1.63 mean-sess
 
 The [retrained feature-family ablation](feature-ablation-findings.md) reuses the sealed v3 matrices and all candidate pools. It verifies exact full-model reproduction and compares seven removals plus fusion-only/joint controls, without replacing the selected model. This tests conditional ranking-input value; it does not remove retrieval sources or establish that serving artifacts can omit those generators.
 
+The [v5 final release](final-evaluation-findings.md) freezes source/config/code/model/scaler identities before access, then seals an independent final cohort and seven causal snapshots before one scoring run. Its 50,000-session test confirms +1.61 Hit@10 points over fusion, below the two-point strong-result target. Earlier completed final visits can enter later snapshots under the prospective policy; the ranker never refits. Exclusive ledgers and committed-file/hash checks reject completed-run repetition. Raw pools/scores remain local for independent verification.
+
 The [daily refresh experiment](retrieval-refresh-findings.md) rebuilds all sources from sessions completed before the visit's start-day cutoff. It preserves v1 and materially increases candidate coverage. The supervised experiment regenerates training features from nine matching historical snapshots and reuses the verified 14 evaluation snapshots.
 
 Keep source bytes and individual events locally. Use compact, versioned outputs: generator tables, item-index mapping, static features, selected ranker/preprocessing, candidate policy and manifest. Each run gets separate ignored data/processed/recommendation/runs/<run-id>/ artifacts and aggregate reports/recommendation/<run-id>/ evidence. No credentials or individual shopping sequences go into Git.
@@ -29,7 +31,7 @@ Freeze the generator algorithm and refresh rule before generating ranker-trainin
 
 ## Inference contract — to implement
 
-Input: a bounded ordered list of observed item IDs, optionally per-click timestamps. Validate item-ID types, maximum prefix length and chronological order. If timestamps are absent, disable time-dependent features consistently in training and serving or use the recorded ordering-only model; do not fabricate timing inputs.
+Input: a bounded ordered list of observed item IDs plus elapsed time from the first observed click to the latest, or per-click timestamps from which to derive that value. The selected frozen full model includes elapsed_seconds, so its input must remain available for parity; the ablated context-free variant was not promoted. Validate ID types, length, nonnegative elapsed time and chronological order. The demo can replay recorded development prefixes with their actual timing values.
 
 Output: up to ten unique item IDs, rank, score, deterministic source signals, model version and elapsed inference time. Unknown products use explicit fallback. Explain signals such as prior transition support or observed-prefix membership; do not invent product identities or reasons grounded in missing content.
 
@@ -47,6 +49,6 @@ A one-off SageMaker CPU job is optional if a pre-priced input size, instance/run
 
 ## Implementation sequence
 
-Original audit and frozen-v1/v2 modeling scripts remain unchanged to preserve hashes. The modeling package is src/retail_recommender/: data isolation, behavioral models, sampled evaluation, causal feature generation and grouped learned ranking. After the selected artifacts and final evaluation are separately frozen, implement packaging and an inference adapter. Finally implement deployment/teardown under [infra/aws](../infra/aws/README.md).
+Original audit and v1–v4 modeling scripts/reports remain unchanged to preserve hashes. The package in src/retail_recommender/ implements data isolation, behavioral retrieval, causal features, learned ranking, ablations and the separate completed final gate/evaluator. Next implement packaging and an inference adapter with development replay parity, then deployment/teardown under [infra/aws](../infra/aws/README.md). Production latency and cloud cost have not yet been measured.
 
 The exact phases, completion criteria and status are in the [project plan](project-plan.md) and [milestone checklist](implementation-roadmap.md).

@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "arguments": [
+        "open"
+      ],
+      "rejected_before_reexecution": true,
+      "exception": "FileExistsError"
+    },
+    {
+      "arguments": [
+        "fit"
+      ],
+      "rejected_before_reexecution": true,
+      "exception": "FileExistsError"
+    },
+    {
+      "arguments": [
+        "score"
+      ],
+      "rejected_before_reexecution": true,
+      "exception": "FileExistsError"
+    },
+    {
+      "arguments": [
+        "score",
+        "--resume"
+      ],
+      "rejected_before_reexecution": true,
+      "exception": "FileExistsError"
+    }
+  ],
+  "unchanged_report_hashes": {
+    "result.json": "d608300078a31286842ad08621941ff67b304f42df475035b194354f61e2e893",
+    "freeze.json": "eff4084975b7ba188e4bfee69d1effca63c953ab35bf074c205957d4eedb13bd",
+    "access.json": "000cd302a17f5e1556b749ea55dc632a238722e9db1306e28be653b8d46b05cd",
+    "snapshot-fitting-started.json": "6fdfdc7e746987a5fba12a87d79142a69e81870e956dfe06d5e5324792426390",
+    "scoring-started.json": "42d184b0d46aa48761bb3360aa94a275c65adc70dadbfe4953d95266bcebc300"
+  },
+  "result_and_ledgers_unchanged": true,
+  "aws_spend_usd": 0
+}

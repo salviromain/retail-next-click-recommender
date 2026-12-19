@@ -1,0 +1,18 @@
+{
+  "freeze_sha256": "eff4084975b7ba188e4bfee69d1effca63c953ab35bf074c205957d4eedb13bd",
+  "code_hashes": {
+    "src/retail_recommender/final_release.py": "75df5cca1e933a983994fdd5c6901749d2ab1beb5f6b8a76318c0c7070496a22",
+    "src/retail_recommender/final_data.py": "e04b7afe8bba4621ba3f6855d7ea8f77a68520a1e706fcd90bc7f0b52e890be2",
+    "src/retail_recommender/final_retrieval.py": "7a73d8e660ced1f53e1b6e26faa457a1f6a55cc174f31248c98a624b9b15f725",
+    "src/retail_recommender/final_scoring.py": "3bcfdc5a5d5a743c0b9276785d5ad107c4b3b866ed3fce97b14bed43b1e350e4",
+    "src/retail_recommender/final_metrics.py": "0e991ed57532a283a915a936a088f6e1e6233f27248a139e2eef2b9ef4de675d",
+    "scripts/run_final_evaluation.py": "765751934a525a6d939af54f59b4c5626b31f63abb84ca9d61255c4ae1339838",
+    "scripts/verify_final_evaluation.py": "04093e82009fef76f4c450f644bad82112c7ae0634fbcf39a7914a986a0e8e2c",
+    "tests/test_final_evaluation.py": "b75522bebbd67c87990d5311c749c4662c94559efe7a148fad10e4196f1104e1"
+  },
+  "started_at_utc": "2026-12-18T20:40:30.761357+00:00",
+  "stage": "scoring-started",
+  "freeze_commit": "854fe44fbe9b148aeb2eab255d4e711b3cc16fa9",
+  "final_access_authorized": true,
+  "aws_spend_usd": 0.0
+}

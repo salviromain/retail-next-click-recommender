@@ -1,0 +1,53 @@
+{
+  "verified_at_utc": "2026-12-18T20:48:09.354945+00:00",
+  "freeze_sha256": "eff4084975b7ba188e4bfee69d1effca63c953ab35bf074c205957d4eedb13bd",
+  "result_sha256": "d608300078a31286842ad08621941ff67b304f42df475035b194354f61e2e893",
+  "dataset_sha256": "23a722911d3dded70b09eab9a188ba0f0b995b727d12fa8f752d3208509c13f7",
+  "snapshots_sha256": "b5b5efa605a49b6bf7adc02fb5cebefa5f1a81b79cb2d5f6b1e517cc336b4c66",
+  "verifier_code_sha256": "04093e82009fef76f4c450f644bad82112c7ae0634fbcf39a7914a986a0e8e2c",
+  "all_query_ranks_from_saved_scores_verified": 158902,
+  "independent_eligibility_prefixes_sampling_checked": true,
+  "independent_sql_metrics_and_bootstrap_passed": true,
+  "snapshot_history_catalog_support_verified": true,
+  "real_query_score_replays": 7,
+  "history_disclosure": [
+    {
+      "cutoff": "2014-09-24",
+      "completed_final_visits_in_history": 0,
+      "own_session_overlap": 0
+    },
+    {
+      "cutoff": "2014-09-25",
+      "completed_final_visits_in_history": 56498,
+      "own_session_overlap": 0
+    },
+    {
+      "cutoff": "2014-09-26",
+      "completed_final_visits_in_history": 112966,
+      "own_session_overlap": 0
+    },
+    {
+      "cutoff": "2014-09-27",
+      "completed_final_visits_in_history": 153779,
+      "own_session_overlap": 0
+    },
+    {
+      "cutoff": "2014-09-28",
+      "completed_final_visits_in_history": 186156,
+      "own_session_overlap": 0
+    },
+    {
+      "cutoff": "2014-09-29",
+      "completed_final_visits_in_history": 206467,
+      "own_session_overlap": 0
+    },
+    {
+      "cutoff": "2014-09-30",
+      "completed_final_visits_in_history": 230215,
+      "own_session_overlap": 0
+    }
+  ],
+  "previous_runs_and_selected_model_unchanged": true,
+  "final_scored_once": true,
+  "aws_spend_usd": 0.0
+}

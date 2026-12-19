@@ -46,17 +46,17 @@ Use the already inspected September 17–23 week for stress checks: short prefix
 
 Acceptance: a scorecard distinguishes retrieval from ranking gains, includes misses and identifies selected models. A losing reranker does not prevent choosing a better simple method for the demo.
 
-## 6. Freeze and evaluate the final period
+## 6. Freeze and evaluate the final period — complete
 
-Fix model choices, features, candidates, limits, decision rules and evaluation code. Declare whether ranker weights stay fixed or are refitted on September 1–23 before final access. If refitting, regenerate all features with historical daily snapshots and fit transforms only on refit data. Declare the final-period daily refresh schedule using only sessions completed before each visit's start-day cutoff; any use of earlier completed final-period visits must be explicit. Commit source/config/code/artifact hashes before final scoring. The current development experiment creates no final reader or final snapshots.
+The [v5 prospective protocol](final-evaluation-protocol.md) and committed release freeze fixed the exact selected v3 model/scaler/all 23 features, candidate policy, daily refresh schedule, source/config/code hashes, sample and decision rules before final access. No ranker refit occurred. Earlier completed final visits may enter subsequent retrieval snapshots, identically for learner and fusion; future/evaluated visits never enter their own snapshot. This declared sequential policy supersedes the original v1 static-retrieval/refit sketch.
 
-Score the selected ranker, selected strongest reference and matched pool order once on September 24–30. September 30 ends near 03:00 UTC; report that partial day separately. Include session/click-weighted metrics, candidate recall, slices, paired intervals, daily checks and inference times. Retrieval misses remain failures.
+One scoring run evaluated the selected learner and fusion (both named references coincide) on 50,000 predetermined hash-selected complete sessions / 158,902 prefixes from September 24–30. Mean-session Hit@10 rises from 63.19% to 64.80%, **+1.61 points**, with a paired descriptive 95% interval of +1.48 to +1.74 points. MRR improves 4.11% and different-item click Hit@10 improves 1.94 points. The directional gain holds, below the two-point strong-result target. [Full verified findings](final-evaluation-findings.md).
 
-Acceptance: exact frozen artifacts identified, only selected models scored, reproduction guarded by hashes. Report disappointing results without substituting a new model after inspection.
+The partial September 30 slice is negative but uncertain (161 visits); complete visits ending before it retain +1.61 points. All misses, daily/prefix/repeat/unseen/support slices and catalog coverage are retained. Independent verification reconstructs every saved rank and checks source histories, prefixes, sampling, metrics/intervals and seven fixed score replays. Completed open/fit/score/resume attempts are rejected, with result/ledger bytes unchanged. The final period is consumed; preserve this release. Local serving latency and AWS delivery remain pending, with spending $0.
 
 ## 7. Package local inference
 
-Implement a callable interface accepting recent item IDs and returning ranked IDs, behavioral signals, model version and elapsed time. Handle invalid inputs, unknown items and deterministic fallback. Replay development sessions without invented product names or images.
+Implement a callable interface accepting recent item IDs plus observed elapsed visit time (or timestamps from which to derive it), and returning ranked IDs, behavioral signals, model version and elapsed inference time. The frozen full model requires its elapsed-time input. Handle invalid inputs, unknown items and deterministic fallback. Replay development sessions for serving parity without invented product names or images.
 
 Measure warm p50/p95 latency, initialization, memory and artifact size on named hardware. Warm local p95 below 100 ms at 200 candidates is an engineering target, not a promise. Acceptance: versioned deterministic output, no runtime training, matching offline/online features and repeatable demo.
 

@@ -4,7 +4,7 @@ Recommend the ten products a shopper is most likely to view next, using the clic
 
 The project develops **candidate retrieval → learned reranking → top-ten recommendations**, evaluates on later shopping sessions, and packages the selected model for a small AWS demonstration. The dataset supplies anonymous item IDs, so the demo will show IDs and behavioral ranking signals.
 
-**Status:** temporal data, eight explainable references, time-correct retrieval refresh, learned reranking and retrained feature-family ablation are complete. The selected learner adds a modest development gain; final evaluation and AWS deployment remain planned. **Additional AWS spending: $0. Budget: $15 total.**
+**Status:** the selected model/protocol were frozen and the final temporal test was run once locally and independently verified. The reranking gain holds at **+1.61 mean-session Hit@10 points**, below the two-point stretch target. Local serving and the AWS demonstration remain planned. **Additional AWS spending: $0. Budget: $15 total.**
 
 ## Start here
 
@@ -21,6 +21,20 @@ The project develops **candidate retrieval → learned reranking → top-ten rec
 - [Daily retrieval refresh: coverage comparison](docs/retrieval-refresh-findings.md)
 - [Learned reranking: measured value and limitations](docs/learned-reranking-findings.md)
 - [Which signals drive the gain? Feature-family ablation](docs/feature-ablation-findings.md)
+- [Frozen final evaluation: does the gain hold up?](docs/final-evaluation-findings.md)
+
+## Final test result
+
+The exact selected v3 model and scaler were frozen before final access, with no refit or ablation-based replacement. The final test uses a predeclared hash sample of **50,000 complete sessions / 158,902 next-click queries** from September 24–30, 2014. Retrieval follows the same causal daily refresh rule; earlier completed final-week visits may enter later snapshots, while ranker weights stay fixed.
+
+| Mean-session Hit@10 | Fusion reference | Selected learner | Gain |
+| --- | ---: | ---: | ---: |
+| Development stress | 63.69% | 65.33% | +1.63 pp |
+| Final test | 63.19% | **64.80%** | **+1.61 pp** |
+
+The final descriptive paired 95% interval is **+1.48 to +1.74 points**. Mean-session MRR improves **4.11%**, different-item click Hit@10 improves **1.94 points**, and recall@200 stays **87.05%** for both methods. The directional gain holds; the two-point strong-result target is not met.
+
+Complete visits ending before partial September 30 retain a +1.61-point gain. The partial date alone has 161 visits and a negative, uncertain -1.01-point estimate; it is included in the primary result and reported separately. [Freeze, all metrics/slices, intervals and verification](docs/final-evaluation-findings.md). **The final period has now been scored once and is consumed.** The development studies below remain historical evidence.
 
 ## Which signals drive the ranking gain?
 
@@ -37,7 +51,7 @@ The original 49,999 training queries were regenerated from nine daily historical
 | Validation, September 10–16 | 62.33% | **63.78%** | +1.46 pp |
 | Development stress, September 17–23 | 63.69% | **65.33%** | +1.63 pp |
 
-Fusion is also the strongest validation-selected behavioral reference. The later-period descriptive paired 95% interval is **+1.42 to +1.84 points**; mean-session MRR improves **3.41%** and different-item click Hit@10 improves **2.01 points**. Candidate recall@200 stays exactly **87.56% / 87.91%**, isolating ordering value from retrieval value. The gain is positive but below the predeclared two-point strong-result target. These are development results; the final period remains unscored. [All six models, diagnostics and explanations](docs/learned-reranking-findings.md).
+Fusion is also the strongest validation-selected behavioral reference. The later-period descriptive paired 95% interval is **+1.42 to +1.84 points**; mean-session MRR improves **3.41%** and different-item click Hit@10 improves **2.01 points**. Candidate recall@200 stays exactly **87.56% / 87.91%**, isolating ordering value from retrieval value. The gain is positive but below the predeclared two-point strong-result target. These are development results; final evaluation is reported separately above. [All six models, diagnostics and explanations](docs/learned-reranking-findings.md).
 
 ## Daily retrieval refresh results
 
@@ -55,7 +69,7 @@ The v3 ranking experiment above regenerated every training candidate/feature usi
 
 ## Frozen retrieval benchmark — v1
 
-Retrieval was fitted on 2.62 million complete earlier sessions, stopping before September 1. All eight references scored identical fixed samples of 20,000 later sessions per week; the reserved final period was excluded from the development snapshot.
+Retrieval was fitted on 2.62 million complete earlier sessions, stopping before September 1. All eight references scored identical fixed samples of 20,000 later sessions per week; the final period was excluded from that development snapshot.
 
 | Reference | Validation mean-session Hit@10 | Development stress mean-session Hit@10 |
 | --- | ---: | ---: |
@@ -80,13 +94,13 @@ The full YOOCHOOSE training clicks mirror passed checksum, archive and schema ch
 
 These are click-weighted feasibility scores, not learned-reranker results. Mean-session Hit@10 for transitions is 59.40%; different-item Hit@10 is 46.98%. The subsequent temporal experiments use stricter timestamp checks and different training blocks, with every reference recomputed on their common cohort. The pilot numbers remain context rather than a final score.
 
-Evidence: [audit](reports/yoochoose/audit.json), [independent verification](reports/yoochoose/verification.json), [findings and provenance](docs/yoochoose-feasibility.md). **September 24–30 remains unscored**; the last calendar day is partial. The pilot is now development evidence.
+Evidence: [audit](reports/yoochoose/audit.json), [independent verification](reports/yoochoose/verification.json), [findings and provenance](docs/yoochoose-feasibility.md). September 24–30 was unscored by this pilot and later used only by the separately frozen v5 final evaluation. The last calendar day is partial. The pilot remains development evidence.
 
 ## What a good result demonstrates
 
 Test whether learned ranking improves the order of the same candidates and whether the complete system beats the strongest selected behavioral reference on later sessions. Include retrieval misses, cold-item failures, repeat/different-item clicks, uncertainty, inference time and actual demo cost. Report a failure to improve honestly.
 
-The aspirational target is at least **two percentage points of mean-session Hit@10 improvement**, with limited MRR/different-item degradation and a positive descriptive paired interval. The current learner improves all three metrics on development stress but falls short of the gain threshold. [Exact v3 criteria](config/learned-reranking.json).
+The aspirational target is at least **two percentage points of mean-session Hit@10 improvement**, with limited MRR/different-item degradation and a positive descriptive paired interval. The selected learner improves these metrics on development stress and final, while falling short of that gain threshold. [Prospective final criteria](config/final-evaluation.json).
 
 ## Run current local work
 
@@ -102,13 +116,15 @@ make test
 
 `make check` validates the protocol, checked-in evidence hashes and local documentation links without raw clicks, network or AWS access. `make test` runs active next-click guards. A manually triggered [GitHub check workflow](.github/workflows/checks.yml) runs the same checks; verify available Actions minutes before using it.
 
-The new modeling dataset and references have also been run locally. `make verify-baselines` independently checks their saved metrics, candidate labels/features, hashes and temporal isolation using the ignored local artifacts. `make baseline-report` regenerates the report/chart; install requirements-reporting.txt for plotting. Preparation/fitting/scoring/export targets refuse silent overwrites. The stages and exact commands are in [the findings](docs/temporal-baseline-findings.md#evidence-and-reproduction).
+The modeling dataset and references were run locally. Their historical verification/report commands are recorded in [the findings](docs/temporal-baseline-findings.md#evidence-and-reproduction). Those earlier verifiers write metadata now sealed into v5; use `make verify-final` for the active release. Preparation/fitting/scoring/export targets refuse silent overwrites.
 
-The daily comparison has separate `refresh-fit`, `refresh-evaluate`, `verify-refresh` and `refresh-report` targets. The completed run refuses silent refitting/rescoring. `verify-refresh` needs the retained local snapshots; report regeneration uses aggregate development evidence. [Refresh protocol](docs/retrieval-refresh-protocol.md).
+The daily comparison has historical `refresh-fit`, `refresh-evaluate`, `verify-refresh` and `refresh-report` targets. The completed run refuses silent refitting/rescoring. Its report-writing verifier belongs to that earlier run; the active release checks its preserved evidence through `make verify-final`. [Refresh protocol](docs/retrieval-refresh-protocol.md).
 
-Learned ranking has separate historical-snapshot, feature verification, fit, validation, selected-model stress and reporting targets. `make verify-rerank` checks retained local artifacts; `make rerank-report` regenerates aggregate findings/chart with requirements-reporting.txt installed. [Stage order and reproduction limits](docs/learned-reranking-findings.md#evidence-and-reproduction). The operative ranking settings are config/learned-reranking.json; recommendation-project.json remains the hash-frozen v1 control.
+Learned ranking has historical snapshot, feature verification, fit, validation, selected-model stress and reporting targets. [Executed stage order and reproduction limits](docs/learned-reranking-findings.md#evidence-and-reproduction). Preserve its existing report bytes in the current sealed checkout. The selected ranking settings are config/learned-reranking.json; recommendation-project.json remains the hash-frozen v1 control, and config/final-evaluation.json governs the completed final release.
 
-Feature ablation has separate `ablation-prepare`, `ablation-fit`, `ablation-evaluate`, `verify-ablation` and `ablation-report` targets. [Reproduction and retained-artifact requirements](docs/feature-ablation-findings.md#reproduction). The v4 input manifest seals all prior evidence; verify it with `make verify-ablation` without rewriting earlier run reports.
+Feature ablation has historical `ablation-prepare`, `ablation-fit`, `ablation-evaluate`, `verify-ablation` and `ablation-report` targets. [Executed stages and retained-artifact requirements](docs/feature-ablation-findings.md#reproduction). Its report-writing verifier must also remain unrerun in the v5 sealed checkout; the active final verifier checks the preserved evidence.
+
+The final release has separate guarded preflight/freeze/open/fit/score stages, all now completed and refusing replacement. Use `make verify-final` with the retained original artifacts/history, or `make final-report` from aggregate reports. Do not rerun earlier report-writing verifiers in this sealed release: prior report bytes are frozen dependencies. [Final audit trail](docs/final-evaluation-findings.md#audit-trail-and-safe-reproduction). Historical configs with final_scored=false describe their earlier control runs; v5 records the current completed final status.
 
 The download and audit are already complete. `make download` retrieves/verifies the 343 MB archive into ignored data/raw/yoochoose/. `make verify-audit` recomputes saved pilot metrics when the original local CSV/database/predictions exist. A clean clone contains aggregates, not those local files. The audit refuses to overwrite its scored report; see [reproduction notes](docs/yoochoose-feasibility.md#reproduction-and-files). Audit commands do not train a reranker or open the final test.
 
