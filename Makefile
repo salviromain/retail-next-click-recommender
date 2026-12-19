@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: check test verify-audit report download temporal-dataset baseline-fit baseline-evaluate training-export verify-baselines baseline-report
+.PHONY: check test verify-audit report download temporal-dataset baseline-fit baseline-evaluate training-export verify-baselines baseline-report refresh-fit refresh-evaluate verify-refresh refresh-report
 
 check:
 	$(PYTHON) scripts/check_project.py
@@ -34,3 +34,15 @@ verify-baselines:
 
 baseline-report:
 	MPLCONFIGDIR=.mplconfig $(PYTHON) scripts/report_local_baselines.py
+
+refresh-fit:
+	$(PYTHON) scripts/run_retrieval_refresh.py fit
+
+refresh-evaluate:
+	$(PYTHON) scripts/run_retrieval_refresh.py evaluate
+
+verify-refresh:
+	$(PYTHON) scripts/verify_retrieval_refresh.py
+
+refresh-report:
+	MPLCONFIGDIR=.mplconfig $(PYTHON) scripts/report_retrieval_refresh.py

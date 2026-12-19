@@ -88,6 +88,31 @@ def main():
                 scores = json.loads((report / (split + '.json')).read_text())
                 assert scores['evaluation_code_sha256'] == sha(ROOT / 'src/retail_recommender/evaluation.py')
                 assert not scores['final_accessed']
+    refresh_path = ROOT / 'config/retrieval-refresh.json'
+    if refresh_path.exists():
+        refresh = json.loads(refresh_path.read_text())
+        report = ROOT / 'reports/recommendation' / refresh['run_id']
+        if (report / 'verification.json').exists():
+            fitted = json.loads((report / 'fit.json').read_text())
+            checked = json.loads((report / 'verification.json').read_text())
+            assert fitted['refresh_config_sha256'] == sha(refresh_path)
+            assert fitted['reference_settings_sha256'] == sha(ROOT / 'config/local-baselines.json')
+            assert fitted['refresh_code_sha256'] == sha(ROOT / 'src/retail_recommender/refresh.py')
+            assert fitted['baseline_code_sha256'] == sha(ROOT / 'src/retail_recommender/baselines.py')
+            assert checked['fit_manifest_sha256'] == sha(report / 'fit.json')
+            assert checked['snapshots_verified'] == len(fitted['snapshots'])
+            assert not checked['final_accessed']
+            assert checked['final_event_rows'] == checked['final_target_rows'] == 0
+            for snapshot in fitted['snapshots']:
+                cutoff = dt.datetime.fromisoformat(snapshot['cutoff_exclusive'])
+                assert cutoff < dt.datetime.fromisoformat('2014-09-24')
+                assert dt.datetime.fromisoformat(snapshot['maximum_historical_end']) < cutoff
+                assert dt.datetime.fromisoformat(snapshot['minimum_assigned_session_start']) >= cutoff
+                assert snapshot['assigned_session_overlap'] == 0
+            for relative, digest in fitted['reference_report_hashes'].items():
+                assert sha(ROOT / relative) == digest
+            for split, digest in checked['result_sha256'].items():
+                assert sha(report / (split + '.json')) == digest
     count = local_links(ROOT)
     print(f'Protocol, original audit hashes, reserved-test status and {count} documentation files checked. No raw data, network or AWS access.')
 

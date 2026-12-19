@@ -2,6 +2,8 @@
 
 The fixed machine-readable choices are in [recommendation-project.json](../config/recommendation-project.json). This protocol precedes learned reranker training. The feasibility pilot is already development evidence; its original frozen settings remain in [yoochoose-audit.json](../config/yoochoose-audit.json).
 
+The static-retrieval design below remains the v1 control. The separately declared [daily refresh protocol](retrieval-refresh-protocol.md) tests causal updates on the same development rows and [improves coverage](retrieval-refresh-findings.md). It does not open the final period or silently change v1. A future supervised-ranking protocol must declare its refreshed training features and final update/freeze policy before running those stages.
+
 ## Dates and what can be fitted
 
 Use UTC timestamps and exclusive interval ends. Keep each session fully contained in one block; exclude boundary-spanning sessions. There must be no shared session IDs across blocks.

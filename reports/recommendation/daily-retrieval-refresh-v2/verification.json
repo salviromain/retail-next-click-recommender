@@ -1,0 +1,162 @@
+{
+  "verified_at_utc": "2026-12-18T06:11:15.996146+00:00",
+  "snapshot_checks": [
+    {
+      "cutoff": "2014-09-10",
+      "historical_session_membership_verified": true,
+      "own_session_overlap": 0,
+      "strict_end_boundary_verified": true,
+      "historical_order_verified": true,
+      "catalog_clicks_and_session_support_recomputed_from_past_events": true,
+      "real_query_predictions_reproduced": true,
+      "queries_reproduced": 1
+    },
+    {
+      "cutoff": "2014-09-11",
+      "historical_session_membership_verified": true,
+      "own_session_overlap": 0,
+      "strict_end_boundary_verified": true,
+      "historical_order_verified": true,
+      "catalog_clicks_and_session_support_recomputed_from_past_events": true,
+      "real_query_predictions_reproduced": true,
+      "queries_reproduced": 1
+    },
+    {
+      "cutoff": "2014-09-12",
+      "historical_session_membership_verified": true,
+      "own_session_overlap": 0,
+      "strict_end_boundary_verified": true,
+      "historical_order_verified": true,
+      "catalog_clicks_and_session_support_recomputed_from_past_events": true,
+      "real_query_predictions_reproduced": true,
+      "queries_reproduced": 1
+    },
+    {
+      "cutoff": "2014-09-13",
+      "historical_session_membership_verified": true,
+      "own_session_overlap": 0,
+      "strict_end_boundary_verified": true,
+      "historical_order_verified": true,
+      "catalog_clicks_and_session_support_recomputed_from_past_events": true,
+      "real_query_predictions_reproduced": true,
+      "queries_reproduced": 1
+    },
+    {
+      "cutoff": "2014-09-14",
+      "historical_session_membership_verified": true,
+      "own_session_overlap": 0,
+      "strict_end_boundary_verified": true,
+      "historical_order_verified": true,
+      "catalog_clicks_and_session_support_recomputed_from_past_events": true,
+      "real_query_predictions_reproduced": true,
+      "queries_reproduced": 1
+    },
+    {
+      "cutoff": "2014-09-15",
+      "historical_session_membership_verified": true,
+      "own_session_overlap": 0,
+      "strict_end_boundary_verified": true,
+      "historical_order_verified": true,
+      "catalog_clicks_and_session_support_recomputed_from_past_events": true,
+      "real_query_predictions_reproduced": true,
+      "queries_reproduced": 1
+    },
+    {
+      "cutoff": "2014-09-16",
+      "historical_session_membership_verified": true,
+      "own_session_overlap": 0,
+      "strict_end_boundary_verified": true,
+      "historical_order_verified": true,
+      "catalog_clicks_and_session_support_recomputed_from_past_events": true,
+      "real_query_predictions_reproduced": true,
+      "queries_reproduced": 1
+    },
+    {
+      "cutoff": "2014-09-17",
+      "historical_session_membership_verified": true,
+      "own_session_overlap": 0,
+      "strict_end_boundary_verified": true,
+      "historical_order_verified": true,
+      "catalog_clicks_and_session_support_recomputed_from_past_events": true,
+      "real_query_predictions_reproduced": true,
+      "queries_reproduced": 1
+    },
+    {
+      "cutoff": "2014-09-18",
+      "historical_session_membership_verified": true,
+      "own_session_overlap": 0,
+      "strict_end_boundary_verified": true,
+      "historical_order_verified": true,
+      "catalog_clicks_and_session_support_recomputed_from_past_events": true,
+      "real_query_predictions_reproduced": true,
+      "queries_reproduced": 1
+    },
+    {
+      "cutoff": "2014-09-19",
+      "historical_session_membership_verified": true,
+      "own_session_overlap": 0,
+      "strict_end_boundary_verified": true,
+      "historical_order_verified": true,
+      "catalog_clicks_and_session_support_recomputed_from_past_events": true,
+      "real_query_predictions_reproduced": true,
+      "queries_reproduced": 1
+    },
+    {
+      "cutoff": "2014-09-20",
+      "historical_session_membership_verified": true,
+      "own_session_overlap": 0,
+      "strict_end_boundary_verified": true,
+      "historical_order_verified": true,
+      "catalog_clicks_and_session_support_recomputed_from_past_events": true,
+      "real_query_predictions_reproduced": true,
+      "queries_reproduced": 1
+    },
+    {
+      "cutoff": "2014-09-21",
+      "historical_session_membership_verified": true,
+      "own_session_overlap": 0,
+      "strict_end_boundary_verified": true,
+      "historical_order_verified": true,
+      "catalog_clicks_and_session_support_recomputed_from_past_events": true,
+      "real_query_predictions_reproduced": true,
+      "queries_reproduced": 1
+    },
+    {
+      "cutoff": "2014-09-22",
+      "historical_session_membership_verified": true,
+      "own_session_overlap": 0,
+      "strict_end_boundary_verified": true,
+      "historical_order_verified": true,
+      "catalog_clicks_and_session_support_recomputed_from_past_events": true,
+      "real_query_predictions_reproduced": true,
+      "queries_reproduced": 1
+    },
+    {
+      "cutoff": "2014-09-23",
+      "historical_session_membership_verified": true,
+      "own_session_overlap": 0,
+      "strict_end_boundary_verified": true,
+      "historical_order_verified": true,
+      "catalog_clicks_and_session_support_recomputed_from_past_events": true,
+      "real_query_predictions_reproduced": true,
+      "queries_reproduced": 1
+    }
+  ],
+  "snapshots_verified": 14,
+  "unchanged_reference_reports_and_model": true,
+  "unchanged_development_source": true,
+  "same_v1_queries_and_denominators": true,
+  "metrics_recomputed_independently_in_sql": true,
+  "frozen_policy_exactly_matches_original_scores": true,
+  "coverage_gain_and_catalog_membership_verified": true,
+  "final_request_rejected_before_io": true,
+  "final_event_rows": 0,
+  "final_target_rows": 0,
+  "fit_manifest_sha256": "e17c82d05bf171a9833f2bc2444e28f4a676637c822d668a72a108ea290cf159",
+  "result_sha256": {
+    "validation": "de29f4d0c1ff57fdc4ed27297f7fd4aa46ba20e9dc51b2f9b91c5dbce96aafde",
+    "development_stress": "39f0b9cf58d73ee81e8fa4f88f5bbf64dd5f4618b5b3361273a1c87cd1e68055"
+  },
+  "final_accessed": false,
+  "aws_spend_usd": 0.0
+}

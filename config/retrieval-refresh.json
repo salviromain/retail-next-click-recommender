@@ -1,0 +1,23 @@
+{
+  "version": "2.0",
+  "run_id": "daily-retrieval-refresh-v2",
+  "reference_run": "temporal-baselines-v1",
+  "reference_settings": "config/local-baselines.json",
+  "evaluation_splits": ["validation", "development_stress"],
+  "training_start_inclusive": "2014-07-19",
+  "refresh_rule": "Daily midnight UTC snapshot assigned by session start date, fixed for that entire session; fit only historical sessions with start>=training_start and observed end strictly before snapshot cutoff.",
+  "window": "Expanding history from the same July 19 start as v1; no window or method tuning in this run.",
+  "query_cohort": "Use exactly the saved v1 evaluation query IDs, labels, weights and prefixes; do not resample or change eligibility. Group all queries of a session under the snapshot preceding its start.",
+  "policies": ["frozen_v1", "popularity_catalog_refresh", "full_daily_refresh"],
+  "ablation": "Popularity/catalog refresh updates only popularity scores and fallback catalog; transition/cooccurrence/session-neighbor sources remain frozen at v1. Full daily refresh updates all sources with unchanged algorithms, limits and fusion weights.",
+  "primary_comparison": "full_daily_refresh fusion vs frozen_v1 fusion",
+  "primary_metric": "click candidate recall@200 on the same queries",
+  "secondary_metrics": ["candidate recall@100", "mean-session candidate recall@200", "mean-session Hit@10", "mean-session MRR@10", "click Hit@10", "cold-item coverage", "daily stability", "runtime", "artifact bytes"],
+  "decomposition": "Separate newly available historical catalog targets, previously known targets with changed candidate membership, and observed-prefix-only targets; count recovered and lost targets. Do not interpret a ranking gain as supervised reranking.",
+  "bootstrap": {"seed": 2718, "replicates": 2000, "unit": "session", "click_weighted_method": "Resample complete sessions and recompute ratio of total coverage hits to total queries; also report mean-session difference.", "caution": "Descriptive development intervals; shared products and temporal dependence remain."},
+  "final_access": false,
+  "final_period_start_exclusive": "2014-09-24",
+  "aws_spend_usd": 0,
+  "learned_ranker_training": false,
+  "future_ranker_requirement": "Regenerate ranker-training candidates/features using historical snapshots available before each training session; do not pair frozen v1 training features with refreshed inference features without a new evaluated design."
+}

@@ -19,3 +19,9 @@ Planning documents describe future work. Dataset preparation for the new model e
 The development-only snapshot, eight explainable behavioral references, fixed-sample validation/stress comparison and real candidate-feature export are complete. See [measured evidence](temporal-baseline-findings.md). Fixed source fusion was selected on validation and stayed strongest on the inspected development stress sample. No learned reranker was fitted, and the reserved period and AWS allowance remain unused.
 
 Freezing retrieval before September exposed substantial catalog freshness limitations: about 30% of validation targets were absent from fitting. Preserve this declared benchmark unchanged. A later rolling catalog/retrieval experiment must use only earlier completed sessions and a separately committed protocol/version; it cannot silently replace these results or consume the reserved final period.
+
+## December 18, 2026: daily retrieval refresh comparison
+
+The separately declared v2 experiment uses 14 daily snapshots, each fitted only on sessions completed strictly before a visit's start-day midnight. All methods/weights and the v1 evaluation query IDs were retained. Full refresh increases fusion recall@200 from 56.67% to 87.56% on validation and 55.28% to 87.91% on development stress. Updating popularity/catalog alone reaches 59.40% / 57.89%, a much smaller gain. [Evidence and limitations](retrieval-refresh-findings.md).
+
+Independent checks reproduce the past-event catalog/support, session membership and example predictions for every snapshot, recompute metrics in SQL, and confirm unchanged v1 evidence and source data. No final period, supervised ranker or AWS service was used. Next regenerate ranker-training features under the same availability rule; do not mix frozen-v1 feature distributions with refreshed serving features. The final release protocol remains to be declared before opening the reserved period.

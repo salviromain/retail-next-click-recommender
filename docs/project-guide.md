@@ -18,6 +18,8 @@ We verified 33 million clicks across 9.25 million sessions. A simple transition 
 
 A learned reranker, final evaluation and AWS deployment have not been completed. The pilot establishes feasibility; it does not establish a reranking gain.
 
+The subsequent [time-correct daily refresh test](retrieval-refresh-findings.md) now finds the next item among 200 candidates on roughly 88% of the same development examples, up from about 55–57% with stale history. Refreshing the behavioral relationships helps much more than updating popularity alone. This gives a future ranker better candidates, but does not establish that supervised reranking will improve their order.
+
 ## What success looks like
 
 A reproducible comparison shows whether learned ranking beats strong behavioral references on later visits. A bounded AWS demonstration shows that the selected system can serve requests. If a simpler method wins, we select it and explain the result.
