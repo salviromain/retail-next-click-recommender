@@ -16,6 +16,8 @@ Allocations are project limits, not provider quotes or guaranteed bills. The cor
 
 Local packaging is now [measured](local-serving-findings.md): an 84 MB bundle, 511 MiB peak RSS, 1.14–1.18-second fresh-worker first response and 3.13 ms warm p95 on Apple M4. These exclude artifact download, Linux/container/cloud initialization and networking. They support trying a small on-demand function later; they do not determine its billed duration or memory. No AWS deployment or paid request was made.
 
+The subsequent [minimal Linux test](linux-serving-findings.md) measures 438 MiB peak RSS, 1.94-second median fresh-worker first response and 6.90 ms warm p95 under a local 1 GiB container limit. All learned per-item scores/ranks match on the replay, but strict intermediate/explanation precision remains open. The 613 MiB local dependency image was never pushed. These are further local measurements; AWS spending remains $0 and no cloud price/memory setting is inferred as guaranteed.
+
 ## What to price before deployment
 
 Choose one region, record the date/rates, and use measured artifact bytes, requested memory, cold/warm seconds, maximum request count, storage duration, data transfer and log volume. Recheck the estimate against the remaining cumulative allowance including taxes and any existing project charges. Do not rely on free-tier credits.

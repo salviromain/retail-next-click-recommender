@@ -1,0 +1,25 @@
+{
+  "queries": 1000,
+  "pool_mismatch_queries": 1,
+  "ranking_mismatch_queries": 1,
+  "queries_with_exact_scores": 999,
+  "max_raw_feature_difference": 21413.0,
+  "max_transformed_feature_difference": 2.724372386932373,
+  "max_model_score_difference": 0.43627426497310884,
+  "max_response_differences": {
+    "response.recommendations[].score": 0.0,
+    "response.recommendations[].signals.last_item.score": 0.0,
+    "response.recommendations[].signals.transition.score": 0.0,
+    "response.recommendations[].signals.time_decay_transition.score": 0.0,
+    "response.recommendations[].signals.session_knn.score": 9.59774574482708e-06,
+    "response.recommendations[].signals.prefix.score": 0.0,
+    "response.recommendations[].signals.fusion.score": 0.0,
+    "response.recommendations[].signals.cooccurrence_cosine.score": 0.0,
+    "response.recommendations[].signals.cooccurrence_shrunk.score": 0.0,
+    "response.recommendations[].signals.popularity.score": 0.0
+  },
+  "non_float_response_mismatches": 0,
+  "mismatch_examples": [],
+  "final_accessed": false,
+  "aws_spend_usd": 0
+}

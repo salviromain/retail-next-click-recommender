@@ -1,0 +1,29 @@
+{
+  "created_at_utc": "2026-12-18T23:59:23.785106+00:00",
+  "image_id": "sha256:56353a73e10cbe97f81f5b3f6dca381ad7885e73c4e55cd8c3b4924493744826",
+  "image_size_bytes": 642934089,
+  "platform": "linux/arm64",
+  "base_image": "docker.io/library/python:3.12-slim-bookworm@sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101",
+  "engine": {
+    "engine_endpoint": "unix:///Users/rsalvi/.docker/run/docker.sock",
+    "os": "linux",
+    "architecture": "aarch64",
+    "operating_system": "Docker Desktop",
+    "engine_version": "29.9.3"
+  },
+  "config_sha256": "96fe245354e2289e2a2313e0750f82c7c7878236c42e529809951fafe803d8ab",
+  "inputs_sha256": "a3736ee8d95f581fad5955a54c53fe9d72e587cc41dd854b76113c391035f94b",
+  "orchestrator_sha256": "073de67c502823f1df2f85b0f61e99d07c3375afe826eb98fb524fad2cc82843",
+  "source_package_manifest_sha256": "f10dd47f4ffbf336ce173ff0db9962a28075deb88769a94179e18f108aea2bf4",
+  "build_context_files": {
+    "Dockerfile": "0259ec76e763fc11545001e86dec49b5d91673e3c6d94367f70b069857993fc7",
+    "requirements.lock": "2b8965902d1db6c2d7c5bee28db567871fbebf51dd0ab897a55361f0078ae2fa",
+    "verify_linux_package.py": "53c0c7a7e820bcf3d1c52aae53523d65738dd629f726ae1ec521e9f0d3df9a05",
+    "benchmark_serving_worker.py": "3641cf6c59a86e46b0201ef0c466302a3627e1f6598b4492f76fd77183bbbe8c"
+  },
+  "build_seconds": 0.6327600410149898,
+  "model_or_replay_in_image": false,
+  "image_pushed": false,
+  "final_accessed": false,
+  "aws_spend_usd": 0
+}

@@ -19,4 +19,6 @@ Deployment must be manual. CI must not assume cloud credentials or create resour
 
 The [local model package](../../docs/local-serving-findings.md) is complete: 84 MB, exact development parity, 3.13 ms warm p95 and 511 MiB peak RSS on the measured Apple M4 host. These are local measurements, not Lambda results. Verify minimal Linux/OpenMP compatibility before choosing cloud memory and packaging; 512 MiB leaves essentially no margin based on the local peak. No AWS calls were made for this milestone.
 
+The [minimal Linux follow-up](../../docs/linux-serving-findings.md) now verifies installation and exact learned item ranks/scores on 1,000 development inputs. It measures 6.90 ms warm p95 and 438 MiB peak RSS under a local 1 GiB cap. The stronger internal-order/explanation precision check still fails, so deployment remains blocked by that gate. These are Debian Docker results, not Lambda measurements. The frozen bundle and final study remain unchanged; no image was pushed and no AWS request was made.
+
 Read the [architecture](../../docs/architecture.md) and [budget](../../docs/cost-estimate.md). Infrastructure code, cloud measurements and teardown remain future work.

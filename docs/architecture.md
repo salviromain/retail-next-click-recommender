@@ -35,7 +35,9 @@ Input: a bounded ordered list of observed item IDs plus elapsed time from the fi
 
 Output: up to ten unique item IDs, rank, score, deterministic source signals, model version and elapsed inference time. Unknown products use explicit fallback. Explain signals such as prior transition support or observed-prefix membership; do not invent product identities or reasons grounded in missing content.
 
-The versioned numerical/text bundle is 84 MB with a pre-test September 23 snapshot. The measured Apple M4 host reaches first response in 1.14–1.18 seconds from inside a fresh process; warm JSON requests take 2.50 ms median / 3.13 ms p95, with 511 MiB peak process RSS. See [protocol, evidence, actual response fields and limitations](local-serving-findings.md). Linux compatibility and actual cloud resources remain to be measured before selecting a deployment configuration.
+The versioned numerical/text bundle is 84 MB with a pre-test September 23 snapshot. The measured Apple M4 host reaches first response in 1.14–1.18 seconds from inside a fresh process; warm JSON requests take 2.50 ms median / 3.13 ms p95, with 511 MiB peak process RSS. See [protocol, evidence, actual response fields and limitations](local-serving-findings.md). These original macOS measurements precede the Linux follow-up below; actual cloud resources remain unmeasured.
+
+The subsequent [minimal Debian arm64 check](linux-serving-findings.md) confirms all 200 learned per-item scores/ranks on 1,000 development requests without training/AWS packages. Linux measures 6.90 ms warm p95, 438 MiB peak RSS and 1.94-second median first response inside fresh workers. One fusion array swaps positions 71/72 and 42 explanation responses exceed the strict float tolerance; the strict deployment gate remains failed. No frozen code/model/package was changed to force parity. These local results do not establish Lambda compatibility or performance.
 
 ## AWS demonstration
 
@@ -49,6 +51,6 @@ A one-off SageMaker CPU job is optional if a pre-priced input size, instance/run
 
 ## Implementation sequence
 
-Original audit and v1–v4 modeling scripts/reports remain unchanged to preserve hashes. The package in src/retail_recommender/ implements data isolation, behavioral retrieval, causal features, learned ranking, ablations and the separate completed final gate/evaluator. Local packaging, callable inference, development parity and resource benchmarks are complete. Next verify minimal Linux compatibility, then prepare deployment/teardown under [infra/aws](../infra/aws/README.md). Production latency and cloud cost have not yet been measured.
+Original audit and v1–v4 modeling scripts/reports remain unchanged to preserve hashes. The package in src/retail_recommender/ implements data isolation, behavioral retrieval, causal features, learned ranking, ablations and the separate completed final gate/evaluator. Local packaging, callable inference, development parity and resource benchmarks are complete. Minimal Linux installation/prediction checks are complete, with strict intermediate/explanation parity still open. Resolve that in separately versioned engineering work before preparing deployment/teardown under [infra/aws](../infra/aws/README.md). Production latency and cloud cost have not yet been measured.
 
 The exact phases, completion criteria and status are in the [project plan](project-plan.md) and [milestone checklist](implementation-roadmap.md).

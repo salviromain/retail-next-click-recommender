@@ -1,0 +1,179 @@
+{
+  "completed_at_utc": "2026-12-19T00:00:58.155952+00:00",
+  "parity": {
+    "passed": false,
+    "completed_all_development_queries": true,
+    "system": "Linux",
+    "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+    "machine": "aarch64",
+    "python": "3.12.16",
+    "uid": 10001,
+    "os_release": {
+      "NAME": "Debian GNU/Linux",
+      "ID": "debian",
+      "PRETTY_NAME": "Debian GNU/Linux 12 (bookworm)",
+      "VERSION_ID": "12",
+      "VERSION": "12 (bookworm)",
+      "VERSION_CODENAME": "bookworm",
+      "HOME_URL": "https://www.debian.org/",
+      "SUPPORT_URL": "https://www.debian.org/support",
+      "BUG_REPORT_URL": "https://bugs.debian.org/"
+    },
+    "installed_packages": {
+      "pip": "25.0.1",
+      "narwhals": "2.31.0",
+      "scipy": "1.18.1",
+      "tzdata": "2026.6",
+      "pandas": "2.2.3",
+      "numpy": "2.3.5",
+      "python-dateutil": "4.0.0",
+      "lightgbm": "4.7.0",
+      "pytz": "2026.6"
+    },
+    "native_openmp_library": "libgomp.so.1",
+    "libgomp1_version": "12.2.0-14+deb12u1",
+    "training_aws_project_packages_absent": true,
+    "dependency_versions_match_lock": true,
+    "package_manifest_sha256": "f10dd47f4ffbf336ce173ff0db9962a28075deb88769a94179e18f108aea2bf4",
+    "queries": 1000,
+    "candidate_rows": 200000,
+    "all_candidate_memberships_exact": true,
+    "all_candidate_ids_and_order_exact": false,
+    "all_complete_rankings_exact": true,
+    "all_public_responses_match": false,
+    "all_top10_ids_ranks_and_scores_exact": true,
+    "all_scores_within_tolerance": false,
+    "queries_with_bitwise_equal_scores": 999,
+    "candidate_order_mismatch_queries": 1,
+    "candidate_membership_mismatch_queries": 0,
+    "complete_ranking_mismatch_queries": 0,
+    "feature_mismatch_queries_in_fusion_order": 1,
+    "score_mismatch_queries_in_fusion_order": 1,
+    "public_response_mismatch_queries": 42,
+    "top10_prediction_mismatch_queries": 0,
+    "response_failure_fields": [
+      "Response float mismatch: response.recommendations[].signals.session_knn.score"
+    ],
+    "mismatch_replay_indices": [
+      604
+    ],
+    "max_aligned_model_score_difference": 0.0,
+    "max_absolute_score_difference": 0.43627426497310884,
+    "max_absolute_raw_feature_difference": 21413.0,
+    "max_absolute_transformed_feature_difference": 2.724372386932373,
+    "score_absolute_tolerance": 1e-10,
+    "positional_differences_note": "Fusion-order feature/score maxima include different items at swapped positions; aligned score maximum compares matching item IDs.",
+    "deterministic_edge_cases_passed": true,
+    "network_audit_guard_tested": true,
+    "repository_modules_imported": [],
+    "parity_process_peak_rss_mib_including_references": 490.1796875,
+    "wall_seconds": 13.040063089,
+    "final_accessed": false,
+    "ranker_refitted": false,
+    "aws_spend_usd": 0
+  },
+  "build_sha256": "5e249ac15a8f7e218998dbf88c0d06a4bc3ff5739a8b1e7dac76a5a7296753ea",
+  "inputs_sha256": "a3736ee8d95f581fad5955a54c53fe9d72e587cc41dd854b76113c391035f94b",
+  "config_sha256": "96fe245354e2289e2a2313e0750f82c7c7878236c42e529809951fafe803d8ab",
+  "cold_summary": {
+    "imports_seconds": {
+      "count": 5,
+      "min": 0.6585060419999991,
+      "p50": 0.6621013330000096,
+      "p95": 0.6697926172000734,
+      "p99": 0.6706218906400864,
+      "max": 0.6708292090000896,
+      "mean": 0.6633291584000063
+    },
+    "initialization_seconds": {
+      "count": 5,
+      "min": 1.2654104179999877,
+      "p50": 1.2710877510000955,
+      "p95": 1.2716317926000102,
+      "p99": 1.2717178593200242,
+      "max": 1.2717393760000277,
+      "mean": 1.269170826000027
+    },
+    "first_response_seconds_from_worker_start": {
+      "count": 5,
+      "min": 1.9374012089999724,
+      "p50": 1.944477918000075,
+      "p95": 1.9531175340000346,
+      "p99": 1.9545367740000483,
+      "max": 1.9548915840000518,
+      "mean": 1.9449490008000112
+    },
+    "startup_peak_rss_mib": {
+      "count": 5,
+      "min": 438.27734375,
+      "p50": 438.3828125,
+      "p95": 438.47734375,
+      "p99": 438.48296875,
+      "max": 438.484375,
+      "mean": 438.38828125
+    },
+    "after_inference_peak_rss_mib": {
+      "count": 5,
+      "min": 438.27734375,
+      "p50": 438.3828125,
+      "p95": 438.47734375,
+      "p99": 438.48296875,
+      "max": 438.484375,
+      "mean": 438.38828125
+    },
+    "container_launch_to_exit_seconds": {
+      "count": 5,
+      "min": 2.305374750023475,
+      "p50": 2.318264375004219,
+      "p95": 2.3343349921982735,
+      "p99": 2.334926065634936,
+      "max": 2.3350738339941017,
+      "mean": 2.319601675006561
+    }
+  },
+  "warm_json_request_ms": {
+    "count": 3000,
+    "min": 3.6595829999441776,
+    "p50": 5.34106250000832,
+    "p95": 6.896379449966616,
+    "p99": 7.92845949997513,
+    "max": 23.746875000028922,
+    "mean": 5.531387882999715
+  },
+  "warm_inference_ms": {
+    "count": 3000,
+    "min": 3.591417000052388,
+    "p50": 5.219416499983254,
+    "p95": 6.760220199925013,
+    "p99": 7.793402169953647,
+    "max": 23.6101250000047,
+    "mean": 5.40886827366603
+  },
+  "warm_peak_rss_mib": 438.33203125,
+  "cold_processes": 5,
+  "warmup_requests": 20,
+  "warm_passes": 3,
+  "raw_benchmark_sha256": "c3c1c187724029d0f3c8ad229a06e83fa9a070bde6a11e63df4d24131e896302",
+  "runtime_limits": {
+    "memory_limit": "1g",
+    "memory_swap_limit": "1g",
+    "cpu_limit": 2,
+    "pids_limit": 64,
+    "container_user": "10001:10001",
+    "container_network": "none"
+  },
+  "request_cache": false,
+  "read_only_bundle_and_filesystem": true,
+  "public_linux_cli_passed": true,
+  "deployment_ready_under_strict_protocol": false,
+  "limits": [
+    "Local native Linux arm64 under Docker Desktop, not Lambda/Amazon Linux",
+    "Five fresh containers; OS/filesystem caches not flushed",
+    "Worker cold timing excludes container launch, Python startup, image pulls and artifact download",
+    "Sequential requests at concurrency one; three repeated passes, not independent traffic samples",
+    "RSS excludes page-cache/cgroup overhead; 1 GiB limit passing is not a Lambda memory guarantee"
+  ],
+  "final_accessed": false,
+  "aws_spend_usd": 0,
+  "image_pushed": false
+}

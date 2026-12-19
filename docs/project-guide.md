@@ -26,7 +26,9 @@ We also [retrained models with groups of inputs removed](feature-ablation-findin
 
 We then froze that exact model, its preprocessing and the evaluation rules before opening the [final test](final-evaluation-findings.md). On 50,000 sampled complete visits, it reaches **64.80% versus 63.19%**, a **1.61-point gain**. The gain holds at about the development magnitude, with better ranking position and different-product predictions; it remains below our two-point stretch target. Excluding the partial last date leaves the overall gain essentially unchanged. The final week has now been used once, and AWS spending remains $0.
 
-We have also [packaged the unchanged model for local requests](local-serving-findings.md). The package uses a pre-test snapshot and reproduces all 200 scores exactly on 1,000 development examples. On the measured laptop, the first response takes about 1.16 seconds in a fresh process; subsequent requests usually take a few milliseconds. The bundle is 84 MB and peak process memory is about 511 MiB. This is a working local demo; Linux compatibility, actual AWS latency and charges still need measurement. The final test was not used again.
+We have also [packaged the unchanged model for local requests](local-serving-findings.md). The package uses a pre-test snapshot and reproduces all 200 scores exactly on 1,000 development examples. On the measured laptop, the first response takes about 1.16 seconds in a fresh process; subsequent requests usually take a few milliseconds. The bundle is 84 MB and peak process memory is about 511 MiB. The final test was not used again.
+
+The [fresh Linux test](linux-serving-findings.md) now gives identical final item rankings and per-product model scores for all those examples. Linux takes about 1.94 seconds for a fresh-worker first response and 6.90 ms at warm p95, with 438 MiB peak memory. A small internal ordering/rounding difference still fails our stronger exact-details check, so deployment stays pending. The model and original results are unchanged, and no AWS resources were used.
 
 ## What success looks like
 

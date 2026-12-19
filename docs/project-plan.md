@@ -62,7 +62,7 @@ Implement a callable interface accepting recent item IDs plus observed elapsed v
 
 Measure warm p50/p95 latency, initialization, memory and artifact size on named hardware. Warm local p95 below 100 ms at 200 candidates is an engineering target, not a promise. Acceptance: versioned deterministic output, no runtime training, matching offline/online features and repeatable demo.
 
-Minimal Linux/native dependency compatibility and actual cloud timing remain future work; the local measurements do not establish Lambda latency or a safe cloud memory limit.
+The [minimal Linux/native-dependency check](linux-serving-findings.md) is now complete: all 200 learned item scores/ranks match on 1,000 development requests, with 6.90 ms warm p95, 438 MiB peak RSS and 1.94-second median fresh-worker first response. Strict fusion-array order/explanation precision still fails; no threshold or frozen model/package was changed. Resolve that gate in separately versioned serving work before deployment. Actual cloud timing remains unmeasured; local results do not establish Lambda latency or a safe cloud memory limit.
 
 ## 8. Deliver the AWS demonstration
 
