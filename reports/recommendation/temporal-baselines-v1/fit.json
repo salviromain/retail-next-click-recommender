@@ -1,0 +1,25 @@
+{
+  "fitted_at_utc": "2026-12-18T05:37:50.222054+00:00",
+  "fit_split": "retrieval_fit",
+  "fit_end_exclusive": "2014-09-01",
+  "historical_sessions": 2620044,
+  "training_items": 36652,
+  "unique_session_item_memberships": 7226473,
+  "artifact_bytes": 227011851,
+  "artifact_sha256": "cf4bbdc4386f00405295bed1ef1ed0481c1bc216f414c929691bec8c05fc0ce7",
+  "dataset_manifest_sha256": "7b42e3c3a3bb74eb4c397c6a041660175a14d9b6a4948a2dbdab9c016dac787a",
+  "project_config_sha256": "2ef15543dd8703242fc6c8faba53bef1414c5ad94fd4f372c8124f37cd04e3ce",
+  "experiment_config_sha256": "f7983012a13e28748858ba0056a4853968b0541546426a350e6f4e57d10003c7",
+  "model_code_sha256": "1926ba3819c462d127937424da255f822669695dc27fb8cbc997c84791058eea",
+  "fit_seconds": 14.772196832986083,
+  "final_accessed": false,
+  "aws_spend_usd": 0.0,
+  "performance_correction": {
+    "recorded_at_utc": "2026-12-18T05:40:43.105737+00:00",
+    "before_source_sha256": "75bf8e2e54fc763867f7e59a5131c8fb087144161a7f80fd86ff2ba33c6e72d2",
+    "after_source_sha256": "1926ba3819c462d127937424da255f822669695dc27fb8cbc997c84791058eea",
+    "reason": "Lazy iteration of fallback catalog preserves exact order while avoiding full-catalog copies per query. Both unfinished evaluation/export jobs were terminated before any completed scores. Fitted artifacts and model parameters are unchanged.",
+    "refitted": false,
+    "completed_validation_scores_existed": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "validation": {
+    "target_servable_from_frozen_catalog_or_observed_prefix": 0.7701014832162373,
+    "target_outside_both": 0.22989851678376272
+  },
+  "development_stress": {
+    "target_servable_from_frozen_catalog_or_observed_prefix": 0.7252942855703515,
+    "target_outside_both": 0.27470571442964853
+  }
+}

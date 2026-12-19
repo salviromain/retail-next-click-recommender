@@ -4,7 +4,7 @@ Recommend the ten products a shopper is most likely to view next, using the clic
 
 The project develops **candidate retrieval → learned reranking → top-ten recommendations**, evaluates on later shopping sessions, and packages the selected model for a small AWS demonstration. The dataset supplies anonymous item IDs, so the demo will show IDs and behavioral ranking signals.
 
-**Status:** data audit and three local references complete. Learned reranking, final evaluation and AWS deployment are planned. **Additional AWS spending: $0. Budget: $15 total.**
+**Status:** temporal development dataset, eight explainable behavioral references and ranker-training candidate features are complete. Learned reranking, final evaluation and AWS deployment are planned. **Additional AWS spending: $0. Budget: $15 total.**
 
 ## Start here
 
@@ -17,8 +17,24 @@ The project develops **candidate retrieval → learned reranking → top-ten rec
 - [Verified dataset findings](docs/yoochoose-feasibility.md)
 - [Milestones and recruiter evidence](docs/implementation-roadmap.md)
 - [GitHub implementation issues](docs/github-roadmap.md)
+- [Latest temporal baseline findings](docs/temporal-baseline-findings.md)
 
-## What we have measured
+## Latest development results
+
+Retrieval was fitted on 2.62 million complete earlier sessions, stopping before September 1. All eight references scored identical fixed samples of 20,000 later sessions per week; the reserved final period was excluded from the development snapshot.
+
+| Reference | Validation mean-session Hit@10 | Development stress mean-session Hit@10 |
+| --- | ---: | ---: |
+| Transitions | 35.20% | 30.88% |
+| Time-decayed transitions | 35.33% | 31.05% |
+| Session neighbors | 32.76% | 28.30% |
+| Fixed source fusion — validation selected | **42.60%** | **41.56%** |
+
+Fusion's candidate recall@200 is 56.67% / 55.28%. About 30% of validation targets were absent from the frozen fitting catalog, making product freshness a priority before extensive reranker tuning. These are sampled development results, not final-test scores or a learned-ranking gain. [All eight methods, slices, uncertainty and explanation formulas](docs/temporal-baseline-findings.md).
+
+The temporal query table contains 3.19 million development examples. The whole-session training sample supplies 49,999 prefixes and 9,999,800 actual candidate-feature rows, with missing targets retained. [Run manifests](reports/recommendation/temporal-baselines-v1).
+
+## Earlier feasibility pilot
 
 The full YOOCHOOSE training clicks mirror passed checksum, archive and schema checks: **33,003,944 clicks, 9,249,729 sessions, 52,739 items**, collected in 2014. In a fixed September 17–23 pilot, these methods scored the same 897,931 next-click examples from 299,975 evaluable sessions.
 
@@ -51,6 +67,8 @@ make test
 ```
 
 `make check` validates the protocol, checked-in evidence hashes and local documentation links without raw clicks, network or AWS access. `make test` runs active next-click guards. A manually triggered [GitHub check workflow](.github/workflows/checks.yml) runs the same checks; verify available Actions minutes before using it.
+
+The new modeling dataset and references have also been run locally. `make verify-baselines` independently checks their saved metrics, candidate labels/features, hashes and temporal isolation using the ignored local artifacts. `make baseline-report` regenerates the report/chart; install requirements-reporting.txt for plotting. Preparation/fitting/scoring/export targets refuse silent overwrites. The stages and exact commands are in [the findings](docs/temporal-baseline-findings.md#evidence-and-reproduction).
 
 The download and audit are already complete. `make download` retrieves/verifies the 343 MB archive into ignored data/raw/yoochoose/. `make verify-audit` recomputes saved pilot metrics when the original local CSV/database/predictions exist. A clean clone contains aggregates, not those local files. The audit refuses to overwrite its scored report; see [reproduction notes](docs/yoochoose-feasibility.md#reproduction-and-files). These commands do not train a reranker or open the final test.
 

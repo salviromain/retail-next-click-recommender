@@ -66,6 +66,28 @@ def main():
     assert not audit['reserved_final_week_scored']
     assert not verification['reserved_final_week_scored']
     assert not any(verification['session_overlap_counts'].values())
+    baseline_config = ROOT / 'config/local-baselines.json'
+    if baseline_config.exists():
+        settings = json.loads(baseline_config.read_text())
+        report = ROOT / 'reports/recommendation' / settings['run_id']
+        if (report / 'verification.json').exists():
+            dataset = json.loads((report / 'dataset.json').read_text())
+            fit = json.loads((report / 'fit.json').read_text())
+            checked = json.loads((report / 'verification.json').read_text())
+            assert dataset['experiment_config_sha256'] == sha(baseline_config)
+            assert dataset['project_config_sha256'] == sha(ROOT / 'config/recommendation-project.json')
+            assert dataset['data_code_sha256'] == sha(ROOT / 'src/retail_recommender/data.py')
+            assert fit['model_code_sha256'] == sha(ROOT / 'src/retail_recommender/baselines.py')
+            assert checked['dataset_manifest_sha256'] == sha(report / 'dataset.json')
+            assert checked['fit_manifest_sha256'] == sha(report / 'fit.json')
+            assert checked['selection_manifest_sha256'] == sha(report / 'baseline-selection.json')
+            assert checked['training_export_manifest_sha256'] == sha(report / 'training-export.json')
+            assert not checked['final_scored']
+            assert checked['final_events_in_snapshot'] == checked['final_targets_in_snapshot'] == 0
+            for split in settings['evaluation_splits']:
+                scores = json.loads((report / (split + '.json')).read_text())
+                assert scores['evaluation_code_sha256'] == sha(ROOT / 'src/retail_recommender/evaluation.py')
+                assert not scores['final_accessed']
     count = local_links(ROOT)
     print(f'Protocol, original audit hashes, reserved-test status and {count} documentation files checked. No raw data, network or AWS access.')
 

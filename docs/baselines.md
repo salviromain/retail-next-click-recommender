@@ -1,5 +1,11 @@
 # Baselines and what we need to beat
 
+## Latest implemented benchmark
+
+The temporal dataset, all eight local methods and the candidate-feature export are implemented. Fixed source fusion was selected on validation: 42.60% mean-session Hit@10, versus 35.33% for time-decayed transitions; the selected fusion achieved 41.56% on development stress. Both blocks use 20,000 sampled complete sessions and retain all their eligible prefixes. The final period remains unscored.
+
+See [the full findings](temporal-baseline-findings.md) for the common cohort, all methods, explanation formulas, paired intervals, slices and latency. Static retrieval stops before September 1; catalog freshness limits recall@200 to 56.67% / 55.28% for the selected fusion. A separately versioned time-correct refresh is a priority before broad ranker tuning. No learned ranker is fitted yet.
+
 ## Measured pilot
 
 The fixed pilot trained on July 19–September 16 and evaluated September 17–23, 2014: 897,931 pairs and 299,975 evaluable sessions. It removed exact duplicates and immediate equal-time pairs; a stricter timestamp-block sensitivity left results effectively unchanged. [Evidence](../reports/yoochoose/audit.json).
@@ -18,11 +24,12 @@ Recompute every method on the [new common cohort](evaluation-protocol.md), fitti
 
 | Method | Purpose | Status |
 | --- | --- | --- |
-| Training click popularity | Nonpersonalized reference | Audit exists; recomputation pending |
-| Last item + popularity | Exposes repeated-view gains | Audit exists; recomputation pending |
-| First-order transitions | Strong simple behavior model | Audit exists; recomputation pending |
-| Session-cooccurrence neighbors | Relationships beyond adjacent clicks | Planned |
-| Fixed candidate fusion order | Original order of the exact reranking pool | Planned |
+| Training click popularity | Nonpersonalized reference | Implemented and evaluated |
+| Last item + popularity | Exposes repeated-view gains | Implemented and evaluated |
+| First-order transitions | Strong simple behavior model | Implemented, including time-decay variant |
+| Session-cooccurrence neighbors | Relationships beyond adjacent clicks | Cosine and support-shrunk variants evaluated |
+| Session KNN | Similar historical sessions | Implemented and evaluated; bounded recency-weighted variant |
+| Fixed candidate fusion order | Original order of the exact reranking pool | Implemented; validation-selected reference |
 | Logistic scoring | Small learned reference | Planned |
 | LightGBM LambdaRank | Learned relative candidate ordering | Planned |
 
@@ -44,4 +51,4 @@ Features can use frozen retrieval scores, pre-September item support, similarity
 
 Primary: mean-session Hit@10. Also report click-weighted Hit/MRR, mean-session MRR, NDCG, candidate recall, coverage, slices, uncertainty and latency. The aspirational rule requires at least two absolute points of mean-session Hit@10 gain over both matched-pool ordering and the strongest selected reference, at most 1% relative mean-session MRR loss, at most two points different-item Hit@10 loss and a positive descriptive paired interval.
 
-No gain is established yet. If a simple reference wins, select it and explain the finding.
+No learned-reranking gain is established yet. The fixed fusion improved on the individual references in development. If a simple reference wins the later learned-model comparison, select it and explain the finding.

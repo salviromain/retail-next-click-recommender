@@ -1,0 +1,96 @@
+{
+  "created_at_utc": "2026-12-18T05:33:40.172409+00:00",
+  "source_archive_sha256": "0b7fe252a8fb9327d7063a43f0e993bcdaf130a81c52a188ccd19e99f9c9d839",
+  "source_audit_sha256": "4a6b0ff14281a3d1b37aa8dcfbf466fec243bca1c5d883b51d0c8ded47098ae8",
+  "source_database_sha256_before": "1613022d93d604371196afd67f6316c9ac8fb7799720d2f9c8afa46ef7584bc7",
+  "source_database_sha256_after": "1613022d93d604371196afd67f6316c9ac8fb7799720d2f9c8afa46ef7584bc7",
+  "project_config_sha256": "2ef15543dd8703242fc6c8faba53bef1414c5ad94fd4f372c8124f37cd04e3ce",
+  "experiment_config_sha256": "f7983012a13e28748858ba0056a4853968b0541546426a350e6f4e57d10003c7",
+  "data_code_sha256": "96b65deddf99e55feba2ca9a42bb444b305cd2ac94af4bb0f75704cc8c9143bd",
+  "development_database_sha256": "433cab14f0380938f9b5a297d3090d4141f7f5e479f11bd614e73bf696f78cf1",
+  "sample_ids_sha256": "9941b31e17b7a9a3d4510031d5456cac45c9c03f1f5d6bf5f8f4614b54e5f467",
+  "splits": {
+    "retrieval_fit": {
+      "sessions": 2620044,
+      "events": 8799781,
+      "first_event": "2014-07-19 00:00:00.824000",
+      "last_event": "2014-08-31 23:59:58.407000",
+      "unambiguous_pairs": 6179406,
+      "pairs_excluded_for_ties": 331
+    },
+    "ranker_train": {
+      "sessions": 494910,
+      "events": 1695185,
+      "first_event": "2014-09-01 00:00:11.235000",
+      "last_event": "2014-09-09 23:59:53.073000",
+      "unambiguous_pairs": 1200162,
+      "pairs_excluded_for_ties": 113,
+      "evaluable_sessions": 384225
+    },
+    "validation": {
+      "sessions": 434747,
+      "events": 1530935,
+      "first_event": "2014-09-10 00:00:00.867000",
+      "last_event": "2014-09-16 23:59:09.700000",
+      "unambiguous_pairs": 1096064,
+      "pairs_excluded_for_ties": 124,
+      "evaluable_sessions": 339322
+    },
+    "development_stress": {
+      "sessions": 378822,
+      "events": 1276830,
+      "first_event": "2014-09-17 00:00:11.745000",
+      "last_event": "2014-09-23 23:58:51.388000",
+      "unambiguous_pairs": 897840,
+      "pairs_excluded_for_ties": 168,
+      "evaluable_sessions": 299961
+    }
+  },
+  "samples": {
+    "training_queries": [
+      {
+        "split": "ranker_train",
+        "queries": 49999,
+        "sessions": 16004
+      }
+    ],
+    "evaluation_queries": [
+      {
+        "split": "development_stress",
+        "queries": 59551,
+        "sessions": 20000
+      },
+      {
+        "split": "validation",
+        "queries": 64050,
+        "sessions": 20000
+      }
+    ]
+  },
+  "internal_boundary_sessions_excluded": 104,
+  "maximum_development_event_time": "2014-09-23 23:58:51.388000",
+  "final_event_rows_materialized": 0,
+  "final_queries_materialized": 0,
+  "final_scored": false,
+  "source_access": "Read-only pre-final event projection and previously audited session-boundary metadata; no reserved event/target materialization.",
+  "dataset_files": {
+    "development_queries.parquet": {
+      "bytes": 73831519,
+      "sha256": "c3ff96b97e06803434183e9f30272e7890ed9a29445e2166085aa3fb503790a4"
+    },
+    "evaluation_queries.parquet": {
+      "bytes": 2957280,
+      "sha256": "b11605441cbf7d7c5e9e9e16d7fcceec16ac1c713174edb604b6871756cacb2e"
+    },
+    "training_queries.parquet": {
+      "bytes": 1257414,
+      "sha256": "513341734cdb7506cab1673fab4fff39579aaa9b914d4d7967e714436d0c731a"
+    },
+    "sampled-session-ids.parquet": {
+      "bytes": 2068828,
+      "sha256": "9941b31e17b7a9a3d4510031d5456cac45c9c03f1f5d6bf5f8f4614b54e5f467"
+    }
+  },
+  "aws_spend_usd": 0.0,
+  "duckdb_version": "2.0.1"
+}

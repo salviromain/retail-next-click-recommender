@@ -13,3 +13,9 @@ The core experiment is behavioral retrieval plus learned reranking, measured aga
 AWS remains a delivery goal within $15 total: a compact artifact in private S3, authenticated Lambda serving and teardown. An optional bounded SageMaker job must fit its separate envelope. No resources are created by restructuring. No LLM reranker is planned because this clicks file lacks descriptive product content.
 
 Planning documents describe future work. Dataset preparation for the new model experiment, stronger references, learned ranking, final scoring and deployment are not yet implemented. GitHub milestones/issues track those deliverables. Further scope changes must retain the data and budget constraints and identify which evaluation periods have already been inspected.
+
+## Local temporal dataset and baseline milestone
+
+The development-only snapshot, eight explainable behavioral references, fixed-sample validation/stress comparison and real candidate-feature export are complete. See [measured evidence](temporal-baseline-findings.md). Fixed source fusion was selected on validation and stayed strongest on the inspected development stress sample. No learned reranker was fitted, and the reserved period and AWS allowance remain unused.
+
+Freezing retrieval before September exposed substantial catalog freshness limitations: about 30% of validation targets were absent from fitting. Preserve this declared benchmark unchanged. A later rolling catalog/retrieval experiment must use only earlier completed sessions and a separately committed protocol/version; it cannot silently replace these results or consume the reserved final period.
