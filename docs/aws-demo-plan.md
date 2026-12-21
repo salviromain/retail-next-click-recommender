@@ -67,7 +67,7 @@ For a **new versioned local preparation**: `make aws-prepare`, `make aws-test-zi
 These commands are prepared for later use. **They were not run.** Execution requires AWS CLI v2 and an already authenticated profile; offline preparation needs neither. The lifecycle CLI supports macOS/Linux. No credentials enter the journal or archives.
 
 ```bash
-python scripts/aws_demo.py deploy --execute --profile YOUR_PROFILE
+python scripts/aws_demo.py deploy --execute --profile YOUR_PROFILE --deployment-id DEMO_ID
 python scripts/aws_demo.py invoke --execute --profile YOUR_PROFILE --count 20
 python scripts/aws_demo.py teardown --execute --profile YOUR_PROFILE
 ```
@@ -83,7 +83,19 @@ Keep the default deployment-state file, or pass the **same** `--state PATH` to e
 
 The AWS CLI identity needs `lambda:GetAccountSettings`, stack create/update/describe/delete permissions, and permissions for CloudFormation to create, tag, configure and delete the stack's S3 bucket and policy, IAM role and inline policy, Lambda function and CloudWatch log group. It also needs `iam:PassRole` for the generated Lambda role, `lambda:InvokeFunction` for replay, and S3 object upload, listing, ownership and versioning checks, and deletion for the two ZIPs. CloudFormation uses the caller's permissions for stack operations in this template. See [CloudFormation service roles](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html).
 
-The read-only account check confirmed root console access, zero IAM users and two AWS service-linked roles. A separate deployment identity was unavailable for policy simulation. Evaluate its creation, replay and cleanup permissions once that identity exists. See [IAM policy testing](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html).
+## Dedicated CLI deployer
+
+The deployer is an IAM user named `retail-click-demo-deployer`. It has the AWS-managed `SignInLocalDevelopmentAccess` policy for temporary credentials and one customer-managed deployment policy. That policy scopes deploy, replay and teardown to a single deployment ID and the two release ZIPs. The runtime role is named for the same deployment and must have the matching permissions boundary. That boundary permits reading the pinned model and writing to the demo's log streams only. Passing the role is limited to Lambda. See [AWS CLI sign-in](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html).
+
+For a new deployment ID, generate the two policy documents using the operator's account ID and a new private output directory. An account administrator creates the named runtime boundary and attaches the generated deployer policy to the IAM user. The boundary and deployer are account setup resources and remain available after the demo stack is torn down.
+
+```bash
+python scripts/prepare_aws_deployer.py --account YOUR_ACCOUNT_ID --output /tmp/retail-deployer-policies
+aws login --profile retail-click-demo --region us-east-1
+python scripts/verify_aws_deployer.py --profile retail-click-demo --deployment-id DEMO_ID
+```
+
+Use the printed deployment ID in both the verification and deployment commands. The verification command checks the authenticated IAM user and regional Lambda pool, then simulates allowed and denied actions for that identity. Policy simulation can check authorization without a deployment. It does not confirm that all live AWS resource operations will succeed. See [IAM policy testing](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html).
 
 The original build configuration is retained as release evidence. The active concurrency settings come from the deployment template and the offline plan.
 

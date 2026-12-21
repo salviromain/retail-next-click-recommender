@@ -13,7 +13,6 @@ import shutil
 import subprocess
 import tempfile
 import time
-import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / 'config/aws-demo.json'
@@ -187,7 +186,9 @@ def owned_stack(cloud, state):
     return stacks[0]
 
 
-def deploy(cloud, path):
+def deploy(cloud, path, deployment_id):
+    if not deployment_id or not re.fullmatch(r'[a-f0-9]{16}', deployment_id):
+        raise ValueError('Pass the --deployment-id used to scope the deployer policy')
     release = load_release()
     prepared = json.loads((REPORT / 'cost-estimate.json').read_text())
     if prepared['template_sha256'] != sha(TEMPLATE) or prepared['cli_sha256'] != sha(__file__):
@@ -202,7 +203,8 @@ def deploy(cloud, path):
     limits = cloud.api('lambda', 'get-account-settings', {})['AccountLimit']
     if limits.get('UnreservedConcurrentExecutions', 0) < MIN_UNRESERVED_CONCURRENCY:
         raise RuntimeError('The account has no unreserved Lambda capacity; no resources created')
-    token = uuid.uuid4().hex[:16]; started = int(time.time())
+    token = deployment_id
+    started = int(time.time())
     state = {'deployment_id':token,'account_id':account,'region':CONFIG['region'],
         'stack_name':'retail-click-demo-'+token,'bucket':'retail-click-demo-'+account+'-'+token,
         'phase':'create-intent','expires_at':started+CONFIG['max_demo_hours']*3600,
@@ -211,9 +213,11 @@ def deploy(cloud, path):
     save_state(path,state)  # Persist ownership/intention before any mutating API.
     params = [{'ParameterKey':'ArtifactBucketName','ParameterValue':state['bucket']},
               {'ParameterKey':'DeploymentId','ParameterValue':token},
-              {'ParameterKey':'EnableRuntime','ParameterValue':'false'}]
+              {'ParameterKey':'EnableRuntime','ParameterValue':'false'},
+              {'ParameterKey':'RuntimeBoundaryArn',
+               'ParameterValue':f'arn:aws:iam::{account}:policy/{state["stack_name"]}-runtime-boundary'}]
     response = cloud.api('cloudformation','create-stack',{'StackName':state['stack_name'],
-        'TemplateBody':TEMPLATE.read_text(),'Parameters':params,'Capabilities':['CAPABILITY_IAM'],
+        'TemplateBody':TEMPLATE.read_text(),'Parameters':params,'Capabilities':['CAPABILITY_NAMED_IAM'],
         'Tags':[{'Key':'Project','Value':'retail-next-click'},{'Key':'DeploymentId','Value':token}],
         'ClientRequestToken':token})
     state.update(stack_id=response['StackId'],phase='bootstrap-pending');save_state(path,state)
@@ -229,7 +233,7 @@ def deploy(cloud, path):
         params.append({'ParameterKey':key,'ParameterValue':str(value)})
     state['phase']='runtime-update-intent';save_state(path,state)
     cloud.api('cloudformation','update-stack',{'StackName':state['stack_id'],'TemplateBody':TEMPLATE.read_text(),
-        'Parameters':params,'Capabilities':['CAPABILITY_IAM'],'ClientRequestToken':token+'-runtime'})
+        'Parameters':params,'Capabilities':['CAPABILITY_NAMED_IAM'],'ClientRequestToken':token+'-runtime'})
     cloud.wait('update',state['stack_id'])
     stack = owned_stack(cloud,state)
     outputs = {v['OutputKey']:v['OutputValue'] for v in stack.get('Outputs',[])}
@@ -317,6 +321,7 @@ def main():
     parser.add_argument('command',choices=['plan','deploy','invoke','teardown'],nargs='?',default='plan')
     parser.add_argument('--execute',action='store_true',help='Future authorization boundary; absent means no AWS calls')
     parser.add_argument('--profile')
+    parser.add_argument('--deployment-id', help='The 16-character ID used in the deployer IAM policy')
     parser.add_argument('--state',type=Path,default=LOCAL/'deployment-state.json')
     parser.add_argument('--start',type=int,default=0)
     parser.add_argument('--count',type=int,default=CONFIG['default_demo_requests'])
@@ -341,7 +346,7 @@ def main():
         except BlockingIOError as error:
             raise RuntimeError('Another operation holds this deployment journal') from error
         cloud=AwsCli(execute=True,profile=args.profile)
-        value={'deploy':lambda:deploy(cloud,args.state),'invoke':lambda:invoke(cloud,args.state,args.start,args.count),
+        value={'deploy':lambda:deploy(cloud,args.state,args.deployment_id),'invoke':lambda:invoke(cloud,args.state,args.start,args.count),
                'teardown':lambda:teardown(cloud,args.state)}[args.command]()
     print(json.dumps(value,indent=2))
 
