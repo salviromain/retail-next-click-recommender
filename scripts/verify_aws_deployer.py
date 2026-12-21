@@ -19,11 +19,18 @@ def simulate(cloud, principal, actions, resources, context):
             for key, value in context.items()
         ],
     })
-    expected = {(action, resource) for action in actions for resource in resources}
-    results = {(row['EvalActionName'], row['EvalResourceName']): row['EvalDecision']
-               for row in result['EvaluationResults']}
+    expected = {(action.lower(), resource) for action in actions for resource in resources}
+    results = {}
+    for row in result['EvaluationResults']:
+        action = row['EvalActionName'].lower()
+        if row.get('ResourceSpecificResults'):
+            for resource in row['ResourceSpecificResults']:
+                results[action, resource['EvalResourceName']] = resource['EvalResourceDecision']
+        else:
+            results[action, row.get('EvalResourceName') or '*'] = row['EvalDecision']
     if results.keys() != expected or result.get('IsTruncated'):
-        raise ValueError('IAM simulation returned incomplete results')
+        raise ValueError(f'IAM simulation mismatch: missing {expected - results.keys()}, '
+                         f'unexpected {results.keys() - expected}')
     return results
 
 
@@ -46,16 +53,15 @@ def main():
 
     region = aws_demo.CONFIG['region']
     allowed = 0
+    denied_intended = []
     for statement in operator['Statement']:
         context = {'aws:RequestedRegion': region, **statement.get('Condition', {}).get('StringEquals', {})}
         resources = statement['Resource']
         if isinstance(resources, str) and resources.startswith('arn:aws:cloudformation:'):
             resources = resources.removesuffix('*') + '00000000-0000-0000-0000-000000000000'
         result = simulate(cloud, principal, statement['Action'], resources, context)
-        failures = [pair for pair, decision in result.items() if decision != 'allowed']
-        if failures:
-            raise ValueError(f'Intended actions denied by IAM simulation: {failures}')
-        allowed += len(result)
+        denied_intended.extend(action for (action, _), decision in result.items() if decision != 'allowed')
+        allowed += sum(decision == 'allowed' for decision in result.values())
 
     stack = f'retail-click-demo-{args.deployment_id}'
     runtime = f'arn:aws:iam::{account}:role/{stack}-runtime'
@@ -71,11 +77,14 @@ def main():
     ]
     for action, resource, context in negatives:
         result = simulate(cloud, principal, [action], resource, {'aws:RequestedRegion': region, **context})
-        if result[(action, resource)] == 'allowed':
+        if result[(action.lower(), resource)] == 'allowed':
             raise ValueError(f'Unexpected permission: {action} on {resource}')
     print(json.dumps({'principal': DEPLOYER_USER, 'region': region, 'unreserved_concurrency': limit,
                       'allowed_action_resource_checks': allowed, 'denied_checks': len(negatives),
+                      'denied_intended_actions': sorted(set(denied_intended)),
                       'verification': 'live identity, quota and IAM policy simulation'}, indent=2))
+    if denied_intended:
+        raise SystemExit(1)
 
 
 if __name__ == '__main__':
