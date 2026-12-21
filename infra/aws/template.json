@@ -4,6 +4,7 @@
   "Parameters": {
     "ArtifactBucketName": {"Type": "String", "AllowedPattern": "retail-click-demo-[a-z0-9-]+"},
     "DeploymentId": {"Type": "String", "AllowedPattern": "[a-f0-9]{16}"},
+    "RuntimeBoundaryArn": {"Type": "String", "AllowedPattern": "arn:aws:iam::[0-9]{12}:policy/retail-click-demo-[a-f0-9]{16}-runtime-boundary"},
     "EnableRuntime": {"Type": "String", "Default": "false", "AllowedValues": ["false", "true"]},
     "RuntimeKey": {"Type": "String", "Default": "not-ready"},
     "ModelKey": {"Type": "String", "Default": "not-ready"},
@@ -44,6 +45,8 @@
       "Type": "AWS::IAM::Role",
       "Condition": "CreateRuntime",
       "Properties": {
+        "RoleName": {"Fn::Sub": "${AWS::StackName}-runtime"},
+        "PermissionsBoundary": {"Ref": "RuntimeBoundaryArn"},
         "AssumeRolePolicyDocument": {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"Service": "lambda.amazonaws.com"}, "Action": "sts:AssumeRole"}]},
         "Tags": [{"Key": "Project", "Value": "retail-next-click"}, {"Key": "DeploymentId", "Value": {"Ref": "DeploymentId"}}],
         "Policies": [{"PolicyName": "ReadPinnedModelAndWriteOwnLogs", "PolicyDocument": {"Version": "2012-10-17", "Statement": [

@@ -17,6 +17,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import aws_demo as demo
+from prepare_aws_deployer import permissions
 
 spec = importlib.util.spec_from_file_location('demo_handler', ROOT / 'infra/aws/lambda_function.py')
 handler = importlib.util.module_from_spec(spec)
@@ -98,7 +99,7 @@ class LifecycleChecks(unittest.TestCase):
         self.cloud = FakeCloud()
 
     def deploy(self):
-        return demo.deploy(self.cloud, self.state)
+        return demo.deploy(self.cloud, self.state, '1234567890abcdef')
 
     def setup_replay(self):
         data = self.root/'data/processed/recommendation'/demo.CONFIG['serving_run']/'golden'
@@ -113,6 +114,18 @@ class LifecycleChecks(unittest.TestCase):
     def test_lifecycle_and_idempotent_teardown(self):
         self.cloud.quota = 10
         self.deploy(); self.assertEqual(len(self.cloud.objects), 2)
+        operator, boundary = permissions(self.cloud.account, '1234567890abcdef', RELEASE)
+        role_creation = next(rule for rule in operator['Statement'] if 'iam:CreateRole' in rule['Action'])
+        expected_boundary = role_creation['Condition']['StringEquals']['iam:PermissionsBoundary']
+        for service, operation, request in self.cloud.calls:
+            if service == 'cloudformation' and operation in {'create-stack', 'update-stack'}:
+                params = {item['ParameterKey']: item['ParameterValue'] for item in request['Parameters']}
+                self.assertEqual(params['RuntimeBoundaryArn'], expected_boundary)
+                self.assertEqual(request['Capabilities'], ['CAPABILITY_NAMED_IAM'])
+        self.assertEqual(
+            {action for rule in boundary['Statement'] for action in rule['Action']},
+            {'s3:GetObject', 'logs:CreateLogStream', 'logs:PutLogEvents'},
+        )
         self.setup_replay()
         with patch('verify_linux_package.compare_response') as compare:
             result = demo.invoke(self.cloud, self.state, count=2)

@@ -60,6 +60,9 @@ def main():
     fn = resources['Inference']['Properties']
     assert (fn['MemorySize'], fn['Timeout']) == (1024, 30)
     assert 'ReservedConcurrentExecutions' not in fn
+    runtime_role = resources['ExecutionRole']['Properties']
+    assert runtime_role['RoleName'] == {'Fn::Sub': '${AWS::StackName}-runtime'}
+    assert runtime_role['PermissionsBoundary'] == {'Ref': 'RuntimeBoundaryArn'}
     assert fn['Architectures'] == ['arm64'] and fn['Runtime'] == 'python3.12' and fn['PackageType'] == 'Zip'
     assert resources['DemoLogs']['Properties']['RetentionInDays'] == 1
     assert all(resources['ArtifactBucket']['Properties']['PublicAccessBlockConfiguration'].values())
