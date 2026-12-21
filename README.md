@@ -2,9 +2,9 @@
 
 Recommend the ten products a shopper is most likely to view next, using the clicks already made during the current visit.
 
-The project develops **candidate retrieval → learned reranking → top-ten recommendations**, evaluates on later shopping sessions, and packages the selected model for a small AWS demonstration. The dataset supplies anonymous item IDs, so the demo will show IDs and behavioral ranking signals.
+The project develops **candidate retrieval → learned reranking → top-ten recommendations**, evaluates on later shopping sessions, and serves the selected model in a bounded AWS demonstration. The demo returns anonymous item IDs and behavioral ranking signals.
 
-**Status:** the selected model/protocol were frozen and the final temporal test was run once locally and independently verified. The reranking gain holds at **+1.61 mean-session Hit@10 points**, below the two-point stretch target. Local serving is verified on Linux: **6.99 ms warm p95, 438 MiB peak memory**, with byte-identical recommendation/explanation JSON on 1,000 development inputs. Weights and final evidence are unchanged; AWS is not deployed. **Additional AWS spending: $0. Budget: $15 total.**
+The frozen reranker improved mean-session Hit@10 by **1.61 points** on the final temporal test. In a private AWS demo, **20/20 development responses matched the local reference**, with **13.55 ms median warm Lambda execution**. All demo resources were verified deleted. [AWS demo results](docs/aws-demo-results.md)
 
 ## Start here
 
@@ -24,17 +24,18 @@ The project develops **candidate retrieval → learned reranking → top-ten rec
 - [Frozen final evaluation: does the gain hold up?](docs/final-evaluation-findings.md)
 - [Local package: exact parity, startup, memory and inference](docs/local-serving-findings.md)
 - [Local serving, Linux validation and benchmarks](docs/portable-serving-findings.md)
-- [Prepared S3/Lambda demo: steps, cost and teardown](docs/aws-demo-plan.md)
+- [AWS demo results: replay, latency and verified cleanup](docs/aws-demo-results.md)
+- [S3/Lambda deployment runbook](docs/aws-demo-plan.md)
 
 ## Local inference
 
 The [versioned 84 MB serving package](docs/portable-serving-findings.md) uses the selected model, training-only scaler and a pre-test September 23 retrieval snapshot. All 1,000 development requests pass Linux/macOS parity checks, including candidate order, all 200 model scores and recommendation explanations. Model weights and final-study evidence remain unchanged.
 
-Input is observed item IDs plus elapsed visit time. Output includes ten ranked IDs, scores, behavioral signals and model identity. On local native Linux arm64 with two CPUs and a 1 GiB cap, median startup is **1.93 seconds**, warm median/p95 latency is **5.36 / 6.99 ms**, and peak RSS is **438 MiB**. These are local measurements; AWS deployment is still planned. Private artifacts and individual replay inputs stay out of Git.
+Input is observed item IDs plus elapsed visit time. Output includes ten ranked IDs, scores, behavioral signals and model identity. On local native Linux arm64 with two CPUs and a 1 GiB cap, median startup is **1.93 seconds**, warm median/p95 latency is **5.36 / 6.99 ms**, and peak RSS is **438 MiB**. Private artifacts and individual replay inputs stay out of Git.
 
 The original **57 tests** pass, with 16 additional offline AWS lifecycle/handler checks. `make linux-acceptance` verifies the saved serving evidence without predictions, Docker, networking or final-test access. [Run instructions and detailed evidence](docs/portable-serving-findings.md).
 
-The S3/Lambda deployment and teardown scripts are now [prepared and locally validated](docs/aws-demo-plan.md). A ZIP avoids ECR; all 1,000 development responses match in the Lambda runtime image. Estimated 100-call demo cost is about **$0.03**, without free credits, within a **$5** envelope. `make aws-check` verifies the evidence; deployment commands default to offline plans. No cloud deployment has occurred.
+The [S3/Lambda runbook](docs/aws-demo-plan.md) uses a ZIP and direct IAM invocation. All 1,000 development responses match in the Lambda image with the same library settings used in the live demo. `make aws-check` verifies the deployment evidence. Lifecycle commands default to offline plans.
 
 ## Final test result
 
@@ -159,6 +160,6 @@ GitHub: [salviromain/retail-next-click-recommender](https://github.com/salviroma
 
 This is anonymous session-based next-click ranking. Logged clicks do not establish exposure, causal CTR uplift or sales gains. The clicks file has no persistent customer ID, descriptive product text or photographs. See the [source/provenance note](docs/yoochoose-feasibility.md#what-was-actually-downloaded-and-checked).
 
-AWS remains a core delivery goal: versioned artifacts in private S3, authenticated Lambda inference, bounded logs and teardown. Modeling starts locally; CI deploys no cloud resources. An optional one-off SageMaker demonstration must fit the same total budget. [AWS plan](docs/architecture.md#aws-demonstration).
+The AWS demo used versioned artifacts in private S3, authenticated Lambda inference, bounded logs and verified teardown. Modeling runs locally. CI runs offline checks. [AWS architecture](docs/architecture.md#aws-demonstration)
 
 The prior recall investigation is preserved in [archive/recall](archive/recall/README.md). Its findings and original plans are historical evidence.

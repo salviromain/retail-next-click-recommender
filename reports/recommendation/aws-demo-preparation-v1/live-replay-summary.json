@@ -1,0 +1,40 @@
+{
+  "run_date_utc": "2026-12-21",
+  "model_manifest_sha256": "0b978b3fe3d366ebdbe5350966a0422eda9fa5ffb93dd71035be3537c8a977df",
+  "runtime_zip_sha256": "5fa57472f905b0455637c0190b5ef9058b9974905fbd8cc3c4cbf2c213e6ced0",
+  "model_zip_sha256": "2f2aa5eafe29794b84dfc1f0877249f5ad75590fa6529ceb7ceb7825636c6cb5",
+  "aws_demo_complete": true,
+  "region": "us-east-1",
+  "private": true,
+  "iam_deployer_used": true,
+  "aws_plan": "Free plan",
+  "settled_aws_cost_verified": false,
+  "lambda_memory_mb": 2048,
+  "development_replay_matches": 20,
+  "float_absolute_tolerance": 1e-10,
+  "failed_attempts_before_fix": 4,
+  "fault": "Managed Lambda loaded a system copy of the compiler runtime before inference loaded a bundled copy. The duplicate libraries reproduced the same LightGBM fault in the local Lambda image.",
+  "fix": "Configure LD_PRELOAD to load the immutable bundled compiler libraries before Lambda starts Python.",
+  "fixed_build_exact_offline_development_matches": 1000,
+  "model_or_final_test_changed": false,
+  "final_test_accessed": false,
+  "combined_conservative_estimate_usd_before_credits": 0.14342364244133335,
+  "cleanup_verified_for_all_stacks": true,
+  "cloudformation_status": "DELETE_COMPLETE",
+  "verified_removed": [
+    "private S3 bucket and both artifacts",
+    "Lambda function",
+    "CloudWatch log group",
+    "runtime IAM role"
+  ],
+  "first_cli_roundtrip_ms": 8215.48,
+  "subsequent_cli_median_ms": 831.8,
+  "cold_handler_and_init_ms": 6577.31,
+  "warm_handler_median_ms": 13.55,
+  "max_aws_reported_memory_mb": 613,
+  "excluded_from_response_comparison": [
+    "inference_ms"
+  ],
+  "s3_public_access_block_verified": true,
+  "template_matches_live_configuration": true
+}

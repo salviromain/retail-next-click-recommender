@@ -10,7 +10,7 @@ import aws_demo as demo
 def quote():
     value = demo.plan()
     files = {'template': demo.TEMPLATE, 'dockerfile': demo.ROOT/'infra/aws/Dockerfile.build', 'cli': Path(demo.__file__),
-             'release': demo.REPORT/'release.json', 'local_validation': demo.REPORT/'local-validation.json',
+             'release': demo.REPORT/'release.json', 'local_validation': demo.REPORT/demo.BOOTSTRAP_VALIDATION,
              'estimator': Path(__file__), 'checker': demo.ROOT/'scripts/check_aws_preparation.py',
              'fixture_tests': demo.ROOT/'tests/test_aws_demo.py'}
     value.update({name+'_sha256': demo.sha(path) for name, path in files.items()})

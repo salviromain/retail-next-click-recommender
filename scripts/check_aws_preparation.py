@@ -9,11 +9,11 @@ import aws_demo as demo
 
 def main():
     release = json.loads((demo.REPORT/'release.json').read_text())
-    validation = json.loads((demo.REPORT/'local-validation.json').read_text())
+    validation = json.loads((demo.REPORT/demo.BOOTSTRAP_VALIDATION).read_text())
     quote = json.loads((demo.REPORT/'cost-estimate.json').read_text())
     for name, path in {
         'template': demo.TEMPLATE, 'dockerfile': demo.ROOT/'infra/aws/Dockerfile.build', 'cli': Path(demo.__file__),
-        'release': demo.REPORT/'release.json', 'local_validation': demo.REPORT/'local-validation.json',
+        'release': demo.REPORT/'release.json', 'local_validation': demo.REPORT/demo.BOOTSTRAP_VALIDATION,
         'estimator': demo.ROOT/'scripts/estimate_aws_demo.py', 'checker': Path(__file__),
         'fixture_tests': demo.ROOT/'tests/test_aws_demo.py'}.items():
         assert quote[name+'_sha256'] == demo.sha(path), name
@@ -23,11 +23,12 @@ def main():
         'packaging_sha256': 'infra/aws/pack_runtime.py'}.items():
         assert release[field] == demo.sha(demo.ROOT/relative), field
     assert validation['release_sha256'] == quote['release_sha256']
+    assert validation['template_sha256'] == quote['template_sha256']
     assert validation['test_runner_sha256'] == demo.sha(demo.ROOT/'scripts/test_aws_demo_zip.py')
     assert validation['worker_sha256'] == demo.sha(demo.ROOT/'scripts/validate_aws_zip.py')
     assert validation['handler_sha256'] == release['handler_sha256']
     assert validation['runtime_zip_sha256'] == release['runtime_sha256']
-    assert validation['passed'] and validation['queries'] == 1000
+    assert validation['passed'] and validation['queries'] == 1000 and validation['runtime_bootstrap_imported']
     assert validation['single_stubbed_s3_download'] and validation['all_network_blocked']
     assert validation['expiry_and_invalid_request_checks_passed']
     assert validation['actual_aws_api_calls'] == 0 and validation['peak_rss_mib'] < 1024
@@ -58,7 +59,9 @@ def main():
     assert {v['Type'] for v in resources.values()} == {
         'AWS::S3::Bucket','AWS::S3::BucketPolicy','AWS::IAM::Role','AWS::Logs::LogGroup','AWS::Lambda::Function'}
     fn = resources['Inference']['Properties']
-    assert (fn['MemorySize'], fn['Timeout']) == (1024, 30)
+    assert (fn['MemorySize'], fn['Timeout']) == (2048, 30)
+    assert (quote['limits']['memory_mb'], quote['limits']['timeout_seconds']) == (fn['MemorySize'], fn['Timeout'])
+    assert validation['compiler_libraries'] == sorted(fn['Environment']['Variables']['LD_PRELOAD'].split(':'))
     assert 'ReservedConcurrentExecutions' not in fn
     runtime_role = resources['ExecutionRole']['Properties']
     assert runtime_role['RoleName'] == {'Fn::Sub': '${AWS::StackName}-runtime'}

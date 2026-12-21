@@ -15,7 +15,7 @@ flowchart LR
     I --> J[Ranked item IDs and model version]
 ```
 
-Audit/download, development-only temporal preparation, behavioral retrieval baselines and candidate-feature export are implemented. The learned-ranking experiment has its own [fixed protocol](learned-reranking-protocol.md), historical feature exports, grouped CPU learners and independent verification. A standalone [local serving runtime](local-serving-findings.md) is implemented; HTTP/API and AWS deployment remain planned.
+Audit/download, development-only temporal preparation, behavioral retrieval baselines and candidate-feature export are implemented. The learned-ranking experiment has its own [fixed protocol](learned-reranking-protocol.md), historical feature exports, grouped CPU learners and independent verification. The standalone runtime serves locally and passed a private AWS Lambda replay. [Local serving](local-serving-findings.md) · [AWS replay](aws-demo-results.md)
 
 The [learned comparison](learned-reranking-findings.md) measures +1.63 mean-session Hit@10 points on later development sessions, below the two-point strong-result target. Its selected model and training-only scaler stay unchanged after validation. Additive score contributions are verified locally; serving now reproduces all 200 scores exactly across 1,000 development requests.
 
@@ -41,7 +41,7 @@ Local native Linux arm64 measurements under a two-CPU, 1 GiB limit are 1.93-seco
 
 ## AWS demonstration
 
-AWS is an intended final deliverable, after local validation. The core is private S3 storage of a compact artifact/manifest plus authenticated Lambda inference. Use IAM-authenticated SDK invocation initially, so a public gateway and unattended public traffic are unnecessary. Add an HTTP interface only if separately priced and useful.
+The live demo used private S3 for the versioned artifacts and direct IAM-authenticated Lambda invocation for inference. The template preloads the bundled compiler libraries before Python starts to give the Lambda bootstrap and LightGBM the same C++ runtime. [Demo results](aws-demo-results.md)
 
 Cache the artifact after cold initialization. Pin the model version per deployment; verify the downloaded artifact hash. Restrict the execution role to reading the model prefix and writing its bounded log group. Record request status/timing/model version while avoiding raw sessions in logs. A short replay demonstration compares cloud output with local output.
 
@@ -51,6 +51,6 @@ A one-off SageMaker CPU job is optional if a pre-priced input size, instance/run
 
 ## Implementation sequence
 
-Original audit and v1–v4 modeling scripts/reports remain unchanged to preserve hashes. The package in src/retail_recommender/ implements data isolation, behavioral retrieval, causal features, learned ranking, ablations and the separate completed final gate/evaluator. Local packaging, callable inference, resource benchmarks and strict Linux parity are complete for portable-serving-v3. [S3/Lambda preparation](aws-demo-plan.md) now includes the ZIP, two-phase CloudFormation deployment, scoped teardown and cost quote. The ZIP passes 1,000 development replays locally in the Lambda runtime image. Actual cloud deployment, latency, charges and deletion evidence remain pending.
+The package in `src/retail_recommender/` implements data isolation, behavioral retrieval, causal features, learned ranking, ablations and the final evaluation gate. The serving bundle passed strict Linux parity and 1,000 development replays in the Lambda runtime image. The CloudFormation workflow packages the same model for the cloud, scopes teardown to the demo stack and verifies cleanup. [Deployment runbook](aws-demo-plan.md)
 
 The exact phases, completion criteria and status are in the [project plan](project-plan.md) and [milestone checklist](implementation-roadmap.md).
