@@ -6,7 +6,7 @@ The model recommends up to ten product IDs from the clicks already observed in a
 
 | Item | Description |
 | --- | --- |
-| Model | Frozen v3 LightGBM LambdaRank, 200 trees, 15 leaves per tree and 23 input features |
+| Model | Frozen v3 LightGBM LambdaRank, 200 trees, up to 15 leaves per tree, 23 input features |
 | Data | YOOCHOOSE 2014 retail click logs. The audit verified about 33 million clicks across 9.25 million sessions. |
 | Retrieval | Up to 200 candidates from historical transitions, item and session neighbors, popularity and products already viewed |
 | Training | September 1–9, 2014 UTC. The feature scaler and ranker were frozen before final evaluation. |
