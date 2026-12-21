@@ -52,11 +52,14 @@ def main():
     assert quote['normal_scenario']['total_usd'] < demo.CONFIG['working_allowance_usd']
     assert quote['account_api_calls'] == 0 and not quote['cloud_deployed'] and quote['aws_spend_usd'] == 0
     assert quote['pricing_checked_at_utc'] == demo.CONFIG['pricing_checked_at_utc']
+    assert quote['lambda_concurrency'] == {'mode': 'unreserved', 'minimum_account_pool': 1}
+    assert quote['limits']['max_invocations'] == demo.CONFIG['max_invocations'] == 100
     resources = json.loads(demo.TEMPLATE.read_text())['Resources']
     assert {v['Type'] for v in resources.values()} == {
         'AWS::S3::Bucket','AWS::S3::BucketPolicy','AWS::IAM::Role','AWS::Logs::LogGroup','AWS::Lambda::Function'}
     fn = resources['Inference']['Properties']
-    assert (fn['MemorySize'],fn['Timeout'],fn['ReservedConcurrentExecutions']) == (1024,30,1)
+    assert (fn['MemorySize'], fn['Timeout']) == (1024, 30)
+    assert 'ReservedConcurrentExecutions' not in fn
     assert fn['Architectures'] == ['arm64'] and fn['Runtime'] == 'python3.12' and fn['PackageType'] == 'Zip'
     assert resources['DemoLogs']['Properties']['RetentionInDays'] == 1
     assert all(resources['ArtifactBucket']['Properties']['PublicAccessBlockConfiguration'].values())

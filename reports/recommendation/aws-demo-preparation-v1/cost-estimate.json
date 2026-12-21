@@ -18,10 +18,13 @@
     "provisioned concurrency",
     "schedules"
   ],
+  "lambda_concurrency": {
+    "mode": "unreserved",
+    "minimum_account_pool": 1
+  },
   "limits": {
     "memory_mb": 1024,
     "timeout_seconds": 30,
-    "reserved_concurrency": 1,
     "max_invocations": 100,
     "max_demo_hours": 24
   },
@@ -89,14 +92,14 @@
   "account_api_calls": 0,
   "cloud_deployed": false,
   "aws_spend_usd": 0,
-  "template_sha256": "e24a750aa431555905a7791dc0eebedd1044e38ab88f58d3edeb19a0cce4529c",
+  "template_sha256": "0e3a1b775d209eb12fa6d2e15ad48cede9e67ded54bce1e6d81ce2dd34baeb3c",
   "dockerfile_sha256": "015120c72cb9a466f300a1a019a113ba909977bbb39fd05dff2838d2f16f9ab5",
-  "cli_sha256": "59fc10de27eddc5611d057a19ac7c2458edf8eefa6b5799218c7093792c907cb",
+  "cli_sha256": "e3a5dac7b90028bb6ae22665e6899b44e3d9fa5ec5c722b042464c83aa3485fa",
   "release_sha256": "4c4436cdabfd4436ab1bbb298ef4d5e1b7d79a4199947f0fea9aa612a8af2cbe",
   "local_validation_sha256": "7c499a78d43b657b347ec5c2e2919b1d57e8c8fdcf46c4b06755e8bf807c06cf",
   "estimator_sha256": "6eba17bbe3271a5ac8f7985d30bbf8533253df68ffbd59732f28ea93cdaff4f8",
-  "checker_sha256": "642adffaa14e9ab4dbfc5440ce030d787141797b74be343cd394c4f912df8d1d",
-  "fixture_tests_sha256": "5f185e6404935cd0f0f15c60dc9a86bb6e7ce19430d10bac316fe3a370e83572",
+  "checker_sha256": "d9cb7987407178bfad2a14ef993b03d0643a33bcfb936b3fd74f38a23a0dac50",
+  "fixture_tests_sha256": "2f5fad47fe82658d7f95dca1cc2e17100f85cfc6506f185609917eeb0f93a438",
   "assumptions": {
     "storage_hours": 24,
     "month_hours": 720,
