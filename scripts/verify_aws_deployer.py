@@ -74,6 +74,7 @@ def main():
         ('lambda:InvokeFunction', f'arn:aws:lambda:{region}:{account}:function:unrelated', {}),
         ('s3:DeleteObject', 'arn:aws:s3:::unrelated-demo-bucket/example.zip', {}),
         ('ec2:RunInstances', '*', {}),
+        ('logs:DescribeIndexPolicies', '*', {'aws:RequestedRegion': 'us-east-2'}),
     ]
     for action, resource, context in negatives:
         result = simulate(cloud, principal, [action], resource, {'aws:RequestedRegion': region, **context})

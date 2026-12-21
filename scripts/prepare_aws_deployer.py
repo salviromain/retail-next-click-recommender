@@ -34,7 +34,8 @@ def permissions(account, deployment_id, release):
         return statement
 
     operator = [
-        allow(['lambda:GetAccountSettings', 'logs:DescribeLogGroups', 'logs:DescribeResourcePolicies'], '*',
+        allow(['lambda:GetAccountSettings', 'logs:DescribeLogGroups', 'logs:DescribeResourcePolicies',
+               'logs:DescribeIndexPolicies'], '*',
               {'StringEquals': {'aws:RequestedRegion': region}}),
         allow(['cloudformation:CreateStack', 'cloudformation:UpdateStack',
                'cloudformation:DescribeStacks', 'cloudformation:DeleteStack'],
@@ -63,7 +64,7 @@ def permissions(account, deployment_id, release):
                's3:GetBucketDefaultStorageClass'], bucket),
         allow(['s3:PutObject', 's3:GetObject', 's3:DeleteObject'], [runtime, model]),
         allow(['logs:CreateLogGroup', 'logs:DeleteLogGroup', 'logs:PutRetentionPolicy',
-               'logs:ListTagsForResource', 'logs:GetDataProtectionPolicy', 'logs:DescribeIndexPolicies',
+               'logs:ListTagsForResource', 'logs:GetDataProtectionPolicy',
                'logs:TagResource', 'logs:UntagResource'],
               [log_group, f'{log_group}:*']),
         allow(['iam:CreateRole'], role, {'StringEquals': {'iam:PermissionsBoundary': boundary}}),

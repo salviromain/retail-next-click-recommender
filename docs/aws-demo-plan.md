@@ -97,6 +97,8 @@ python scripts/verify_aws_deployer.py --profile retail-click-demo --deployment-i
 
 Use the printed deployment ID in both the verification and deployment commands. The verification command checks the authenticated IAM user and regional Lambda pool, then simulates allowed and denied actions for that identity. Policy simulation can check authorization without a deployment. It does not confirm that all live AWS resource operations will succeed. See [IAM policy testing](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html).
 
+CloudWatch Logs requires resource `*` for `logs:DescribeIndexPolicies`. The deployer policy limits that metadata read to `us-east-1`, and the verifier checks that it is denied in another region. See the [CloudWatch Logs permissions reference](https://docs.aws.amazon.com/service-authorization/latest/reference/list_logs.html).
+
 The original build configuration is retained as release evidence. The active concurrency settings come from the deployment template and the offline plan.
 
 ## Cleanup and recovery
