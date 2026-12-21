@@ -111,6 +111,7 @@ class LifecycleChecks(unittest.TestCase):
             name: {'sha256': demo.sha(data/name)} for name in ['requests.json', 'responses.json']}}))
 
     def test_lifecycle_and_idempotent_teardown(self):
+        self.cloud.quota = 10
         self.deploy(); self.assertEqual(len(self.cloud.objects), 2)
         self.setup_replay()
         with patch('verify_linux_package.compare_response') as compare:
@@ -122,7 +123,7 @@ class LifecycleChecks(unittest.TestCase):
         self.assertEqual(len(self.cloud.calls), before)
 
     def test_quota_failure_precedes_resource_creation(self):
-        self.cloud.quota = 100
+        self.cloud.quota = 0
         with self.assertRaisesRegex(RuntimeError, 'no resources'):
             self.deploy()
         self.assertFalse(self.state.exists()); self.assertIsNone(self.cloud.stack)
@@ -223,7 +224,8 @@ class OfflineAndPackageChecks(unittest.TestCase):
         self.assertEqual({v['Type'] for v in resources.values()}, {
             'AWS::S3::Bucket', 'AWS::S3::BucketPolicy', 'AWS::Logs::LogGroup', 'AWS::IAM::Role', 'AWS::Lambda::Function'})
         properties = resources['Inference']['Properties']
-        self.assertEqual((properties['MemorySize'], properties['Timeout'], properties['ReservedConcurrentExecutions']), (1024, 30, 1))
+        self.assertEqual((properties['MemorySize'], properties['Timeout']), (1024, 30))
+        self.assertNotIn('ReservedConcurrentExecutions', properties)
         self.assertNotIn('VpcConfig', properties); self.assertNotIn('ProvisionedConcurrencyConfig', properties)
         self.assertTrue(all(resources['ArtifactBucket']['Properties']['PublicAccessBlockConfiguration'].values()))
         self.assertEqual(resources['DemoLogs']['Properties']['RetentionInDays'], 1)

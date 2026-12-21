@@ -28,7 +28,7 @@ Sources: [Lambda](https://aws.amazon.com/lambda/pricing/), [S3](https://aws.amaz
 
 ## Implemented controls and remaining launch work
 
-Every lifecycle command defaults to an offline plan. Future execution requires explicit `--execute`, a fresh reviewed quote and matching release hashes. Deployment preflights the account's concurrency quota before creating resources. The demo driver permits 100 recorded attempts, counts failures and prevents simultaneous journal use. The function reserves one execution, has a 30-second timeout and rejects inference after 24 hours. Logs retain one day; the private bucket has a one-day lifecycle. Scoped teardown removes the two recorded objects and the owned stack, with retries supported.
+Every lifecycle command defaults to an offline plan. Future execution requires explicit `--execute`, a fresh reviewed quote and matching release hashes. Deployment checks for a nonempty unreserved concurrency pool before creating resources. The demo driver makes synchronous calls one at a time, permits 100 recorded attempts, counts failures and prevents simultaneous journal use. The function shares the regional concurrency pool, has a 30-second timeout and rejects inference after 24 hours. Logs retain one day and the private bucket has a one-day lifecycle. Scoped teardown removes the two recorded objects and the owned stack, with retries supported.
 
 Expiry/lifecycle do not replace teardown or enforce the dollar budget. Before launch, verify account permissions, remaining cumulative allowance and current prices; afterward record actual charges and deletion evidence. Keep the journal through cleanup. Full future commands and recovery steps are in the linked plan. No AWS account call or paid request was made during preparation.
 

@@ -74,14 +74,18 @@ python scripts/aws_demo.py teardown --execute --profile YOUR_PROFILE
 
 Keep the default deployment-state file, or pass the **same** `--state PATH` to every command. It records cleanup identity and the request counter. Retain it through verified deletion; do not reset it or create parallel deployments to extend the demo.
 
-1. **Preflight:** recheck remaining allowance, prices, hashes, account and permissions. Before creating anything, the script requires at least 101 unreserved Lambda executions so reserving one leaves 100, following [Lambda concurrency rules](https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html). New accounts may not qualify; the script stops without requesting a quota change. This account check has not happened yet.
+1. **Preflight.** Recheck remaining allowance, prices, hashes, account and permissions. The script requires an unreserved Lambda pool of at least one before creating resources. The account's applied regional quota is 10. The pool is shared with other functions, so competing traffic can still cause throttling. See [Lambda concurrency](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html).
 2. **Create the bucket:** CloudFormation first creates only a unique private bucket and TLS-only policy. SSE-S3 encryption avoids a customer-managed KMS key. Versioning is off; one-day lifecycle is a storage backstop.
 3. **Upload exactly two objects:** hash-addressed runtime and model ZIPs. No raw clicks or evaluation targets are uploaded.
-4. **Create inference:** update the same stack with a generated IAM role, one-day log group and Python 3.12 Arm Lambda: 1,024 MB memory, 512 MB temporary disk, 30-second timeout, reserved concurrency one. The role reads only the pinned model object and writes only its own log streams.
+4. **Create inference.** Update the same stack with a generated IAM role, one-day log group and Python 3.12 Arm Lambda with 1,024 MB memory, 512 MB temporary disk, a 30-second timeout and unreserved concurrency. The role reads only the pinned model object and writes only its own log streams.
 5. **Replay:** direct synchronous IAM calls, 20 by default, maximum **100 attempts across the journal**. Each attempt is recorded before submission; automatic CLI retries are disabled. Compare at the original response tolerance. A journal lock prevents simultaneous use. Stop on mismatch/failure; the attempt still counts.
 6. **Record evidence and tear down immediately:** save timing, model identity, request count and deletion output, then review actual charges when available. No cloud latency/cost result is claimed until measured.
 
-The operator needs permission to manage the dedicated CloudFormation stack and its S3, IAM, Lambda and log resources, including `iam:PassRole`; replay needs `lambda:InvokeFunction`. The function's execution role is much narrower. Account/organization restrictions remain unknown until an authorized preflight. No account permissions or credentials were created today.
+The AWS CLI identity needs `lambda:GetAccountSettings`, stack create/update/describe/delete permissions, and permissions for CloudFormation to create, tag, configure and delete the stack's S3 bucket and policy, IAM role and inline policy, Lambda function and CloudWatch log group. It also needs `iam:PassRole` for the generated Lambda role, `lambda:InvokeFunction` for replay, and S3 object upload, listing, ownership and versioning checks, and deletion for the two ZIPs. CloudFormation uses the caller's permissions for stack operations in this template. See [CloudFormation service roles](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html).
+
+The read-only account check confirmed root console access, zero IAM users and two AWS service-linked roles. A separate deployment identity was unavailable for policy simulation. Evaluate its creation, replay and cleanup permissions once that identity exists. See [IAM policy testing](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html).
+
+The original build configuration is retained as release evidence. The active concurrency settings come from the deployment template and the offline plan.
 
 ## Cleanup and recovery
 

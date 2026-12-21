@@ -21,6 +21,7 @@ CONFIG = json.loads(CONFIG_PATH.read_text())
 LOCAL = ROOT / 'data/processed/recommendation' / CONFIG['run_id']
 REPORT = ROOT / 'reports/recommendation' / CONFIG['run_id']
 TEMPLATE = ROOT / 'infra/aws/template.json'
+MIN_UNRESERVED_CONCURRENCY = 1
 
 
 def sha(path):
@@ -80,7 +81,7 @@ def load_release():
         raise ValueError('Frozen serving identity changed')
     if release['runtime_unzipped_bytes'] > CONFIG['max_runtime_unzipped_bytes']:
         raise ValueError('Runtime ZIP exceeds the conservative limit')
-    if (CONFIG['region'] != 'us-east-1' or CONFIG['memory_mb'] != 1024 or CONFIG['reserved_concurrency'] != 1 or
+    if (CONFIG['region'] != 'us-east-1' or CONFIG['memory_mb'] != 1024 or
             CONFIG['timeout_seconds'] != 30 or CONFIG['max_invocations'] != 100 or
             CONFIG['max_demo_hours'] != 24 or not 0 < CONFIG['budget_usd'] <= 5 or
             CONFIG['automatic_cloud_deployment'] or CONFIG['final_access_allowed']):
@@ -96,7 +97,8 @@ def plan():
         'working_allowance_usd': CONFIG['working_allowance_usd'],
         'resources': ['private S3 Standard bucket', 'on-demand Arm ZIP Lambda', 'least-privilege IAM role', 'one-day log group'],
         'excluded_resources': ['ECR', 'API Gateway', 'Function URL', 'VPC/NAT', 'SageMaker', 'provisioned concurrency', 'schedules'],
-        'limits': {k: CONFIG[k] for k in ['memory_mb','timeout_seconds','reserved_concurrency','max_invocations','max_demo_hours']},
+        'lambda_concurrency': {'mode': 'unreserved', 'minimum_account_pool': MIN_UNRESERVED_CONCURRENCY},
+        'limits': {k: CONFIG[k] for k in ['memory_mb','timeout_seconds','max_invocations','max_demo_hours']},
         'normal_scenario': estimate(release),
         'all_100_attempts_billed_60_seconds': estimate(release, calls=100, billed_seconds=60),
         'sensitivity_1000_attempts_billed_60_seconds': estimate(release, calls=1000, billed_seconds=60, logs_gb=.1),
@@ -197,9 +199,9 @@ def deploy(cloud, path):
     if path.exists():
         raise FileExistsError('Preserve the existing deployment journal; teardown or choose a new state file')
     account = identity(cloud)
-    limits=cloud.api('lambda','get-account-settings',{})['AccountLimit']
-    if limits.get('UnreservedConcurrentExecutions',0)<101:
-        raise RuntimeError('The account cannot reserve one concurrent execution while leaving 100 unreserved; no resources created')
+    limits = cloud.api('lambda', 'get-account-settings', {})['AccountLimit']
+    if limits.get('UnreservedConcurrentExecutions', 0) < MIN_UNRESERVED_CONCURRENCY:
+        raise RuntimeError('The account has no unreserved Lambda capacity; no resources created')
     token = uuid.uuid4().hex[:16]; started = int(time.time())
     state = {'deployment_id':token,'account_id':account,'region':CONFIG['region'],
         'stack_name':'retail-click-demo-'+token,'bucket':'retail-click-demo-'+account+'-'+token,
