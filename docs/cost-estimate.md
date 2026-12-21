@@ -1,6 +1,6 @@
 # Budget and cost controls
 
-**Total additional AWS budget: $15 for the project. Spent: $0.** The prepared S3/Lambda demonstration has a **$5 envelope**, with an estimated normal cost of about **$0.03** and a **$0.25 working allowance**. No credits or free tier are assumed. Nothing is deployed.
+The project has a **$15 AWS budget**, with **$5** allocated to the core demo. The live demo and its retries were conservatively estimated at **under $0.15 before credits**. The Free plan remained active, and billing data was still processing at teardown. [Demo results](aws-demo-results.md)
 
 ## Spending envelopes
 
@@ -14,17 +14,17 @@
 
 ## Prepared demonstration estimate
 
-The [step-by-step AWS plan](aws-demo-plan.md) and [machine-readable quote](../reports/recommendation/aws-demo-preparation-v1/cost-estimate.json) use actual ZIP sizes, us-east-1 rates checked December 19, 2026 UTC, a 1 GiB Arm Lambda and 24 hours of storage. Direct IAM invocation and a fitting ZIP avoid API Gateway and ECR. There is no NAT, public URL, provisioned concurrency or scheduler.
+The [AWS runbook](aws-demo-plan.md) and [machine-readable quote](../reports/recommendation/aws-demo-preparation-v1/cost-estimate.json) use actual ZIP sizes, us-east-1 rates checked December 19, 2026 UTC, a 2 GiB Arm Lambda and 24 hours of storage. Direct IAM invocation and a fitting ZIP avoid API Gateway and ECR. The working allowance for one planned run is $0.25.
 
 | Workload | Estimated cost |
 | --- | ---: |
-| Normal: 100 calls × 10 billed seconds; 0.01 GB logs | **$0.029** |
-| Stress: 100 calls × 60 billed seconds; 0.01 GB logs | **$0.096** |
-| Sensitivity outside the driver's cap: 1,000 calls × 60 seconds; 0.1 GB logs | **$0.862** |
+| Normal, 100 calls × 10 billed seconds with 0.01 GB logs | **$0.042** |
+| Stress, 100 calls × 60 billed seconds with 0.01 GB logs | **$0.175** |
+| Sensitivity outside the driver cap, 1,000 calls × 60 seconds with 0.1 GB logs | **$1.661** |
 
 All include S3 storage/requests, logs and an extra $0.01 transfer/miscellaneous allowance. The 60-second scenarios allow extra billed initialization/timeouts; the configured execution timeout is 30 seconds. Taxes, unrelated account charges, changed rates and out-of-band usage are excluded. A budget estimate is not an AWS-enforced billing cutoff.
 
-Sources: [Lambda](https://aws.amazon.com/lambda/pricing/), [S3](https://aws.amazon.com/s3/pricing/), [CloudWatch](https://aws.amazon.com/cloudwatch/pricing/), [CloudFormation](https://aws.amazon.com/cloudformation/pricing/). The detailed plan records unit rates and calculations. Actual Lambda latency/charges remain unmeasured. Local ZIP validation passed 1,000 exact development responses, with 508 MiB peak RSS under a 1 GiB cap; it incurred no AWS charges.
+The runbook records the unit rates and calculations. [Lambda pricing](https://aws.amazon.com/lambda/pricing/) · [S3 pricing](https://aws.amazon.com/s3/pricing/) · [CloudWatch pricing](https://aws.amazon.com/cloudwatch/pricing/) · [CloudFormation pricing](https://aws.amazon.com/cloudformation/pricing/)
 
 ## Implemented controls and remaining launch work
 

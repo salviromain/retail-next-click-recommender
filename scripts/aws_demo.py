@@ -20,6 +20,7 @@ CONFIG = json.loads(CONFIG_PATH.read_text())
 LOCAL = ROOT / 'data/processed/recommendation' / CONFIG['run_id']
 REPORT = ROOT / 'reports/recommendation' / CONFIG['run_id']
 TEMPLATE = ROOT / 'infra/aws/template.json'
+BOOTSTRAP_VALIDATION = 'bootstrap-validation.json'
 MIN_UNRESERVED_CONCURRENCY = 1
 
 
@@ -43,6 +44,10 @@ def save_state(path, value):
             os.unlink(name)
 
 
+def lambda_properties():
+    return json.loads(TEMPLATE.read_text())['Resources']['Inference']['Properties']
+
+
 def estimate(release, calls=100, billed_seconds=10, logs_gb=.01):
     rates = CONFIG['rates_usd']; month_fraction = CONFIG['max_demo_hours']/720
     if (type(calls) is not int or calls<1 or not math.isfinite(billed_seconds) or billed_seconds<0 or
@@ -51,7 +56,7 @@ def estimate(release, calls=100, billed_seconds=10, logs_gb=.01):
         raise ValueError('Cost assumptions must be finite and nonnegative')
     storage = (release['runtime_zip_bytes']+release['model_zip_bytes'])/1e9
     line_items = {
-        'lambda_compute': calls*(CONFIG['memory_mb']/1024)*billed_seconds*rates['lambda_arm_gb_second'],
+        'lambda_compute': calls*(lambda_properties()['MemorySize']/1024)*billed_seconds*rates['lambda_arm_gb_second'],
         'lambda_requests': calls*rates['lambda_request'],
         's3_storage': storage*month_fraction*rates['s3_standard_gb_month'],
         's3_put_list_allowance': 20*rates['s3_put'],
@@ -66,11 +71,13 @@ def estimate(release, calls=100, billed_seconds=10, logs_gb=.01):
 
 def load_release():
     release = json.loads((REPORT / 'release.json').read_text())
-    validation = json.loads((REPORT / 'local-validation.json').read_text())
+    validation = json.loads((REPORT / BOOTSTRAP_VALIDATION).read_text())
     if not validation['passed'] or validation['actual_aws_api_calls'] != 0:
         raise ValueError('Successful offline Lambda-runtime validation is required')
     if validation['release_sha256'] != sha(REPORT / 'release.json'):
         raise ValueError('Validation belongs to a different release')
+    if validation['template_sha256'] != sha(TEMPLATE) or not validation['runtime_bootstrap_imported']:
+        raise ValueError('Deploy only the configuration tested with the Lambda bootstrap')
     if release['config_sha256'] != sha(CONFIG_PATH) or release['handler_sha256'] != sha(ROOT / 'infra/aws/lambda_function.py'):
         raise ValueError('Prepared config/handler changed')
     for name, field in [('runtime.zip', 'runtime_sha256'), ('bundle.zip', 'model_sha256')]:
@@ -80,8 +87,9 @@ def load_release():
         raise ValueError('Frozen serving identity changed')
     if release['runtime_unzipped_bytes'] > CONFIG['max_runtime_unzipped_bytes']:
         raise ValueError('Runtime ZIP exceeds the conservative limit')
-    if (CONFIG['region'] != 'us-east-1' or CONFIG['memory_mb'] != 1024 or
-            CONFIG['timeout_seconds'] != 30 or CONFIG['max_invocations'] != 100 or
+    properties = lambda_properties()
+    if (CONFIG['region'] != 'us-east-1' or properties['MemorySize'] != 2048 or
+            properties['Timeout'] != 30 or CONFIG['max_invocations'] != 100 or
             CONFIG['max_demo_hours'] != 24 or not 0 < CONFIG['budget_usd'] <= 5 or
             CONFIG['automatic_cloud_deployment'] or CONFIG['final_access_allowed']):
         raise ValueError('The reviewed cost/resource boundaries changed')
@@ -92,12 +100,14 @@ def load_release():
 
 def plan():
     release = load_release()
+    properties = lambda_properties()
     return {'mode': 'offline-plan', 'region': CONFIG['region'], 'budget_usd': CONFIG['budget_usd'],
         'working_allowance_usd': CONFIG['working_allowance_usd'],
         'resources': ['private S3 Standard bucket', 'on-demand Arm ZIP Lambda', 'least-privilege IAM role', 'one-day log group'],
         'excluded_resources': ['ECR', 'API Gateway', 'Function URL', 'VPC/NAT', 'SageMaker', 'provisioned concurrency', 'schedules'],
         'lambda_concurrency': {'mode': 'unreserved', 'minimum_account_pool': MIN_UNRESERVED_CONCURRENCY},
-        'limits': {k: CONFIG[k] for k in ['memory_mb','timeout_seconds','max_invocations','max_demo_hours']},
+        'limits': {'memory_mb': properties['MemorySize'], 'timeout_seconds': properties['Timeout'],
+                   'max_invocations': CONFIG['max_invocations'], 'max_demo_hours': CONFIG['max_demo_hours']},
         'normal_scenario': estimate(release),
         'all_100_attempts_billed_60_seconds': estimate(release, calls=100, billed_seconds=60),
         'sensitivity_1000_attempts_billed_60_seconds': estimate(release, calls=1000, billed_seconds=60, logs_gb=.1),

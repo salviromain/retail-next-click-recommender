@@ -20,7 +20,7 @@ The [final study](final-evaluation-findings.md) reports a +1.61-point mean-sessi
 
 ## Remaining delivery work
 
-- [#9: bounded S3/Lambda demonstration](https://github.com/salviromain/retail-next-click-recommender/issues/9): [ZIP deployment/teardown preparation](aws-demo-plan.md), target-runtime validation and the sub-$5 estimate are complete. Actual deployment, cloud measurements, charges and deletion evidence remain pending.
+- [#9: bounded S3/Lambda demonstration](https://github.com/salviromain/retail-next-click-recommender/issues/9): live replay, timing and verified teardown are recorded. [AWS results](aws-demo-results.md)
 - [#10: recruiter deliverables](https://github.com/salviromain/retail-next-click-recommender/issues/10): finish the model card, final portfolio presentation and recorded demo.
 
-The total additional AWS budget remains $15, with $0 spent. Workflows remain manually triggered; merging does not deploy infrastructure or start scheduled training. Private model artifacts and individual shopping sequences stay out of Git.
+The total AWS budget is $15. GitHub workflows run local checks on manual dispatch. Private model artifacts and individual shopping sequences stay out of Git.

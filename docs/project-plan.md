@@ -52,7 +52,7 @@ The [v5 prospective protocol](final-evaluation-protocol.md) and committed releas
 
 One scoring run evaluated the selected learner and fusion (both named references coincide) on 50,000 predetermined hash-selected complete sessions / 158,902 prefixes from September 24–30. Mean-session Hit@10 rises from 63.19% to 64.80%, **+1.61 points**, with a paired descriptive 95% interval of +1.48 to +1.74 points. MRR improves 4.11% and different-item click Hit@10 improves 1.94 points. The directional gain holds, below the two-point strong-result target. [Full verified findings](final-evaluation-findings.md).
 
-The partial September 30 slice is negative but uncertain (161 visits); complete visits ending before it retain +1.61 points. All misses, daily/prefix/repeat/unseen/support slices and catalog coverage are retained. Independent verification reconstructs every saved rank and checks source histories, prefixes, sampling, metrics/intervals and seven fixed score replays. Completed open/fit/score/resume attempts are rejected, with result/ledger bytes unchanged. The final period is consumed; preserve this release. Local serving is now complete below; AWS delivery remains pending, with spending $0.
+The partial September 30 slice is negative but uncertain (161 visits); complete visits ending before it retain +1.61 points. All misses, daily/prefix/repeat/unseen/support slices and catalog coverage are retained. Independent verification reconstructs every saved rank and checks source histories, prefixes, sampling, metrics/intervals and seven fixed score replays. Completed open/fit/score/resume attempts are rejected, with result/ledger bytes unchanged. The final period is consumed; preserve this release.
 
 ## 7. Package local inference — complete
 
@@ -60,9 +60,11 @@ The [versioned serving package and Linux validation](portable-serving-findings.m
 
 All 1,000 development requests pass Linux/macOS parity checks, including all 200 candidate scores and the recommendation response. All 57 tests pass. The 84 MB package measures 1.93-second median startup, 6.99 ms warm p95 and 438 MiB peak RSS on local native Linux arm64 under a two-CPU, 1 GiB limit. The 100 ms warm local target is met. The final test remains untouched by serving work.
 
-Acceptance evidence is available through make linux-acceptance. Actual AWS runtime, latency and charges remain to be measured during the separate cloud milestone.
+`make linux-acceptance` checks the saved local evidence. [Live AWS measurements](aws-demo-results.md)
 
 ## 8. Deliver the AWS demonstration
+
+The live demo matched 20/20 development responses and verified deletion of all demo resources. [AWS replay results](aws-demo-results.md)
 
 Store a compact versioned artifact/manifest in private S3. Serve through authenticated Lambda invocation, narrowly scoped permissions, bounded logs and request limits. Reuse artifacts across warm calls. Check local/cloud output parity, cold/warm latency and actual charges. Record a demo and execute teardown.
 

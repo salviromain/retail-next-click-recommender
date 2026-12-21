@@ -66,14 +66,16 @@
         "Handler": "lambda_function.handler",
         "Code": {"S3Bucket": {"Ref": "ArtifactBucket"}, "S3Key": {"Ref": "RuntimeKey"}},
         "Role": {"Fn::GetAtt": ["ExecutionRole", "Arn"]},
-        "MemorySize": 1024, "Timeout": 30,
+        "MemorySize": 2048, "Timeout": 30,
         "EphemeralStorage": {"Size": 512},
         "Environment": {"Variables": {
           "MODEL_BUCKET": {"Ref": "ArtifactBucket"}, "MODEL_BUCKET_OWNER": {"Ref": "AWS::AccountId"},
           "MODEL_KEY": {"Ref": "ModelKey"}, "MODEL_ARCHIVE_SHA256": {"Ref": "ModelArchiveSha256"},
           "MODEL_MANIFEST_SHA256": {"Ref": "ModelManifestSha256"}, "MODEL_ARCHIVE_BYTES": {"Ref": "ModelArchiveBytes"},
           "DEMO_EXPIRES_AT": {"Ref": "ExpiresAt"}, "OPENBLAS_NUM_THREADS": "2", "OMP_NUM_THREADS": "2",
-          "MKL_NUM_THREADS": "2", "VECLIB_MAXIMUM_THREADS": "2", "NUMEXPR_NUM_THREADS": "2", "PYTHONDONTWRITEBYTECODE": "1"
+          "MKL_NUM_THREADS": "2", "VECLIB_MAXIMUM_THREADS": "2", "NUMEXPR_NUM_THREADS": "2", "PYTHONDONTWRITEBYTECODE": "1",
+          "LD_PRELOAD": "/var/task/lib/libgcc_s.so.1:/var/task/lib/libstdc++.so.6:/var/task/lib/libgomp.so.1",
+          "PYTHONFAULTHANDLER": "1"
         }},
         "Tags": [{"Key": "Project", "Value": "retail-next-click"}, {"Key": "DeploymentId", "Value": {"Ref": "DeploymentId"}}]
       }

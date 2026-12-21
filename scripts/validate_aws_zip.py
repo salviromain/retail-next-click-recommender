@@ -15,6 +15,9 @@ def main():
         if event.startswith(('socket.connect', 'socket.bind', 'socket.getaddrinfo')):
             raise PermissionError('All networking is forbidden in local Lambda validation')
     sys.addaudithook(guard)
+    # Import the managed bootstrap before the handler, as Lambda does. The bootstrap
+    # loads compiler libraries before LightGBM can initialize its bundled copies.
+    import awslambdaric.bootstrap
     sys.path.insert(0, '/var/task')
     started = time.perf_counter()
     import boto3
@@ -52,12 +55,19 @@ def main():
     canonical = lambda value: json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
     if canonical(actual) != canonical(expected):
         raise ValueError('Lambda ZIP output differs from the verified serving package')
+    bundled = {Path(path) for path in os.environ['LD_PRELOAD'].split(':')}
+    prefixes = ('libgcc_s', 'libstdc++', 'libgomp')
+    mapped = {Path(line.split(maxsplit=5)[-1]) for line in Path('/proc/self/maps').read_text().splitlines()}
+    compiler_libraries = {path for path in mapped if path.name.startswith(prefixes)}
+    if len(bundled) != len(prefixes) or compiler_libraries != bundled:
+        raise ValueError('Lambda bootstrap and LightGBM must share the bundled compiler libraries')
     os.environ['DEMO_EXPIRES_AT']='0'
     assert lambda_function.handler(requests[0], None) == {'error': {'code': 'DEMO_EXPIRED'}}
     os.environ['DEMO_EXPIRES_AT']=str(int(time.time())+3600)
     assert lambda_function.handler({'items': [], 'elapsed_seconds': 0}, None) == {'error': {'code': 'INVALID_REQUEST'}}
     timings.sort()
     record = {'passed': True, 'queries': len(requests), 'single_stubbed_s3_download': True,
+        'runtime_bootstrap_imported': True, 'compiler_libraries': sorted(str(path) for path in compiler_libraries),
         'exact_canonical_response_sha256': hashlib.sha256(canonical(actual)).hexdigest(),
         'model_manifest_sha256': release['manifest_sha256'], 'cold_first_response_seconds': cold,
         'warm_request_ms_p50': timings[len(timings)//2],

@@ -1,16 +1,16 @@
-# The cheapest prepared AWS demonstration
+# S3/Lambda deployment runbook
 
-**Prepared locally; not deployed. AWS spending: $0.** Model weights and the completed final test are unchanged. Preparation used synthetic fixtures or the existing 1,000 pre-test development requests.
+The private demo ran on the AWS Free plan. **All 20 development responses matched the local reference, and deletion was verified.** [AWS replay results](aws-demo-results.md)
 
-## What we will demonstrate
+## Demo workflow
 
-Upload the frozen model to private S3, ask Lambda for recommendations, verify answers against known local answers, then delete the demo. Save a recording, response parity, measured cloud timing, actual charges and successful deletion for recruiter evidence. This demonstrates delivery of the evaluated model; no model selection or final evaluation is repeated.
+Upload the frozen model to private S3, ask Lambda for recommendations, verify those responses against the local reference, then delete the demo. Save replay counts, measured timing and verified deletion. Check billing after usage data is available.
 
 ```mermaid
 flowchart LR
     A[Local runtime ZIP] --> B[Private S3 bucket]
     C[Frozen model ZIP] --> B
-    D[Bounded IAM replay] --> E[Arm Lambda: 1 GiB]
+    D[Bounded IAM replay] --> E[Arm Lambda with 2 GiB]
     B -->|Verified download and warm cache| E
     E --> F[Ranked IDs, scores and signals]
     G[Teardown command] --> H[Delete artifacts and owned stack]
@@ -24,13 +24,13 @@ Region: **us-east-1**. Rates checked December 19, 2026 UTC. Each scenario assume
 
 | Scenario | Assumptions | Estimated total |
 | --- | --- | ---: |
-| Normal demo envelope | 100 calls × 10 billed seconds, 1 GiB; 0.01 GB logs | **$0.029** |
-| Default-call stress | 100 calls × 60 billed seconds; 0.01 GB logs | **$0.096** |
-| Extra sensitivity, outside the driver cap | 1,000 calls × 60 billed seconds; 0.1 GB logs | **$0.862** |
+| Normal demo envelope | 100 calls × 10 billed seconds, 2 GiB, 0.01 GB logs | **$0.042** |
+| Default-call stress | 100 calls × 60 billed seconds, 0.01 GB logs | **$0.175** |
+| Extra sensitivity, outside the driver cap | 1,000 calls × 60 billed seconds, 0.1 GB logs | **$1.661** |
 | Working allowance | Margin above planned usage | **$0.25** |
 | Agreed demo budget | Within the project's $15 total | **$5.00** |
 
-Normal total: about $0.01334 Lambda compute/requests, $0.00031 S3, $0.00501 logs and an extra $0.01 transfer/miscellaneous allowance. Storage uses decimal GB conservatively. S3 estimates assume every call is cold, plus retry/control-request allowance. Sixty-second scenarios allow extra billed initialization/timeouts; the configured function execution timeout is 30 seconds. These are workload estimates, not a hard billing cutoff. Taxes, unrelated account charges and out-of-band usage are excluded.
+The normal estimate includes about $0.02669 for Lambda compute and requests, $0.00031 for S3, $0.00501 for logs and $0.01 for transfer and miscellaneous usage. Storage uses decimal GB conservatively. S3 estimates assume every call is cold, plus retries and control requests. Sixty-second scenarios allow extra billed initialization and timeouts. The configured execution timeout is 30 seconds. These estimates exclude taxes, unrelated account charges and out-of-band usage.
 
 Rates: Arm Lambda **$0.0000133334/GB-second** and **$0.20/million requests** ([Lambda](https://aws.amazon.com/lambda/pricing/)); S3 Standard **$0.023/GB-month**, **$0.005/1,000 PUT/LIST**, **$0.0004/1,000 GET** ([S3](https://aws.amazon.com/s3/pricing/), [public regional price file](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-east-1/index.csv)); logs **$0.50/GB ingestion**, **$0.03/GB-month storage** ([CloudWatch](https://aws.amazon.com/cloudwatch/pricing/)). Standard AWS resource types have no extra [CloudFormation orchestration fee](https://aws.amazon.com/cloudformation/pricing/).
 
@@ -40,11 +40,11 @@ The [machine-readable estimate](../reports/recommendation/aws-demo-preparation-v
 
 1. Verified the original model/scaler and pre-test September 23 retrieval snapshot by hashes.
 2. Built the ZIP with frozen ML dependencies, pinned SDK and native libraries. Removed package test directories and bytecode, preserving runtime code, metadata and licenses. Builder images remain local.
-3. Replayed the actual ZIP in the pinned, unmodified Amazon Linux 2023 Lambda Python 3.12 Arm image, with networking blocked and a 1 GiB cap. A real SDK client received one **stubbed** S3 response from the local model archive.
-4. Verified **all 1,000 development responses exactly**, excluding timing. Warm calls reused the model; invalid requests and expiry were checked. Peak RSS: **508 MiB**. First response: **2.99 seconds locally**. These establish compatibility, not AWS latency.
+3. Replayed the actual ZIP in the pinned Amazon Linux 2023 Lambda Python 3.12 Arm image, with networking blocked and a 2 GiB cap. The check imports the Lambda bootstrap before loading the handler and confirms the bundled compiler libraries are mapped once. A real SDK client received one stubbed S3 response from the local model archive.
+4. Verified **all 1,000 development responses exactly**, excluding timing. Warm calls reused the model. The check also covers invalid requests and expiry. The live AWS measurements are in the [demo results](aws-demo-results.md).
 5. Tested deployment/replay/teardown with an in-memory fake cloud: update failures, deletion retries, ownership checks, attempt accounting and refusal to delete foreign objects. The template passes local `cfn-lint`.
 
-Evidence: [release](../reports/recommendation/aws-demo-preparation-v1/release.json), [local validation](../reports/recommendation/aws-demo-preparation-v1/local-validation.json). No AWS account API was called, no model fitted and no final period scored.
+[Release evidence](../reports/recommendation/aws-demo-preparation-v1/release.json) · [Offline bootstrap validation](../reports/recommendation/aws-demo-preparation-v1/bootstrap-validation.json)
 
 ## Commands available now — all offline
 
@@ -64,7 +64,7 @@ For a **new versioned local preparation**: `make aws-prepare`, `make aws-test-zi
 
 ## Future launch — only after authorization
 
-These commands are prepared for later use. **They were not run.** Execution requires AWS CLI v2 and an already authenticated profile; offline preparation needs neither. The lifecycle CLI supports macOS/Linux. No credentials enter the journal or archives.
+Execution requires AWS CLI v2 and an already authenticated profile. The lifecycle CLI supports macOS and Linux. Credentials stay outside the journal and archives.
 
 ```bash
 python scripts/aws_demo.py deploy --execute --profile YOUR_PROFILE --deployment-id DEMO_ID
@@ -77,9 +77,9 @@ Keep the default deployment-state file, or pass the **same** `--state PATH` to e
 1. **Preflight.** Recheck remaining allowance, prices, hashes, account and permissions. The script requires an unreserved Lambda pool of at least one before creating resources. The account's applied regional quota is 10. The pool is shared with other functions, so competing traffic can still cause throttling. See [Lambda concurrency](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html).
 2. **Create the bucket:** CloudFormation first creates only a unique private bucket and TLS-only policy. SSE-S3 encryption avoids a customer-managed KMS key. Versioning is off; one-day lifecycle is a storage backstop.
 3. **Upload exactly two objects:** hash-addressed runtime and model ZIPs. No raw clicks or evaluation targets are uploaded.
-4. **Create inference.** Update the same stack with a generated IAM role, one-day log group and Python 3.12 Arm Lambda with 1,024 MB memory, 512 MB temporary disk, a 30-second timeout and unreserved concurrency. The role reads only the pinned model object and writes only its own log streams.
+4. **Create inference.** Update the same stack with a generated IAM role, one-day log group and Python 3.12 Arm Lambda with 2,048 MB memory, 512 MB temporary disk, a 30-second timeout and unreserved concurrency. The template preloads the bundled compiler libraries before Python starts. The role reads only the pinned model object and writes only its own log streams.
 5. **Replay:** direct synchronous IAM calls, 20 by default, maximum **100 attempts across the journal**. Each attempt is recorded before submission; automatic CLI retries are disabled. Compare at the original response tolerance. A journal lock prevents simultaneous use. Stop on mismatch/failure; the attempt still counts.
-6. **Record evidence and tear down immediately:** save timing, model identity, request count and deletion output, then review actual charges when available. No cloud latency/cost result is claimed until measured.
+6. **Record evidence and tear down immediately.** Save timing, model identity, request count and deletion output, then review actual charges when available.
 
 The AWS CLI identity needs `lambda:GetAccountSettings`, stack create/update/describe/delete permissions, and permissions for CloudFormation to create, tag, configure and delete the stack's S3 bucket and policy, IAM role and inline policy, Lambda function and CloudWatch log group. It also needs `iam:PassRole` for the generated Lambda role, `lambda:InvokeFunction` for replay, and S3 object upload, listing, ownership and versioning checks, and deletion for the two ZIPs. CloudFormation uses the caller's permissions for stack operations in this template. See [CloudFormation service roles](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html).
 
@@ -99,7 +99,7 @@ Use the printed deployment ID in both the verification and deployment commands. 
 
 CloudWatch Logs requires resource `*` for `logs:DescribeIndexPolicies`. The deployer policy limits that metadata read to `us-east-1`, and the verifier checks that it is denied in another region. See the [CloudWatch Logs permissions reference](https://docs.aws.amazon.com/service-authorization/latest/reference/list_logs.html).
 
-The original build configuration is retained as release evidence. The active concurrency settings come from the deployment template and the offline plan.
+The original build configuration is retained as release evidence. The deployment template supplies the active memory, timeout, concurrency and compiler library settings. The cost calculator uses the template's memory setting.
 
 ## Cleanup and recovery
 

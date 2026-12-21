@@ -122,6 +122,7 @@ class LifecycleChecks(unittest.TestCase):
                 params = {item['ParameterKey']: item['ParameterValue'] for item in request['Parameters']}
                 self.assertEqual(params['RuntimeBoundaryArn'], expected_boundary)
                 self.assertEqual(request['Capabilities'], ['CAPABILITY_NAMED_IAM'])
+                self.assertEqual(request['TemplateBody'], demo.TEMPLATE.read_text())
         self.assertEqual(
             {action for rule in boundary['Statement'] for action in rule['Action']},
             {'s3:GetObject', 'logs:CreateLogStream', 'logs:PutLogEvents'},
@@ -225,9 +226,9 @@ class OfflineAndPackageChecks(unittest.TestCase):
 
     def test_estimates_do_not_assume_free_tier_and_stay_below_budget(self):
         normal = demo.estimate(RELEASE)
-        self.assertAlmostEqual(normal['total_usd'], .02866946128826667)
+        self.assertAlmostEqual(normal['total_usd'], .04200286128826667)
         stress = demo.estimate(RELEASE, calls=1000, billed_seconds=60, logs_gb=.1)
-        self.assertLess(stress['total_usd'], 1)
+        self.assertLess(stress['total_usd'], 2)
         self.assertFalse(stress['free_tier_or_credits_assumed']); self.assertFalse(stress['hard_billing_cap'])
         for change in [{'calls': True}, {'calls': -1}, {'billed_seconds': float('nan')}, {'logs_gb': -1}]:
             with self.assertRaises(ValueError): demo.estimate(RELEASE, **change)
@@ -237,7 +238,9 @@ class OfflineAndPackageChecks(unittest.TestCase):
         self.assertEqual({v['Type'] for v in resources.values()}, {
             'AWS::S3::Bucket', 'AWS::S3::BucketPolicy', 'AWS::Logs::LogGroup', 'AWS::IAM::Role', 'AWS::Lambda::Function'})
         properties = resources['Inference']['Properties']
-        self.assertEqual((properties['MemorySize'], properties['Timeout']), (1024, 30))
+        self.assertEqual((properties['MemorySize'], properties['Timeout']), (2048, 30))
+        self.assertEqual(properties['Environment']['Variables']['LD_PRELOAD'].split(':'),
+                         ['/var/task/lib/libgcc_s.so.1', '/var/task/lib/libstdc++.so.6', '/var/task/lib/libgomp.so.1'])
         self.assertNotIn('ReservedConcurrentExecutions', properties)
         self.assertNotIn('VpcConfig', properties); self.assertNotIn('ProvisionedConcurrencyConfig', properties)
         self.assertTrue(all(resources['ArtifactBucket']['Properties']['PublicAccessBlockConfiguration'].values()))
