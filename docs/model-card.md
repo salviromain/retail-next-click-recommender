@@ -1,0 +1,40 @@
+# Model card for the retail next-click recommender
+
+The model recommends up to ten product IDs from the clicks already observed in a shopping visit. It uses the order of those clicks and the time since the first click. Product IDs are anonymous, and the ranking scores express relative preference within the candidate list.
+
+## Model and data
+
+| Item | Description |
+| --- | --- |
+| Model | Frozen v3 LightGBM LambdaRank, 200 trees, 15 leaves per tree and 23 input features |
+| Data | YOOCHOOSE 2014 retail click logs. The audit verified about 33 million clicks across 9.25 million sessions. |
+| Retrieval | Up to 200 candidates from historical transitions, item and session neighbors, popularity and products already viewed |
+| Training | September 1–9, 2014 UTC. The feature scaler and ranker were frozen before final evaluation. |
+| Serving version | `frozen-lambdarank-v3-sep23-portable-v3` with a retrieval snapshot cut off before September 23, 2014 UTC |
+| Inference input | 1–256 ordered positive item IDs and `elapsed_seconds`. The first click uses zero elapsed seconds. `top_k` defaults to 10. |
+| Inference output | Ranked item IDs, model identity, scores and retrieval signals, including whether the item was already viewed |
+
+## Results
+
+The frozen comparison used 50,000 sampled complete sessions and 158,902 eligible predictions from September 24–30, 2014 UTC. It compared the learner with a fixed fusion order on the same candidate sets. Each visit's retrieval snapshot used sessions completed before its daily cutoff. Under the predeclared policy, an earlier completed visit could inform a later day's retrieval snapshot. Ranker weights and preprocessing stayed frozen throughout.
+
+| Final metric | Fixed fusion | LambdaRank |
+| --- | ---: | ---: |
+| Mean-session Hit@10 | 63.19% | **64.80%** |
+| Mean-session MRR@10 | 0.3570 | **0.3717** |
+| Different-item click Hit@10 | 51.60% | **53.54%** |
+| Candidate recall@200 | 87.05% | 87.05% |
+
+Mean-session Hit@10 averages hits within each visit and then weights visits equally. The **+1.61 percentage-point gain** had a descriptive paired 95% interval of **+1.48 to +1.74 points** and fell below the two-point stretch goal. In a separate development ablation, removing direct transition features reduced later-development Hit@10 by 0.97 points. [Final evaluation](final-evaluation-findings.md) · [Development ablation](feature-ablation-findings.md)
+
+## Intended use and limits
+
+- **Use:** Prototype within-visit product discovery and compare retrieval or ranking changes in temporal offline experiments.
+- **Candidate coverage:** The ranker can reorder the returned candidates. Items missing from retrieval cannot appear in the top ten. New or rare products had lower hit rates in the offline study.
+- **Repeat views:** The system can recommend an item already viewed. That follows the next-click target, which includes repeat product views. Use different-item results when product discovery is the priority.
+- **Generalization:** The reported results come from one historical dataset and a short sampled final period. The partial September 30 slice had 161 visits and a wide interval. The dataset lacks product descriptions and persistent customer identities. Live conversion, revenue and recommendation exposure effects remain unmeasured.
+- **Unknown prefixes:** When all item IDs are unknown to the snapshot, the runtime falls back to prefix and popularity signals. Product-level exposure and cold-start performance would need validation against a current catalog for a retail rollout.
+
+## Delivery evidence
+
+The packaged runtime matched all 1,000 development responses in the offline Lambda image. The bounded private AWS demo matched **20/20** local references and measured **13.55 ms** median warm Lambda duration. Independent service checks verified deletion of the demo bucket, Lambda, log group and runtime role. [Local serving and parity](portable-serving-findings.md) · [AWS replay and cleanup](aws-demo-results.md)

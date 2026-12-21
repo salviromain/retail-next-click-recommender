@@ -22,6 +22,7 @@ The frozen reranker improved mean-session Hit@10 by **1.61 points** on the final
 - [Learned reranking: measured value and limitations](docs/learned-reranking-findings.md)
 - [Which signals drive the gain? Feature-family ablation](docs/feature-ablation-findings.md)
 - [Frozen final evaluation: does the gain hold up?](docs/final-evaluation-findings.md)
+- [Model card: intended use, evaluation and limitations](docs/model-card.md)
 - [Local package: exact parity, startup, memory and inference](docs/local-serving-findings.md)
 - [Local serving, Linux validation and benchmarks](docs/portable-serving-findings.md)
 - [AWS demo results: replay, latency and verified cleanup](docs/aws-demo-results.md)
