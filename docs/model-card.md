@@ -27,6 +27,21 @@ The frozen comparison used 50,000 sampled complete sessions and 158,902 eligible
 
 Mean-session Hit@10 averages hits within each visit and then weights visits equally. The **+1.61 percentage-point gain** had a descriptive paired 95% interval of **+1.48 to +1.74 points** and fell below the two-point stretch goal. In a separate development ablation, removing direct transition features reduced later-development Hit@10 by 0.97 points. [Final evaluation](final-evaluation-findings.md) · [Development ablation](feature-ablation-findings.md)
 
+### Click-gap experiment (development only)
+
+A local follow-up tested the gap between the two latest observed clicks, the median gap across the observed click sequence, and both together. Each variant reused the current model's training queries, ranking settings and candidate lists. Each evaluation window contained 20,000 sessions. Gaps were computed only from clicks already observed at prediction time.
+
+| Features added | Validation Hit@10 | Later development Hit@10 |
+| --- | ---: | ---: |
+| Current model | 63.78% | 65.33% |
+| Last click gap | 63.80% | 65.40% |
+| Median click gap | 63.81% | 65.44% |
+| Both gaps | 63.79% | 65.37% |
+
+These are mean-session Hit@10 scores. Median gap had the largest later-development gain at +0.11 percentage points, with a simultaneous paired 95% interval of +0.02 to +0.20 points across the three feature comparisons. Its validation interval included zero. On later-development queries with at least two observed clicks, median gap scored 64.11%, compared with 64.14% for the current model. Candidate coverage was identical for all variants.
+
+The earlier development windows were reused for this exploratory comparison. The frozen v3 model remains the serving model. The final test was untouched, and the experiment ran locally with zero AWS spend.
+
 ## Intended use and limits
 
 - **Use:** Prototype within-visit product discovery and compare retrieval or ranking changes in temporal offline experiments.
