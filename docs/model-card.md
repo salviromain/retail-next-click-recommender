@@ -42,6 +42,21 @@ These are mean-session Hit@10 scores. Median gap had the largest later-developme
 
 The earlier development windows were reused for this exploratory comparison. The frozen v3 model remains the serving model. The final test was untouched, and the experiment ran locally with zero AWS spend.
 
+### Ordered two-click transitions (development only)
+
+A local experiment estimated what typically follows the last two items in order. Each daily lookup used only sessions completed before its cutoff. For reranking, the experimental model added the ordered pair's candidate rank and conditional frequency while reusing the same 200 candidates and evaluation queries as the current model.
+
+| Mean-session Hit@10 | Current model | With ordered two-click features | Gain |
+| --- | ---: | ---: | ---: |
+| Validation | 63.78% | 63.90% | +0.11 percentage points |
+| Later development | 65.33% | 65.45% | +0.12 percentage points |
+
+Each development window contained 20,000 sessions. The descriptive paired 95% intervals were +0.02 to +0.20 points on validation and +0.04 to +0.21 points on later development. These windows had been used in earlier experiments.
+
+A separate retrieval test used new candidates from the ordered lookup to replace up to 20 items from the bottom of the fusion list. It recovered 4 targets and displaced 7 on validation, then recovered 3 and displaced 5 on later development. Recall@200 fell slightly in both windows.
+
+The frozen v3 model remains the serving model. This experiment left the final test untouched and used no AWS resources.
+
 ## Intended use and limits
 
 - **Use:** Prototype within-visit product discovery and compare retrieval or ranking changes in temporal offline experiments.
