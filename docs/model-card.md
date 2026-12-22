@@ -69,6 +69,20 @@ A local retrieval experiment compared items whose click share rose yesterday aga
 
 Each window contained 20,000 sessions. Both experimental variants replaced up to 20 items at the bottom of the existing list with new candidates. Yesterday's raw popularity also led at the five-slot budget. This comparison measured candidate coverage. The final test and serving model stayed untouched, and the experiment used no AWS resources.
 
+### Yesterday's popularity and Hit@10 (development only)
+
+A follow-up retained the 200-candidate limit and replaced up to 20 items from the tail of each candidate list with yesterday's most-clicked items. It compared the frozen ranker on these pools with a local ranker refit on similarly regenerated training pools. The local refit also received yesterday's popularity rank as a feature.
+
+| Mean-session Hit@10 | Validation | Later development |
+| --- | ---: | ---: |
+| Current pipeline | 63.78% | 65.33% |
+| Revised candidate pool and frozen ranker | 63.78% | 65.33% |
+| Revised candidate pool and local refit | 63.97% | 65.51% |
+
+The candidate swap alone left Hit@10 essentially flat. The combined refit and added ranking feature gained +0.19 percentage points on validation and +0.18 points on later development. Descriptive paired 95% intervals were +0.06 to +0.32 and +0.05 to +0.30 points, respectively. Both pools reproduced the preceding coverage comparison. These results use development windows that had been examined in earlier experiments.
+
+The frozen serving model and final test stayed untouched. This evaluation ran locally with no AWS spend.
+
 ## Intended use and limits
 
 - **Use:** Prototype within-visit product discovery and compare retrieval or ranking changes in temporal offline experiments.
