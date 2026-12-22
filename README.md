@@ -1,10 +1,14 @@
 # Retail next-click recommender
 
+**[Try the live recommender](https://za5m5dw7vhuesvbnqaaxnj5oby0cualw.lambda-url.us-east-1.on.aws/)**
+
+Click **Try an example** or choose from 60 anonymous item IDs to build a shopping session and get predictions from the trained model. The link is scheduled to stay open through January 21, 2027 at 03:46 UTC. It may close early if it reaches the traffic limit.
+
 Recommend the ten products a shopper is most likely to view next, using the clicks already made during the current visit.
 
 The project develops **candidate retrieval → learned reranking → top-ten recommendations**, evaluates on later shopping sessions, and serves the selected model in a bounded AWS demonstration. The demo returns anonymous item IDs and behavioral ranking signals.
 
-The frozen reranker improved mean-session Hit@10 by **1.61 points** on the final temporal test. In a private AWS demo, **20/20 development responses matched the local reference**, with **13.55 ms median warm Lambda execution**. All demo resources were verified deleted. [AWS demo results](docs/aws-demo-results.md)
+The frozen reranker improved mean-session Hit@10 by **1.61 points** on the final temporal test. In a private AWS demo, **20/20 development responses matched the local reference**, with **13.55 ms median warm Lambda execution**. That private deployment was torn down and cleanup was verified. [AWS demo results](docs/aws-demo-results.md)
 
 ## Start here
 
