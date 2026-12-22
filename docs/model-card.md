@@ -83,6 +83,20 @@ The candidate swap alone left Hit@10 essentially flat. The combined refit and ad
 
 The frozen serving model and final test stayed untouched. This evaluation ran locally with no AWS spend.
 
+### Yesterday's popularity with ordered two-click features (development only)
+
+Both local refits used identical 200-candidate pools, training queries and model settings. The combined refit added the candidate's historical rank and conditional frequency after the last two observed items in order. The popularity-only refit reproduced its previous results.
+
+| Mean-session Hit@10 | Validation | Later development |
+| --- | ---: | ---: |
+| Current pipeline | 63.78% | 65.33% |
+| Yesterday's popularity refit | 63.97% | 65.51% |
+| Popularity refit with ordered two-click features | 63.95% | 65.58% |
+
+Adding the ordered pair changed Hit@10 by −0.03 percentage points on validation and +0.08 points on later development. Descriptive paired 95% intervals were −0.11 to +0.05 and −0.01 to +0.17 points, respectively. Coverage was identical between the refits. The two-click features did not show a consistent incremental gain on these previously examined development windows.
+
+The serving model and final test stayed untouched. This experiment ran locally with zero AWS spend.
+
 ## Intended use and limits
 
 - **Use:** Prototype within-visit product discovery and compare retrieval or ranking changes in temporal offline experiments.
