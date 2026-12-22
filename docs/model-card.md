@@ -57,6 +57,18 @@ A separate retrieval test used new candidates from the ordered lookup to replace
 
 The frozen v3 model remains the serving model. This experiment left the final test untouched and used no AWS resources.
 
+### Recent item momentum (development only)
+
+A local retrieval experiment compared items whose click share rose yesterday against items ranked by yesterday's raw click count. Momentum used the most recent complete UTC day and the seven days ending at the same snapshot cutoff. Only sessions completed before the cutoff contributed clicks.
+
+| Candidate recall@200 | Validation | Later development |
+| --- | ---: | ---: |
+| Current retrieval | 87.56% | 87.91% |
+| Add recent item momentum | 87.75% | 88.10% |
+| Add yesterday's most-clicked items | 87.86% | 88.24% |
+
+Each window contained 20,000 sessions. Both experimental variants replaced up to 20 items at the bottom of the existing list with new candidates. Yesterday's raw popularity also led at the five-slot budget. This comparison measured candidate coverage. The final test and serving model stayed untouched, and the experiment used no AWS resources.
+
 ## Intended use and limits
 
 - **Use:** Prototype within-visit product discovery and compare retrieval or ranking changes in temporal offline experiments.
