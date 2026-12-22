@@ -97,6 +97,19 @@ Adding the ordered pair changed Hit@10 by −0.03 percentage points on validatio
 
 The serving model and final test stayed untouched. This experiment ran locally with zero AWS spend.
 
+### YOOCHOOSE category audit and category matches (development only)
+
+The YOOCHOOSE category field records click context. Codes 1–12 identify regular categories, S identifies a special offer, 0 indicates a missing category, and other numeric values identify brands. Of 13.3 million clicks in the development snapshot, 31.1% carried a regular category. Among those clicks, 99.1% matched the item's most common regular category. [YOOCHOOSE data dictionary](https://github.com/SabreLabs/RecSys/blob/master/data/dataset-README.md#clicks-dataset-file-description)
+
+Each day's category lookup used regular codes from sessions completed before that day. A code needed at least three observations and 80% agreement among the item's regular category observations. The ranker used matches to the latest item's category and to the most common category in the observed clicks. Both models ranked the same original 200 candidates.
+
+| Mean-session Hit@10 | Validation | Later development |
+| --- | ---: | ---: |
+| Current pipeline | 63.78% | 65.33% |
+| With category matches | 63.82% | 65.40% |
+
+The gains were +0.04 and +0.07 percentage points on previously examined development windows. The validation interval included zero, and MRR@10 dipped slightly in both windows. The serving model and final test stayed untouched. This experiment ran locally with zero AWS spend.
+
 ## Intended use and limits
 
 - **Use:** Prototype within-visit product discovery and compare retrieval or ranking changes in temporal offline experiments.
