@@ -110,6 +110,19 @@ Each day's category lookup used regular codes from sessions completed before tha
 
 The gains were +0.04 and +0.07 percentage points on previously examined development windows. The validation interval included zero, and MRR@10 dipped slightly in both windows. The serving model and final test stayed untouched. This experiment ran locally with zero AWS spend.
 
+### Yesterday's popularity with category matches (development only)
+
+This follow-up added the two category-match features to the local popularity refit. Both rankers used the same training queries, 200-candidate pools, popularity inputs and model settings. The popularity-only refit reproduced its earlier results.
+
+| Mean-session Hit@10 | Validation | Later development |
+| --- | ---: | ---: |
+| Yesterday's popularity refit | 63.97% | 65.51% |
+| Popularity refit with category matches | 63.97% | 65.46% |
+
+Category matches changed Hit@10 by less than 0.01 percentage points on validation and −0.05 points on later development. The descriptive paired 95% intervals were −0.08 to +0.08 and −0.12 to +0.03 points, respectively. Candidate coverage was identical. These previously examined development windows yielded no evidence of an incremental Hit@10 gain from category matching.
+
+The serving model and final test stayed untouched. This experiment ran locally with zero AWS spend.
+
 ## Intended use and limits
 
 - **Use:** Prototype within-visit product discovery and compare retrieval or ranking changes in temporal offline experiments.
